@@ -136,7 +136,7 @@
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 7px 14px;
+      padding: 7px 15px;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
@@ -447,20 +447,14 @@
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 7px 12px;
-      font-size: 0.8rem;
+      padding: 7px 14px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .action-btn:hover {
       background: var(--blue);
-    }
-
-    .action-btn.secondary {
-      background: #eff6ff;
-      color: var(--blue);
-      border: 1px solid #bfdbfe;
     }
 
     .analytics-shell {
@@ -486,29 +480,6 @@
       font-size: 0.92rem;
       font-weight: 700;
       color: #0f172a;
-    }
-
-    .role-switch-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .role-pill-btn {
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: #334155;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .role-pill-btn.active {
-      background: var(--blue);
-      color: #ffffff;
-      border-color: var(--blue);
     }
 
     .kpi-row {
@@ -596,7 +567,7 @@
       color: #334155;
     }
 
-    /* Post-Login Student Dashboard Workspace */
+    /* Unified Portal Dashboard Workspace */
     .logged-dashboard-wrap {
       max-width: 1240px;
       margin: 18px auto 48px;
@@ -667,26 +638,10 @@
       background: #cbd5e1;
     }
 
-    .welcome-title-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     .welcome-title-row h2 {
       font-size: 1.35rem;
       font-weight: 800;
       color: #0f172a;
-    }
-
-    .role-badge-pill {
-      background: #2563eb;
-      color: #ffffff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
     }
 
     .welcome-meta {
@@ -1002,7 +957,7 @@
       color: var(--blue);
     }
 
-    /* e-Parakh Login Modal */
+    /* e-Parakh Login Modal (Username + Password + Forgot Password) */
     .modal-bg {
       display: none;
       position: fixed;
@@ -1095,8 +1050,7 @@
       margin-bottom: 5px;
     }
 
-    .field input,
-    .field select {
+    .field input {
       width: 100%;
       padding: 9px 11px;
       border: 1px solid #cbd5e1;
@@ -1106,8 +1060,7 @@
       background: #f8fafc;
     }
 
-    .field input:focus,
-    .field select:focus {
+    .field input:focus {
       outline: none;
       border-color: var(--blue);
       background: #ffffff;
@@ -1240,13 +1193,13 @@
           class="mini-avatar"
           data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
           src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
-          alt="Abhay Singh Kushwah"
+          alt="User Avatar"
         />
-        <span id="sessionText">Abhay Singh Kushwah</span>
+        <span id="sessionText">Portal User</span>
       </div>
 
       <button id="backHomeBtn" type="button" class="ghost-btn hidden" onclick="returnToLanding()">Portal Home</button>
-      <button id="headerLoginBtn" type="button" class="login-btn" onclick="openLogin('Student')">Login</button>
+      <button id="headerLoginBtn" type="button" class="login-btn" onclick="openLogin()">Login</button>
     </div>
   </header>
 
@@ -1256,7 +1209,7 @@
       <div class="ticker-label achievers">CAMPUS ACHIEVERS</div>
       <div class="ticker-scroll">
         <div class="ticker-track">
-          Abhay Singh Kushwah (BETN1CS26134, B.Tech CSE Sec C, 2026–2030) • Campus Achievers &amp; Student Innovations Showcase • ITM University, Gwalior • e-Parakh 2.0 Academic Intelligence Platform
+          e-Parakh 2.0 Academic Intelligence Platform • Campus Achievers &amp; Student Innovations Showcase • ITM University, Gwalior • Transformative Academic Development Mechanism
         </div>
       </div>
       <div class="ticker-label researchers">TOP RESEARCHERS</div>
@@ -1327,19 +1280,15 @@
         </div>
 
         <div class="portal-actions-bar">
-          <button type="button" class="action-btn" onclick="enterStudentDashboard('Student')">Student Dashboard</button>
-          <button type="button" class="action-btn secondary" onclick="switchDashboardPreview('Faculty')">Teacher / HOD View</button>
-          <button type="button" class="login-btn" onclick="openLogin('Student')">Login</button>
+          <button type="button" class="action-btn" onclick="openLogin()">Login</button>
+          <button type="button" class="ghost-btn" onclick="openDashboardWorkspace('Portal Account')">Open Dashboard</button>
         </div>
       </div>
 
       <div id="dashboard-preview" class="analytics-shell">
         <div class="analytics-topbar">
-          <h3 id="dashHeading">Dashboard • Institutional Overview</h3>
-          <div class="role-switch-group">
-            <button id="pillStudent" type="button" class="role-pill-btn active" onclick="switchDashboardPreview('Student')">Student</button>
-            <button id="pillFaculty" type="button" class="role-pill-btn" onclick="switchDashboardPreview('Faculty')">Teacher / HOD</button>
-          </div>
+          <h3>Dashboard • Institutional Overview</h3>
+          <button type="button" class="login-btn" onclick="openLogin()">Sign In to Portal</button>
         </div>
 
         <div class="kpi-row">
@@ -1398,15 +1347,15 @@
         </div>
 
         <div id="sessionBanner" class="session-banner">
-          Portal Ready — Click Login to sign in and open the full Student / Academic Dashboard.
+          Unified Portal Access — Sign in with your username and password to access your e-Parakh 2.0 workspace.
         </div>
       </div>
     </section>
   </div>
 
-  <!-- Post-Login Student Dashboard View -->
-  <main id="studentDashboardView" class="logged-dashboard-wrap hidden">
-    <div class="dash-subnav" role="navigation" aria-label="Dashboard Modules">
+  <!-- Post-Login Unified Dashboard Workspace -->
+  <main id="portalDashboardView" class="logged-dashboard-wrap hidden">
+    <div class="dash-subnav" role="navigation" aria-label="Portal Modules">
       <button type="button" class="dash-nav-btn active" onclick="inspectFeature('Dashboard', this)">Dashboard</button>
       <button type="button" class="dash-nav-btn" onclick="inspectFeature('Apply for Exam', this)">Apply for Exam</button>
       <button type="button" class="dash-nav-btn" onclick="inspectFeature('Placements', this)">Placements</button>
@@ -1421,25 +1370,24 @@
     <section class="welcome-banner">
       <div class="welcome-left">
         <img
-          id="dashStudentAvatar"
+          id="dashAvatar"
           class="welcome-avatar"
           data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
           src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
-          alt="Abhay Singh Kushwah"
+          alt="Portal Profile"
         />
         <div>
           <div class="welcome-title-row">
-            <h2 id="dashWelcomeName">Welcome back, Abhay Singh Kushwah 👋</h2>
-            <span id="dashRoleBadge" class="role-badge-pill">Student</span>
+            <h2 id="dashWelcomeName">Welcome back 👋</h2>
           </div>
-          <div id="dashStudentMeta" class="welcome-meta">
-            B.Tech. - CSE | 1st Semester | SoCS • Roll: BETN1CS26134 | Batch: 2026-2030 | Section: C
+          <div id="dashUserMeta" class="welcome-meta">
+            e-Parakh 2.0 • Unified Academic Intelligence Workspace • ITM University, Gwalior
           </div>
         </div>
       </div>
       <div class="campus-chip">
         <strong>ITM UNIVERSITY</strong>
-        <span>Gwalior • Academic Intelligence Portal</span>
+        <span>Gwalior • e-Parakh 2.0</span>
       </div>
     </section>
 
@@ -1489,7 +1437,7 @@
             <div class="metric-box">
               <div class="m-label">Attendance</div>
               <div class="m-val">97.4%</div>
-              <div class="m-sub">B.Tech CSE • Section C</div>
+              <div class="m-sub">Academic record</div>
             </div>
             <div class="metric-box">
               <div class="m-label">Quizzes</div>
@@ -1536,7 +1484,7 @@
             <strong>Personal Details</strong> • Submitted Sep 10, 2026 10:18 PM
           </p>
           <p style="font-size: 0.76rem; color: #64748b;">
-            Requested Changes: Local Address &amp; Name details verified • Submitted Proofs: Primary Proof
+            Requested Changes &amp; Primary Proof verified on record.
           </p>
         </div>
       </div>
@@ -1607,7 +1555,7 @@
     <div id="featureInspector" class="feature-inspector">
       <h4 id="inspectorTitle">Active Module: Dashboard</h4>
       <p id="inspectorDesc">
-        Viewing Student Dashboard for Abhay Singh Kushwah (BETN1CS26134, Section C, B.Tech CSE 2026–2030). Click any module button above to inspect its details.
+        Viewing e-Parakh 2.0 dashboard. Click any module button above to inspect its details.
       </p>
     </div>
   </main>
@@ -1619,7 +1567,7 @@
         <a href="#about" onclick="returnToLanding()">Home</a>
         <a href="#dashboard-preview" onclick="returnToLanding()">Role Hierarchy</a>
         <a href="#credits" onclick="returnToLanding()">Credits</a>
-        <button type="button" onclick="openLogin('Student')">Login</button>
+        <button type="button" onclick="openLogin()">Login</button>
         <a href="#about" onclick="returnToLanding()">Terms &amp; Conditions</a>
       </div>
     </div>
@@ -1638,15 +1586,6 @@
       </div>
 
       <form onsubmit="submitLogin(event)">
-        <div class="field">
-          <label for="roleSelect">Role (Student / Teacher / HOD)</label>
-          <select id="roleSelect">
-            <option value="Student">Student</option>
-            <option value="Teacher">Teacher / Faculty</option>
-            <option value="Head of Department (HOD)">Head of Department (HOD)</option>
-          </select>
-        </div>
-
         <div class="field">
           <label for="userIdInput">Email / Username</label>
           <input
@@ -1706,27 +1645,27 @@
     ];
 
     const moduleDetails = {
-      "Dashboard": "Student Academic Dashboard — Attendance: 97.4%, Quizzes: 0 Completed, LMS Classrooms: 2, Academic Dues: ₹ 0.00.",
+      "Dashboard": "e-Parakh 2.0 Dashboard — Attendance: 97.4%, Quizzes: 0 Completed, LMS Classrooms: 2, Academic Dues: ₹ 0.00.",
       "Apply for Exam": "Examination Portal — Check semester registration eligibility, exam schedules, and application status.",
       "Placements": "Placements & Career Cell — View campus placement drives, readiness updates, and training tracks.",
       "Trainings": "Technical & Skill Trainings — C Programming and Data Structures & Algorithms (Trainer: Aditya Krishna Gupta).",
       "IKS/Events": "Indian Knowledge System (IKS) & Events — Vedic Algebra & Cryptography (IKS-401) and Indian Metallurgy (IKS-405).",
-      "Grievances": "Student Grievance Redressal — Submit or track academic or administrative support requests.",
-      "Achievements": "Student Achievements — Track co-curricular awards, competitions, and milestones.",
+      "Grievances": "Grievance Redressal — Submit or track academic or administrative support requests.",
+      "Achievements": "Achievements — Track awards, competitions, and milestones.",
       "Events": "University Events — View upcoming ITM University workshops, seminars, and cultural events.",
       "Hostel": "Hostel & Campus Services — Check hostel allocation, notices, and campus facilities.",
-      "Registration Form": "Semester Registration Form — 1st Semester B.Tech CSE (Batch 2026–2030, Section C).",
-      "Admit Card": "Examination Admit Card — Download or verify hall ticket details for upcoming exams.",
-      "Time Table": "Class Time Table — B.Tech CSE 1st Semester, Section C schedule overview.",
-      "Scan QR": "Attendance / Campus QR Scanner — Quick QR scan for session and event verification.",
-      "Edit Profile": "Student Profile & Update Requests — Profile Completion: 75% • Personal details request Approved.",
+      "Registration Form": "Registration Form — Academic semester registration details.",
+      "Admit Card": "Examination Admit Card — Check and download hall ticket details.",
+      "Time Table": "Time Table — Class and academic schedule overview.",
+      "Scan QR": "Scan QR — Quick QR scan for campus and session verification.",
+      "Edit Profile": "Edit Profile — Profile Completion: 75% • Personal details request Approved.",
       "ANNOUNCEMENTS": "Announcements — No new notices right now.",
-      "FEEDBACK": "Student Feedback — Submit course and academic feedback.",
+      "FEEDBACK": "Feedback — Submit course and academic feedback.",
       "AI TRENDS": "AI Trends & The Neural Note — Explore emerging AI topics and university updates.",
       "MOOC": "MOOC Courses — Track online certification and credit-linked courses.",
       "QUESTION BANK": "Question Bank — Access previous patterns and practice resources.",
-      "IDEAPAD": "Ideapad — Submit innovative student project and startup ideas.",
-      "SCHEME": "Academic Scheme — View B.Tech CSE (2026–2030) syllabus and credit scheme.",
+      "IDEAPAD": "Ideapad — Submit project and innovation ideas.",
+      "SCHEME": "Academic Scheme — View syllabus and credit scheme.",
       "FEES": "Academic Dues & Fees — Current Academic Dues: ₹ 0.00.",
       "Register Now — DS & Algorithms": "Registration opened for C Programming and Data Structures & Algorithms training.",
       "Vedic Algebra & Cryptography Details": "Course Code: IKS-401 (3 Credits) — Indian Knowledge System elective registration.",
@@ -1774,8 +1713,7 @@
       setImageWithFallback(imgEl, imgEl.dataset.photoBase);
     });
 
-    function openLogin(role) {
-      document.getElementById("roleSelect").value = role || "Student";
+    function openLogin() {
       document.getElementById("userIdInput").value = "";
       document.getElementById("passwordInput").value = "";
       document.getElementById("loginMsg").textContent = "";
@@ -1808,7 +1746,6 @@
 
     function submitLogin(event) {
       event.preventDefault();
-      const role = document.getElementById("roleSelect").value;
       const uid = document.getElementById("userIdInput").value.trim();
       const pass = document.getElementById("passwordInput").value;
       const statusEl = document.getElementById("loginMsg");
@@ -1820,37 +1757,36 @@
       }
 
       statusEl.style.color = "#15803d";
-      statusEl.textContent = `Signing in as ${role}...`;
+      statusEl.textContent = "Signing in...";
 
       setTimeout(() => {
         closeLogin();
-        enterStudentDashboard(role, uid);
-      }, 450);
+        openDashboardWorkspace(uid);
+      }, 350);
     }
 
-    function enterStudentDashboard(role, uid) {
-      const activeRole = role || "Student";
-      const displayName = uid ? `${uid}` : "Abhay Singh Kushwah";
+    function openDashboardWorkspace(usernameLabel) {
+      const userLabel = usernameLabel || "Portal User";
 
       document.getElementById("landingView").classList.add("hidden");
       document.getElementById("landingNav").classList.add("hidden");
-      document.getElementById("studentDashboardView").classList.remove("hidden");
+      document.getElementById("portalDashboardView").classList.remove("hidden");
       document.getElementById("backHomeBtn").classList.remove("hidden");
 
-      document.getElementById("sessionText").textContent = `${activeRole} • ${displayName}`;
-      document.getElementById("dashRoleBadge").textContent = activeRole;
-      document.getElementById("dashWelcomeName").textContent = `Welcome back, ${displayName} 👋`;
+      document.getElementById("sessionText").textContent = userLabel;
+      document.getElementById("dashWelcomeName").textContent = `Welcome back, ${userLabel} 👋`;
+      document.getElementById("dashUserMeta").textContent =
+        `Signed in as ${userLabel} • e-Parakh 2.0 • ITM University, Gwalior`;
 
       inspectFeature("Dashboard");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function returnToLanding() {
-      document.getElementById("studentDashboardView").classList.add("hidden");
+      document.getElementById("portalDashboardView").classList.add("hidden");
       document.getElementById("backHomeBtn").classList.add("hidden");
       document.getElementById("landingView").classList.remove("hidden");
       document.getElementById("landingNav").classList.remove("hidden");
-      document.getElementById("sessionText").textContent = "Abhay Singh Kushwah";
     }
 
     function inspectFeature(featureName, btnEl) {
@@ -1861,20 +1797,6 @@
       document.getElementById("inspectorTitle").textContent = `Active Module: ${featureName}`;
       document.getElementById("inspectorDesc").textContent =
         moduleDetails[featureName] || `${featureName} module selected in e-Parakh 2.0.`;
-    }
-
-    function switchDashboardPreview(viewType) {
-      const isFaculty = viewType === "Faculty";
-      document.getElementById("pillStudent").classList.toggle("active", !isFaculty);
-      document.getElementById("pillFaculty").classList.toggle("active", isFaculty);
-
-      document.getElementById("dashHeading").textContent = isFaculty
-        ? "Dashboard • Faculty & HOD Analytics"
-        : "Dashboard • Student & Institutional Overview";
-
-      document.getElementById("sessionBanner").textContent = isFaculty
-        ? "Faculty & HOD View — Reviewing academic reporting, faculty performance, and institutional analytics."
-        : "Student View — Reviewing e-Parakh 2.0 student dashboard, Honoris Causa gallery, and academic updates.";
     }
 
     document.getElementById("loginModal").addEventListener("click", function (e) {
