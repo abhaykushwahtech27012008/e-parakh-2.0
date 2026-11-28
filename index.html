@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Parakh 2.0 | ITM University, Gwalior</title>
+  <title>e-Parakh 2.0 | Academic Intelligence Platform — ITM University</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --card: #1e293b;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --red: #dc2626;
+      --border: #e2e8f0;
     }
 
     * {
@@ -24,421 +24,1027 @@
     }
 
     body {
-      background: linear-gradient(135deg, var(--bg), #0f172a 60%, #172554);
-      color: var(--text);
+      background: var(--bg);
+      color: var(--ink);
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
-    header {
+    /* Top Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(12px);
-      background: rgba(11, 17, 32, 0.85);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
+      z-index: 30;
     }
 
-    .brand {
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .brand-badge {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #09111e;
+    .itm-pill {
+      background: #0f172a;
+      color: #ffffff;
       font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      border-radius: 6px;
+      line-height: 1.1;
+      text-align: center;
     }
 
-    .brand-title h1 {
-      font-size: 1.15rem;
+    .itm-pill span {
+      display: block;
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: #93c5fd;
+    }
+
+    .portal-name h1 {
+      font-size: 1.05rem;
       font-weight: 700;
+      color: var(--ink);
     }
 
-    .brand-title p {
-      font-size: 0.8rem;
+    .portal-name p {
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
-    nav a {
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.86rem;
+      color: #334155;
+    }
+
+    .nav-links a {
+      color: #334155;
       text-decoration: none;
-      margin-left: 16px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      transition: color 0.2s;
+      font-weight: 500;
     }
 
-    nav a:hover {
-      color: var(--accent);
+    .nav-links a:hover {
+      color: var(--blue);
     }
 
-    .marquee-wrap {
-      background: rgba(56, 189, 248, 0.1);
+    .mini-profile {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 3px 10px 3px 4px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .mini-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--blue);
+      background: #e2e8f0;
+    }
+
+    .login-btn {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .login-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    /* Achievers & Researchers Ticker Strip */
+    .ticker-bar {
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 36px;
+    }
+
+    .ticker-label {
+      flex-shrink: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .ticker-label.achievers {
+      background: var(--red);
+    }
+
+    .ticker-label.researchers {
+      background: var(--blue);
+    }
+
+    .ticker-scroll {
+      flex: 1;
       overflow: hidden;
       white-space: nowrap;
     }
 
-    .marquee-track {
+    .ticker-track {
       display: inline-block;
       padding-left: 100%;
-      animation: marquee 24s linear infinite;
-      font-size: 0.9rem;
-      color: #e0f2fe;
+      animation: tickerMove 28s linear infinite;
+      font-size: 0.78rem;
+      color: #334155;
     }
 
-    @keyframes marquee {
+    .ticker-scroll:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerMove {
       0% { transform: translateX(0); }
       100% { transform: translateX(-100%); }
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 24px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 32px;
-      align-items: center;
-    }
-
-    .hero h2 {
-      font-size: 1.8rem;
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      margin-bottom: 14px;
-    }
-
-    .meta-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .tag {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-
-    .profile-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+    /* Main Hero Stage */
+    .hero-stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 44px 20px 36px;
       text-align: center;
     }
 
-    .profile-box img {
-      width: 100%;
-      max-height: 290px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      background: #0f172a;
+    .hero-title {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
     }
 
-    .profile-sub {
+    .hero-subtitle {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 18px;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .platform-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 5px 14px;
+      border-radius: 999px;
       font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 2px;
+      font-weight: 600;
+      margin-bottom: 14px;
     }
 
-    .section-title {
-      font-size: 1.35rem;
-      margin-bottom: 16px;
+    .support-box {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .support-box a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Honoris Causa Recipients Strip (Right-to-Left Continuous Swing) */
+    .honoris-band {
+      background: #f1f5f9;
+      padding: 20px 0 26px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .honoris-heading {
+      max-width: 1180px;
+      margin: 0 auto 12px;
+      padding: 0 20px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1e293b;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .section-badge {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .honoris-hint {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #64748b;
     }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 18px;
-      margin-bottom: 36px;
-    }
-
-    .photo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .honoris-viewport {
       overflow: hidden;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-    }
-
-    .photo-card img {
       width: 100%;
-      height: 210px;
+    }
+
+    .honoris-track {
+      display: flex;
+      width: max-content;
+      gap: 24px;
+      padding-left: 20px;
+      animation: honorisSwing 34s linear infinite;
+    }
+
+    .honoris-viewport:hover .honoris-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes honorisSwing {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .recipient-item {
+      width: 112px;
+      flex-shrink: 0;
+      text-align: center;
+      transition: transform 0.25s;
+    }
+
+    .recipient-item:hover {
+      transform: translateY(-3px) rotate(-2deg);
+    }
+
+    .recipient-photo {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
       object-fit: cover;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+      background: #cbd5e1;
       display: block;
-      background: #0f172a;
+      margin: 0 auto 6px;
     }
 
-    .photo-info {
-      padding: 12px 14px;
+    .recipient-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .photo-info h3 {
-      font-size: 0.98rem;
-      margin-bottom: 4px;
-    }
-
-    .photo-info p {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .portal-grid {
+    /* Lower Section: Credits + Dashboard Preview */
+    .lower-section {
+      max-width: 1180px;
+      margin: 24px auto 40px;
+      padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: 1.05fr 1.35fr;
       gap: 20px;
+      align-items: start;
     }
 
-    .panel {
+    .credits-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .credit-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: 10px;
+      padding: 16px 18px;
     }
 
-    .panel h3 {
+    .credit-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #475569;
+      text-transform: uppercase;
       margin-bottom: 10px;
-      color: var(--accent);
     }
 
-    .panel p {
-      color: var(--muted);
-      font-size: 0.9rem;
+    .credit-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .credit-person {
+      margin-bottom: 8px;
+    }
+
+    .credit-person:last-child {
+      margin-bottom: 0;
+    }
+
+    .credit-person strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #0f172a;
+    }
+
+    .credit-person span {
+      display: block;
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+
+    .credit-contact {
+      font-size: 0.78rem;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    .credit-contact a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .portal-actions-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .action-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .action-btn:hover {
+      background: var(--blue);
+    }
+
+    .action-btn.secondary {
+      background: #eff6ff;
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Analytics & Dashboard Preview Panel */
+    .analytics-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .analytics-topbar {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .analytics-topbar h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .role-switch-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .role-pill-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .role-pill-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 14px 16px 8px;
+    }
+
+    .kpi-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 2px 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.68rem;
+      color: #2563eb;
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+      padding: 8px 16px 16px;
+    }
+
+    .chart-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .chart-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .bar-chart {
+      height: 112px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding-top: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bar-col {
+      flex: 1;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 4px 4px 0 0;
+      min-height: 18px;
+    }
+
+    .trend-svg {
+      width: 100%;
+      height: 112px;
+      display: block;
+    }
+
+    .session-banner {
+      margin: 0 16px 14px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: #334155;
+    }
+
+    /* Footer Navigation */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #475569;
+      text-decoration: none;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--blue);
+    }
+
+    /* Login Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       margin-bottom: 14px;
     }
 
-    .btn {
-      display: inline-block;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #08101c;
-      font-weight: 700;
-      padding: 9px 16px;
-      border-radius: 8px;
+    .modal-top h3 {
+      font-size: 1.05rem;
+    }
+
+    .modal-close {
+      background: none;
       border: none;
+      font-size: 1.3rem;
+      color: #64748b;
       cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
       font-size: 0.88rem;
+      color: #0f172a;
+      background: #ffffff;
     }
 
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: #86efac;
-      min-height: 20px;
+    .modal-status {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: #15803d;
+      min-height: 18px;
     }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 24px;
-      border-top: 1px solid var(--border);
+    @media (max-width: 920px) {
+      .lower-section {
+        grid-template-columns: 1fr;
+      }
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .charts-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 780px) {
-      .hero {
-        grid-template-columns: 1fr;
-      }
-      nav {
+      .nav-links {
         display: none;
+      }
+      .hero-title {
+        font-size: 1.85rem;
+      }
+      .hero-subtitle {
+        font-size: 1.2rem;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <div class="brand-badge">e-Parakh 2.0</div>
-      <div class="brand-title">
-        <h1>e-Parakh 2.0 Portal</h1>
-        <p>ITM University, Gwalior • B.Tech CSE (2026–2030)</p>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="itm-pill">ITM<span>UNIVERSITY</span></div>
+      <div class="portal-name">
+        <h1>e-Parakh 2.0</h1>
+        <p>Academic Intelligence Platform</p>
       </div>
     </div>
-    <nav>
-      <a href="#overview">Overview</a>
-      <a href="#honoris">Honoris Causa</a>
-      <a href="#dashboards">Portals</a>
-    </nav>
+
+    <div class="nav-group">
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#credits">User Manual</a>
+        <a href="#dashboard">AI Updates (The Neural Note)</a>
+        <a href="#innovations">Student Innovations</a>
+      </nav>
+
+      <div class="mini-profile">
+        <img
+          id="headerAvatar"
+          class="mini-avatar"
+          data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
+          src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
+          alt="Abhay Singh Kushwah"
+        />
+        <span id="sessionText">Abhay Singh Kushwah</span>
+      </div>
+
+      <button id="headerLoginBtn" type="button" class="login-btn" onclick="openLogin('Student')">Login</button>
+    </div>
   </header>
 
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      Welcome to e-Parakh 2.0 • Abhay Singh Kushwah (BETN1CS26134, Section C) • B.Tech CSE First Year (2026–2030 Batch), ITM University, Gwalior • Honoris Causa &amp; Academic Showcase
+  <div class="ticker-bar">
+    <div class="ticker-label achievers">CAMPUS ACHIEVERS</div>
+    <div class="ticker-scroll">
+      <div class="ticker-track">
+        Abhay Singh Kushwah (BETN1CS26134, B.Tech CSE Sec C, 2026–2030) • Campus Achievers &amp; Student Innovations Showcase • ITM University, Gwalior • e-Parakh 2.0 Academic Intelligence Platform
+      </div>
+    </div>
+    <div class="ticker-label researchers">TOP RESEARCHERS</div>
+  </div>
+
+  <section id="about" class="hero-stage">
+    <h2 class="hero-title">e-Parakh 2.0</h2>
+    <div class="hero-subtitle">Transformative Academic Development Mechanism</div>
+    <p class="hero-desc">
+      A unified, state-of-the-art platform for faculty performance, academic reporting, student feedback,
+      event management, institutional analytics, and university operations.
+    </p>
+    <div class="platform-pill">e-Parakh Academic Platform • Abhay Singh Kushwah (BETN1CS26134)</div>
+    <div class="support-box">
+      Technical Support<br />
+      <a href="mailto:samarth@itmuniversity.ac.in">samarth@itmuniversity.ac.in</a>
+    </div>
+  </section>
+
+  <section id="innovations" class="honoris-band">
+    <div class="honoris-heading">
+      <span>Honoris Causa Recipients</span>
+      <span class="honoris-hint">Right-to-Left Continuous Showcase • Hover to Pause</span>
+    </div>
+    <div class="honoris-viewport">
+      <div id="honorisTrack" class="honoris-track"></div>
+    </div>
+  </section>
+
+  <section id="credits" class="lower-section">
+    <div class="credits-column">
+      <div class="credit-card">
+        <div class="credit-head">
+          <span class="credit-badge">★</span>
+          <span>Conceptualised By</span>
+        </div>
+        <div class="credit-person">
+          <strong>Prof. Yogesh Upadhyay</strong>
+          <span>Vice Chancellor, ITM University, Gwalior</span>
+        </div>
+        <div class="credit-person">
+          <strong>Dr. Vani Agrawal</strong>
+          <span>Director IQAC, ITM University, Gwalior</span>
+        </div>
+      </div>
+
+      <div class="credit-card">
+        <div class="credit-head">
+          <span class="credit-badge">&lt;/&gt;</span>
+          <span>Designed &amp; Developed</span>
+        </div>
+        <div class="credit-person">
+          <strong>Mohd. Ziya Khan</strong>
+          <span>Student Intern, ITM University, Gwalior</span>
+        </div>
+      </div>
+
+      <div class="credit-card">
+        <div class="credit-head">
+          <span class="credit-badge">🎧</span>
+          <span>Technical Support</span>
+        </div>
+        <div class="credit-person">
+          <strong>Naman Jain</strong>
+        </div>
+        <div class="credit-contact">📞 +91 7970109261</div>
+        <div class="credit-contact">✉ <a href="mailto:ziyakhan.itmun@itmuniversity.ac.in">ziyakhan.itmun@itmuniversity.ac.in</a></div>
+      </div>
+
+      <div class="portal-actions-bar">
+        <button type="button" class="action-btn" onclick="switchDashboard('Student')">Student View</button>
+        <button type="button" class="action-btn secondary" onclick="switchDashboard('Faculty')">Teacher / Evaluator View</button>
+        <button type="button" class="login-btn" onclick="openLogin('Student')">Portal Login</button>
+      </div>
+    </div>
+
+    <div id="dashboard" class="analytics-shell">
+      <div class="analytics-topbar">
+        <h3 id="dashHeading">Dashboard • Institutional Overview</h3>
+        <div class="role-switch-group">
+          <button id="pillStudent" type="button" class="role-pill-btn active" onclick="switchDashboard('Student')">Student</button>
+          <button id="pillFaculty" type="button" class="role-pill-btn" onclick="switchDashboard('Faculty')">Faculty</button>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi-box">
+          <div class="kpi-label">Faculty</div>
+          <div class="kpi-val">348</div>
+          <div class="kpi-sub">Active accounts</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Students</div>
+          <div class="kpi-val">9,844</div>
+          <div class="kpi-sub">Registered students</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Feedbacks</div>
+          <div class="kpi-val">0</div>
+          <div class="kpi-sub">0% rate</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Events</div>
+          <div class="kpi-val">1,210</div>
+          <div class="kpi-sub">2 active</div>
+        </div>
+      </div>
+
+      <div class="charts-row">
+        <div class="chart-card">
+          <div class="chart-title">Faculty Performance</div>
+          <div class="bar-chart" aria-hidden="true">
+            <div class="bar-col" style="height: 36%;"></div>
+            <div class="bar-col" style="height: 52%;"></div>
+            <div class="bar-col" style="height: 48%;"></div>
+            <div class="bar-col" style="height: 74%;"></div>
+            <div class="bar-col" style="height: 62%;"></div>
+            <div class="bar-col" style="height: 88%;"></div>
+            <div class="bar-col" style="height: 70%;"></div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-title">Student Feedback Trend</div>
+          <svg class="trend-svg" viewBox="0 0 220 110" aria-hidden="true">
+            <line x1="12" y1="96" x2="208" y2="96" stroke="#cbd5e1" stroke-width="1" />
+            <polyline
+              fill="none"
+              stroke="#2563eb"
+              stroke-width="2.5"
+              points="16,86 54,78 92,66 130,52 168,34 204,20"
+            />
+            <circle cx="16" cy="86" r="3" fill="#2563eb" />
+            <circle cx="92" cy="66" r="3" fill="#2563eb" />
+            <circle cx="168" cy="34" r="3" fill="#2563eb" />
+            <circle cx="204" cy="20" r="3.5" fill="#1d4ed8" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="sessionBanner" class="session-banner">
+        Active Profile: Abhay Singh Kushwah | Roll No: BETN1CS26134 | Section C | 1st Year B.Tech CSE (2026–2030), ITM University, Gwalior.
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>e-Parakh • © 2025 ITM University. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#about">Home</a>
+        <a href="#dashboard">Role Hierarchy</a>
+        <a href="#credits">Credits</a>
+        <button type="button" onclick="openLogin('Student')">Login</button>
+        <a href="#about">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="loginTitle">Portal Login</h3>
+        <button type="button" class="modal-close" onclick="closeLogin()" aria-label="Close">&times;</button>
+      </div>
+      <form onsubmit="submitLogin(event)">
+        <div class="field">
+          <label for="roleSelect">Role</label>
+          <select id="roleSelect">
+            <option value="Student">Student</option>
+            <option value="Faculty">Faculty &amp; Evaluator</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="userIdInput">User ID / Roll Number</label>
+          <input id="userIdInput" type="text" value="BETN1CS26134" required />
+        </div>
+        <div class="field">
+          <label for="passwordInput">Password</label>
+          <input id="passwordInput" type="password" value="123456" required />
+        </div>
+        <button type="submit" class="login-btn" style="width: 100%;">Login</button>
+        <div id="loginMsg" class="modal-status"></div>
+      </form>
     </div>
   </div>
 
-  <main class="container">
-    <section id="overview" class="hero">
-      <div>
-        <h2>Hi there! I'm Abhay Singh Kushwah</h2>
-        <p>
-          Interactive <strong>e-Parakh 2.0</strong> portal showcase featuring institutional highlights,
-          Honoris Causa moments, and role-based Student &amp; Teacher dashboards.
-        </p>
-        <div class="meta-tags">
-          <span class="tag">1st Year B.Tech CSE</span>
-          <span class="tag">2026–2030 Batch</span>
-          <span class="tag">Roll: BETN1CS26134</span>
-          <span class="tag">Section C</span>
-          <span class="tag">ITM University, Gwalior</span>
-        </div>
-        <button class="btn" onclick="showNotice('Portal is live and all modules are operational.')">Check Portal Status</button>
-        <div id="heroNotice" class="status-msg"></div>
-      </div>
-
-      <div class="profile-box">
-        <img
-          data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
-          src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
-          alt="Abhay Singh Kushwah Profile Photo"
-        />
-        <strong>Abhay Singh Kushwah</strong>
-        <p class="profile-sub">B.Tech CSE • ITM University, Gwalior</p>
-      </div>
-    </section>
-
-    <section id="honoris">
-      <div class="section-title">
-        <h2>Honoris Causa &amp; Event Gallery</h2>
-        <span class="section-badge">Institutional Showcase</span>
-      </div>
-      <div id="galleryGrid" class="grid"></div>
-    </section>
-
-    <section id="dashboards">
-      <div class="section-title">
-        <h2>Role-Based Portal Modules</h2>
-      </div>
-      <div class="portal-grid">
-        <div class="panel">
-          <h3>Student Module</h3>
-          <p>View academic evaluation highlights, event updates, and batch profile details.</p>
-          <button class="btn" onclick="openModule('Student')">Open Student View</button>
-          <div id="studentMsg" class="status-msg"></div>
-        </div>
-        <div class="panel">
-          <h3>Teacher &amp; Evaluator Module</h3>
-          <p>Review e-Parakh 2.0 presentation structure, Honoris Causa gallery, and portal flow.</p>
-          <button class="btn" onclick="openModule('Teacher')">Open Teacher View</button>
-          <div id="teacherMsg" class="status-msg"></div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    e-Parakh 2.0 • Abhay Singh Kushwah • ITM University, Gwalior
-  </footer>
-
   <script>
-    const galleryItems = [
-      { title: "Honoris Causa Highlight 01", caption: "ITM University Convocation & Ceremony", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM" },
-      { title: "Honoris Causa Highlight 02", caption: "Distinguished Guest Recognition", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM (1)" },
-      { title: "Honoris Causa Highlight 03", caption: "Academic Leadership & Honors", base: "photos/WhatsApp Image 2026-11-28 at 12.56.11 PM" },
-      { title: "Honoris Causa Highlight 04", caption: "Institutional Milestone Showcase", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM" },
-      { title: "Honoris Causa Highlight 05", caption: "Honoris Causa Conferment Moment", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM (1)" },
-      { title: "Honoris Causa Highlight 06", caption: "Campus Ceremony & Dignitaries", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM" },
-      { title: "Honoris Causa Highlight 07", caption: "Special Guest Felicitations", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM (1)" },
-      { title: "Honoris Causa Highlight 08", caption: "University Event Highlights", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM" },
-      { title: "Honoris Causa Highlight 09", caption: "Academic Excellence & Community", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM (1)" },
-      { title: "Honoris Causa Highlight 10", caption: "Honoris Causa Gallery Archive", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM" },
-      { title: "Honoris Causa Highlight 11", caption: "ITM University Gwalior Showcase", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM (1)" }
+    const honorisRecipients = [
+      { name: "Honoris Recipient 01", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM" },
+      { name: "Honoris Recipient 02", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM (1)" },
+      { name: "Honoris Recipient 03", base: "photos/WhatsApp Image 2026-11-28 at 12.56.11 PM" },
+      { name: "Honoris Recipient 04", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM" },
+      { name: "Honoris Recipient 05", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM (1)" },
+      { name: "Honoris Recipient 06", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM" },
+      { name: "Honoris Recipient 07", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM (1)" },
+      { name: "Honoris Recipient 08", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM" },
+      { name: "Honoris Recipient 09", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM (1)" },
+      { name: "Honoris Recipient 10", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM" },
+      { name: "Honoris Recipient 11", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM (1)" }
     ];
 
-    function attachImageFallback(imgEl, basePath) {
-      const candidates = [
-        basePath + ".jpeg",
-        basePath + ".jpg",
-        basePath + ".png",
-        basePath + ".JPG",
-        basePath + ".JPEG"
-      ];
-      let idx = 0;
-      imgEl.src = candidates[0];
+    function setImageWithFallback(imgEl, basePath) {
+      const exts = [".jpeg", ".jpg", ".png", ".JPG", ".JPEG"];
+      let index = 0;
+      imgEl.src = basePath + exts[0];
       imgEl.onerror = function () {
-        idx += 1;
-        if (idx < candidates.length) {
-          imgEl.src = candidates[idx];
+        index += 1;
+        if (index < exts.length) {
+          imgEl.src = basePath + exts[index];
         } else {
           imgEl.onerror = null;
-          imgEl.alt = "Photo unavailable";
         }
       };
     }
 
-    const grid = document.getElementById("galleryGrid");
-    galleryItems.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "photo-card";
+    function buildRecipientNode(person) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "recipient-item";
 
       const img = document.createElement("img");
-      img.alt = item.title;
-      attachImageFallback(img, item.base);
+      img.className = "recipient-photo";
+      img.alt = person.name;
+      setImageWithFallback(img, person.base);
 
-      const info = document.createElement("div");
-      info.className = "photo-info";
-      info.innerHTML = `<h3>${item.title}</h3><p>${item.caption}</p>`;
+      const label = document.createElement("div");
+      label.className = "recipient-name";
+      label.textContent = person.name;
 
-      card.appendChild(img);
-      card.appendChild(info);
-      grid.appendChild(card);
+      wrapper.appendChild(img);
+      wrapper.appendChild(label);
+      return wrapper;
+    }
+
+    const honorisTrack = document.getElementById("honorisTrack");
+    [...honorisRecipients, ...honorisRecipients].forEach((person) => {
+      honorisTrack.appendChild(buildRecipientNode(person));
     });
 
-    const heroImg = document.querySelector(".profile-box img");
-    if (heroImg && heroImg.dataset.photoBase) {
-      attachImageFallback(heroImg, heroImg.dataset.photoBase);
+    const headerAvatar = document.getElementById("headerAvatar");
+    if (headerAvatar && headerAvatar.dataset.photoBase) {
+      setImageWithFallback(headerAvatar, headerAvatar.dataset.photoBase);
     }
 
-    function showNotice(text) {
-      document.getElementById("heroNotice").textContent = text;
+    function openLogin(role) {
+      document.getElementById("roleSelect").value = role || "Student";
+      document.getElementById("loginMsg").textContent = "";
+      document.getElementById("loginModal").classList.add("open");
     }
 
-    function openModule(role) {
-      const targetId = role === "Student" ? "studentMsg" : "teacherMsg";
-      document.getElementById(targetId).textContent = `${role} module active for e-Parakh 2.0.`;
+    function closeLogin() {
+      document.getElementById("loginModal").classList.remove("open");
     }
+
+    function submitLogin(event) {
+      event.preventDefault();
+      const role = document.getElementById("roleSelect").value;
+      const uid = document.getElementById("userIdInput").value.trim() || "BETN1CS26134";
+
+      document.getElementById("sessionText").textContent = `${role} (${uid})`;
+      document.getElementById("headerLoginBtn").textContent = "Switch User";
+      document.getElementById("loginMsg").textContent = `Logged in as ${role}.`;
+      switchDashboard(role, uid);
+
+      setTimeout(closeLogin, 500);
+    }
+
+    function switchDashboard(role, uid) {
+      const idText = uid || "BETN1CS26134";
+      const isFaculty = role === "Faculty";
+
+      document.getElementById("pillStudent").classList.toggle("active", !isFaculty);
+      document.getElementById("pillFaculty").classList.toggle("active", isFaculty);
+
+      document.getElementById("dashHeading").textContent = isFaculty
+        ? "Dashboard • Faculty & Evaluator Analytics"
+        : "Dashboard • Student & Institutional Overview";
+
+      document.getElementById("sessionBanner").textContent = isFaculty
+        ? `Faculty / Evaluator Mode (${idText}) — Reviewing e-Parakh 2.0 performance metrics and Honoris Causa gallery.`
+        : `Student Mode: Abhay Singh Kushwah | ID: ${idText} | Section C | 1st Year B.Tech CSE (2026–2030), ITM University, Gwalior.`;
+    }
+
+    document.getElementById("loginModal").addEventListener("click", function (e) {
+      if (e.target === this) {
+        closeLogin();
+      }
+    });
   </script>
 </body>
 </html>
