@@ -6,12 +6,13 @@
   <title>e-Parakh 2.0 | Academic Intelligence Platform — ITM University</title>
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f1f5f9;
       --surface: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
       --blue: #2563eb;
       --blue-dark: #1d4ed8;
+      --green: #16a34a;
       --red: #dc2626;
       --border: #e2e8f0;
     }
@@ -27,98 +28,77 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
-    /* Top Header */
+    /* Header */
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 10px 24px;
+      padding: 10px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
 
-    .brand-group {
+    .brand-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
-    .itm-pill {
+    .itm-logo {
       background: #0f172a;
       color: #ffffff;
       font-weight: 800;
       font-size: 0.85rem;
-      letter-spacing: 0.04em;
       padding: 6px 10px;
       border-radius: 6px;
-      line-height: 1.1;
       text-align: center;
+      line-height: 1.1;
     }
 
-    .itm-pill span {
+    .itm-logo span {
       display: block;
-      font-size: 0.62rem;
-      font-weight: 600;
+      font-size: 0.6rem;
       color: #93c5fd;
     }
 
-    .portal-name h1 {
+    .brand-title h1 {
       font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
+      font-weight: 800;
     }
 
-    .portal-name p {
-      font-size: 0.74rem;
+    .brand-title p {
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
-    .nav-group {
+    .header-right {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 15px;
-      font-size: 0.85rem;
-      color: #334155;
-    }
-
-    .nav-links a {
-      color: #334155;
-      text-decoration: none;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover {
-      color: var(--blue);
-    }
-
-    .mini-profile {
+    .user-pill {
       display: flex;
       align-items: center;
       gap: 7px;
-      background: #f1f5f9;
+      background: #f8fafc;
       border: 1px solid var(--border);
       padding: 3px 10px 3px 4px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #1e293b;
+      cursor: pointer;
     }
 
-    .mini-avatar {
+    .user-pill img {
       width: 26px;
       height: 26px;
       border-radius: 50%;
@@ -127,305 +107,133 @@
       background: #e2e8f0;
     }
 
-    .login-btn {
+    .btn-blue {
       background: var(--blue);
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 7px 15px;
-      font-size: 0.84rem;
+      padding: 7px 14px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .login-btn:hover {
+    .btn-blue:hover {
       background: var(--blue-dark);
     }
 
-    /* Achievers & Researchers Ticker Strip */
-    .ticker-bar {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      height: 36px;
+    /* Main Container */
+    .page-wrap {
+      max-width: 1240px;
+      margin: 16px auto 40px;
+      padding: 0 18px;
     }
 
-    .ticker-label {
-      flex-shrink: 0;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      padding: 0 12px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #ffffff;
-      text-transform: uppercase;
-    }
-
-    .ticker-label.achievers {
-      background: var(--red);
-    }
-
-    .ticker-label.researchers {
-      background: var(--blue);
-    }
-
-    .ticker-scroll {
-      flex: 1;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-
-    .ticker-track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: tickerMove 28s linear infinite;
-      font-size: 0.78rem;
-      color: #334155;
-    }
-
-    .ticker-scroll:hover .ticker-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes tickerMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-
-    /* Main Hero Stage */
-    .hero-stage {
-      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 40px 20px 32px;
-      text-align: center;
-    }
-
-    .hero-title {
-      font-size: 2.3rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 6px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero-subtitle {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--blue);
-      margin-bottom: 12px;
-    }
-
-    .hero-desc {
-      max-width: 660px;
-      margin: 0 auto 16px;
-      color: #475569;
-      font-size: 0.94rem;
-    }
-
-    .platform-pill {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .support-box {
-      font-size: 0.8rem;
-      color: #64748b;
-    }
-
-    .support-box a {
-      color: var(--blue);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    /* Honoris Causa Recipients Strip (Right-to-Left Continuous Swing) */
-    .honoris-band {
-      background: #f1f5f9;
-      padding: 18px 0 24px;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .honoris-heading {
-      max-width: 1220px;
-      margin: 0 auto 12px;
-      padding: 0 20px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #1e293b;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .honoris-hint {
-      font-size: 0.74rem;
-      font-weight: 500;
-      color: #64748b;
-    }
-
-    .honoris-viewport {
-      overflow: hidden;
-      width: 100%;
-    }
-
-    .honoris-track {
-      display: flex;
-      width: max-content;
-      gap: 24px;
-      padding-left: 20px;
-      animation: honorisSwing 34s linear infinite;
-    }
-
-    .honoris-viewport:hover .honoris-track {
-      animation-play-state: paused;
-    }
-
-    @keyframes honorisSwing {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .recipient-item {
-      width: 112px;
-      flex-shrink: 0;
-      text-align: center;
-      transition: transform 0.25s;
-    }
-
-    .recipient-item:hover {
-      transform: translateY(-3px) rotate(-2deg);
-    }
-
-    .recipient-photo {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2.5px solid #ffffff;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
-      background: #cbd5e1;
-      display: block;
-      margin: 0 auto 6px;
-    }
-
-    .recipient-name {
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: #334155;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Always-Visible Portal Features Section */
-    .features-section {
-      max-width: 1220px;
-      margin: 26px auto 12px;
-      padding: 0 20px;
-    }
-
-    .section-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .section-header-bar h2 {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .section-header-bar span {
-      font-size: 0.78rem;
-      color: #64748b;
-    }
-
-    .module-tabs-bar {
+    /* Top Module Tabs */
+    .modules-bar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px 12px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
-      gap: 7px;
-      flex-wrap: wrap;
+      gap: 6px;
+      overflow-x: auto;
       margin-bottom: 14px;
     }
 
-    .mod-btn {
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      color: #1e293b;
+    .mod-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #334155;
       font-size: 0.78rem;
       font-weight: 600;
       padding: 6px 12px;
       border-radius: 7px;
       cursor: pointer;
+      white-space: nowrap;
     }
 
-    .mod-btn:hover,
-    .mod-btn.active {
-      background: var(--blue);
-      color: #ffffff;
-      border-color: var(--blue);
-    }
-
-    .quick-strip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .quick-pill-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: #0f172a;
-      font-size: 0.76rem;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .quick-pill-btn:hover {
-      border-color: var(--blue);
+    .mod-tab:hover {
+      background: #f1f5f9;
       color: var(--blue);
     }
 
-    .quick-pill-btn.primary {
-      background: #0f172a;
+    .mod-tab.active {
+      background: var(--blue);
       color: #ffffff;
-      border-color: #0f172a;
     }
 
-    .status-strip-3 {
+    /* Welcome Banner */
+    .welcome-card {
+      background: linear-gradient(120deg, #eff6ff 0%, #dbeafe 55%, #e0f2fe 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .welcome-user {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-avatar {
+      width: 66px;
+      height: 66px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      background: #cbd5e1;
+    }
+
+    .welcome-user h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .welcome-user p {
+      font-size: 0.82rem;
+      color: #334155;
+      margin-top: 2px;
+    }
+
+    .campus-badge {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: right;
+    }
+
+    .campus-badge strong {
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .campus-badge span {
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    /* Status Row */
+    .status-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
-    .status-box {
+    .status-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -436,25 +244,55 @@
       gap: 10px;
     }
 
-    .status-box strong {
+    .status-card strong {
       display: block;
       font-size: 0.96rem;
-      color: #0f172a;
     }
 
-    .status-box span {
+    .status-card span {
       font-size: 0.73rem;
       color: #64748b;
     }
 
-    .feature-grid-2 {
-      display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 16px;
+    /* Quick Action Strip */
+    .quick-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 16px;
     }
 
-    .ui-card {
+    .q-btn {
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .q-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .q-btn.primary {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    /* Two Column Workspace */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+    }
+
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -462,7 +300,7 @@
       margin-bottom: 14px;
     }
 
-    .ui-card-head {
+    .panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -470,13 +308,12 @@
       margin-bottom: 12px;
     }
 
-    .ui-card-head h3 {
-      font-size: 0.96rem;
+    .panel-head h3 {
+      font-size: 0.98rem;
       font-weight: 700;
-      color: #0f172a;
     }
 
-    .badge-tag {
+    .pill-blue {
       background: #eff6ff;
       color: var(--blue);
       font-size: 0.72rem;
@@ -485,7 +322,7 @@
       border-radius: 999px;
     }
 
-    .badge-approved {
+    .pill-green {
       background: #dcfce7;
       color: #166534;
       font-size: 0.72rem;
@@ -494,45 +331,44 @@
       border-radius: 999px;
     }
 
-    .overview-grid-4 {
+    .overview-4 {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
 
-    .stat-tile {
+    .ov-box {
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 12px;
       background: #f8fafc;
     }
 
-    .stat-tile .s-lbl {
+    .ov-box .lbl {
       font-size: 0.72rem;
       color: #64748b;
       font-weight: 600;
     }
 
-    .stat-tile .s-num {
-      font-size: 1.2rem;
+    .ov-box .val {
+      font-size: 1.25rem;
       font-weight: 800;
-      color: #0f172a;
       margin: 2px 0;
     }
 
-    .stat-tile .s-note {
+    .ov-box .sub {
       font-size: 0.72rem;
       color: #475569;
     }
 
-    .resource-row {
+    .sub-tools {
       display: flex;
       gap: 7px;
       flex-wrap: wrap;
       margin-top: 12px;
     }
 
-    .res-chip {
+    .sub-tool-btn {
       background: #f1f5f9;
       border: 1px solid #e2e8f0;
       color: #334155;
@@ -543,12 +379,12 @@
       cursor: pointer;
     }
 
-    .res-chip:hover {
+    .sub-tool-btn:hover {
       background: #e0f2fe;
       color: #0369a1;
     }
 
-    .action-row-card {
+    .act-card {
       border: 1px solid var(--border);
       border-radius: 9px;
       padding: 11px 12px;
@@ -557,26 +393,24 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #ffffff;
     }
 
-    .action-row-card:last-child {
+    .act-card:last-child {
       margin-bottom: 0;
     }
 
-    .action-row-card strong {
+    .act-card strong {
       display: block;
       font-size: 0.82rem;
-      color: #0f172a;
     }
 
-    .action-row-card span {
+    .act-card span {
       display: block;
       font-size: 0.72rem;
       color: #64748b;
     }
 
-    .mini-btn {
+    .act-btn {
       background: var(--blue);
       color: #ffffff;
       border: none;
@@ -588,24 +422,24 @@
       white-space: nowrap;
     }
 
-    .mini-btn.light {
+    .act-btn.outline {
       background: #ffffff;
       color: #0f172a;
       border: 1px solid #cbd5e1;
     }
 
-    .notice-line {
+    .notice-item {
       border-bottom: 1px solid #f1f5f9;
       padding: 8px 0;
       font-size: 0.78rem;
       color: #334155;
     }
 
-    .notice-line:last-child {
+    .notice-item:last-child {
       border-bottom: none;
     }
 
-    .notice-date {
+    .n-badge {
       display: inline-block;
       background: #fef3c7;
       color: #92400e;
@@ -616,1054 +450,653 @@
       margin-right: 6px;
     }
 
-    .live-feature-box {
-      background: #0f172a;
-      color: #f8fafc;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-    }
-
-    .live-feature-box h4 {
-      font-size: 0.92rem;
-      color: #93c5fd;
-      margin-bottom: 3px;
-    }
-
-    .live-feature-box p {
-      font-size: 0.82rem;
-      color: #e2e8f0;
-    }
-
-    /* Lower Section: Credits + Institutional Analytics */
-    .lower-section {
-      max-width: 1220px;
-      margin: 18px auto 40px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: 1.05fr 1.35fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    .credits-column {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .credit-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 18px;
-    }
-
-    .credit-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #475569;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .credit-badge {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background: #eff6ff;
-      color: var(--blue);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .credit-person {
-      margin-bottom: 8px;
-    }
-
-    .credit-person:last-child {
-      margin-bottom: 0;
-    }
-
-    .credit-person strong {
-      display: block;
-      font-size: 0.88rem;
-      color: #0f172a;
-    }
-
-    .credit-person span {
-      display: block;
-      font-size: 0.76rem;
-      color: #64748b;
-    }
-
-    .credit-contact {
-      font-size: 0.78rem;
-      color: #334155;
-      margin-top: 4px;
-    }
-
-    .credit-contact a {
-      color: var(--blue);
-      text-decoration: none;
-    }
-
-    .analytics-shell {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
-    }
-
-    .analytics-topbar {
-      background: #f8fafc;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .analytics-topbar h3 {
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: #0f172a;
-    }
-
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      padding: 14px 16px 8px;
-    }
-
-    .kpi-box {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      background: #ffffff;
-    }
-
-    .kpi-label {
-      font-size: 0.7rem;
-      color: #64748b;
-      font-weight: 600;
-    }
-
-    .kpi-val {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 2px 0;
-    }
-
-    .kpi-sub {
-      font-size: 0.68rem;
-      color: #2563eb;
-    }
-
-    .charts-row {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 12px;
-      padding: 8px 16px 16px;
-    }
-
-    .chart-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      background: #ffffff;
-    }
-
-    .chart-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 10px;
-    }
-
-    .bar-chart {
-      height: 112px;
-      display: flex;
-      align-items: flex-end;
-      gap: 8px;
-      padding-top: 8px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .bar-col {
-      flex: 1;
-      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
-      border-radius: 4px 4px 0 0;
-      min-height: 18px;
-    }
-
-    .trend-svg {
-      width: 100%;
-      height: 112px;
-      display: block;
-    }
-
-    .session-banner {
-      margin: 0 16px 14px;
-      padding: 9px 12px;
-      border-radius: 6px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: #334155;
-    }
-
-    /* Footer Navigation */
-    .site-footer {
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      padding: 16px 24px;
-    }
-
-    .footer-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.78rem;
-      color: #64748b;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a,
-    .footer-links button {
-      background: none;
-      border: none;
-      padding: 0;
-      color: #475569;
-      text-decoration: none;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .footer-links a:hover,
-    .footer-links button:hover {
-      color: var(--blue);
-    }
-
-    /* e-Parakh Login Modal (Username + Password + Forgot Password) */
-    .modal-bg {
+    /* Interactive Modal / Feature Drawer */
+    .drawer-bg {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(3px);
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(2px);
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .modal-bg.open {
+    .drawer-bg.open {
       display: flex;
     }
 
-    .login-card {
+    .drawer-card {
       width: 100%;
-      max-width: 410px;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px 26px 22px;
+      padding: 20px 22px;
       box-shadow: 0 20px 48px rgba(15, 23, 42, 0.25);
       position: relative;
     }
 
-    .modal-close {
+    .drawer-close {
       position: absolute;
       top: 12px;
       right: 14px;
       background: none;
       border: none;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       color: #64748b;
       cursor: pointer;
-      line-height: 1;
     }
 
-    .login-brand-box {
-      text-align: center;
+    .drawer-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .drawer-sub {
+      font-size: 0.78rem;
+      color: #64748b;
       margin-bottom: 14px;
     }
 
-    .login-itm-crest {
-      display: inline-block;
-      background: #991b1b;
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.08em;
-      padding: 6px 14px;
-      border-radius: 4px;
-      margin-bottom: 3px;
+    .form-field {
+      margin-bottom: 11px;
     }
 
-    .login-crest-sub {
-      font-size: 0.62rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #334155;
-      text-transform: uppercase;
-    }
-
-    .login-card h2 {
-      text-align: center;
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: #0f172a;
-      margin-top: 8px;
-      margin-bottom: 2px;
-    }
-
-    .login-sub {
-      text-align: center;
-      font-size: 0.78rem;
-      color: #64748b;
-      margin-bottom: 16px;
-    }
-
-    .field {
-      margin-bottom: 13px;
-    }
-
-    .field label {
+    .form-field label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: #334155;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
-    .field input {
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: #0f172a;
       background: #f8fafc;
     }
 
-    .field input:focus {
-      outline: none;
-      border-color: var(--blue);
-      background: #ffffff;
+    .qr-box {
+      border: 1px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      margin-bottom: 12px;
     }
 
-    .password-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .qr-matrix {
+      width: 128px;
+      height: 128px;
+      margin: 0 auto 10px;
+      background:
+        linear-gradient(90deg, #0f172a 20%, transparent 20%, transparent 40%, #0f172a 40%, #0f172a 60%, transparent 60%, transparent 80%, #0f172a 80%),
+        linear-gradient(#0f172a 20%, #ffffff 20%, #ffffff 40%, #0f172a 40%, #0f172a 60%, #ffffff 60%, #ffffff 80%, #0f172a 80%);
+      background-size: 16px 16px;
+      border: 6px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
     }
 
-    .password-wrap input {
-      padding-right: 38px;
-    }
-
-    .eye-toggle {
-      position: absolute;
-      right: 10px;
-      background: none;
-      border: none;
-      color: #64748b;
-      cursor: pointer;
-      font-size: 0.9rem;
-      padding: 2px;
-    }
-
-    .forgot-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: -6px;
-      margin-bottom: 14px;
-    }
-
-    .forgot-link {
-      background: none;
-      border: none;
-      color: var(--blue);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .forgot-link:hover {
-      text-decoration: underline;
-    }
-
-    .signin-btn {
+    .info-table {
       width: 100%;
-      background: var(--blue);
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 10px 14px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
     }
 
-    .signin-btn:hover {
-      background: var(--blue-dark);
+    .info-table th,
+    .info-table td {
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
     }
 
-    .login-hint-foot {
-      text-align: center;
-      font-size: 0.74rem;
-      color: #64748b;
-      margin-top: 14px;
+    .info-table th {
+      background: #f8fafc;
+      font-weight: 700;
     }
 
-    .modal-status {
+    .feedback-ok {
       margin-top: 10px;
-      text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #15803d;
-      min-height: 18px;
     }
 
-    @media (max-width: 960px) {
-      .lower-section,
-      .feature-grid-2 {
+    @media (max-width: 920px) {
+      .main-grid {
         grid-template-columns: 1fr;
       }
-      .status-strip-3 {
+      .status-grid {
         grid-template-columns: 1fr;
-      }
-      .kpi-row {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .charts-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 780px) {
-      .nav-links {
-        display: none;
-      }
-      .hero-title {
-        font-size: 1.85rem;
-      }
-      .hero-subtitle {
-        font-size: 1.2rem;
       }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-group">
-      <div class="itm-pill">ITM<span>UNIVERSITY</span></div>
-      <div class="portal-name">
+    <div class="brand-left">
+      <div class="itm-logo">ITM<span>UNIVERSITY</span></div>
+      <div class="brand-title">
         <h1>e-Parakh 2.0</h1>
         <p>Academic Intelligence Platform • Gwalior</p>
       </div>
     </div>
 
-    <div class="nav-group">
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#portal-features">Portal Features</a>
-        <a href="#credits">User Manual</a>
-        <a href="#innovations">Student Innovations</a>
-      </nav>
-
-      <div class="mini-profile">
+    <div class="header-right">
+      <div class="user-pill" onclick="openFeatureModal('Edit Profile')" title="Click to update profile">
         <img
-          id="headerAvatar"
-          class="mini-avatar"
+          id="topAvatar"
           data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
           src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
-          alt="User Avatar"
+          alt="User"
         />
-        <span id="sessionText">Portal User</span>
+        <span id="topUserLabel">abhaysk27012008@gmail.com</span>
       </div>
-
-      <button id="headerLoginBtn" type="button" class="login-btn" onclick="openLogin()">Login</button>
+      <button type="button" class="btn-blue" onclick="openFeatureModal('Login')">Login</button>
     </div>
   </header>
 
-  <div class="ticker-bar">
-    <div class="ticker-label achievers">CAMPUS ACHIEVERS</div>
-    <div class="ticker-scroll">
-      <div class="ticker-track">
-        e-Parakh 2.0 Academic Intelligence Platform • Campus Achievers &amp; Student Innovations Showcase • ITM University, Gwalior • Transformative Academic Development Mechanism
-      </div>
-    </div>
-    <div class="ticker-label researchers">TOP RESEARCHERS</div>
-  </div>
+  <main class="page-wrap">
+    <!-- Top Navigation Modules -->
+    <nav class="modules-bar" aria-label="Primary Modules">
+      <button type="button" class="mod-tab active" onclick="openFeatureModal('Dashboard', this)">Dashboard</button>
+      <button type="button" class="mod-tab" onclick="openFeatureModal('Apply for Exam', this)">Apply for Exam</button>
+      <button type="button" class="mod-tab" onclick="openFeatureModal('Placements', this)">Placements</button>
+      <button type="button" class="mod-tab" onclick="openFeatureModal('Trainings', this)">Trainings</button>
+      <button type="button" class="mod-tab" onclick="openFeatureModal('IKS/Events', this)">IKS/Events</button>
+      <button type="button" class="mod-tab" onclick="openFeatureModal('Grievances', this)">Grievances</button>
+      <button type="button" class="mod-tab" onclick="openFeatureModal('Achievements', this)">Achievements</button>
+      <button type="button" class="mod-tab" onclick="openFeatureModal('Events', this)">Events</button>
+      <button type="button" class="mod-tab" onclick="openFeatureModal('Hostel', this)">Hostel</button>
+    </nav>
 
-  <section id="about" class="hero-stage">
-    <h2 class="hero-title">e-Parakh 2.0</h2>
-    <div class="hero-subtitle">Transformative Academic Development Mechanism</div>
-    <p class="hero-desc">
-      A unified, state-of-the-art platform for faculty performance, academic reporting, student feedback,
-      event management, institutional analytics, and university operations.
-    </p>
-    <div class="platform-pill">e-Parakh Academic Platform • ITM University, Gwalior</div>
-    <div class="support-box">
-      Technical Support<br />
-      <a href="mailto:samarth@itmuniversity.ac.in">samarth@itmuniversity.ac.in</a>
-    </div>
-  </section>
-
-  <section id="innovations" class="honoris-band">
-    <div class="honoris-heading">
-      <span>Honoris Causa Recipients</span>
-      <span class="honoris-hint">Right-to-Left Continuous Showcase • Hover to Pause</span>
-    </div>
-    <div class="honoris-viewport">
-      <div id="honorisTrack" class="honoris-track"></div>
-    </div>
-  </section>
-
-  <!-- Always-Visible Portal Features & Dashboard Modules -->
-  <section id="portal-features" class="features-section">
-    <div class="section-header-bar">
-      <h2>Portal Modules &amp; Academic Features</h2>
-      <span>Interactive Modules • Click any button to inspect</span>
-    </div>
-
-    <div class="module-tabs-bar" role="navigation" aria-label="Portal Modules">
-      <button type="button" class="mod-btn active" onclick="selectFeature('Dashboard', this)">Dashboard</button>
-      <button type="button" class="mod-btn" onclick="selectFeature('Apply for Exam', this)">Apply for Exam</button>
-      <button type="button" class="mod-btn" onclick="selectFeature('Placements', this)">Placements</button>
-      <button type="button" class="mod-btn" onclick="selectFeature('Trainings', this)">Trainings</button>
-      <button type="button" class="mod-btn" onclick="selectFeature('IKS/Events', this)">IKS/Events</button>
-      <button type="button" class="mod-btn" onclick="selectFeature('Grievances', this)">Grievances</button>
-      <button type="button" class="mod-btn" onclick="selectFeature('Achievements', this)">Achievements</button>
-      <button type="button" class="mod-btn" onclick="selectFeature('Events', this)">Events</button>
-      <button type="button" class="mod-btn" onclick="selectFeature('Hostel', this)">Hostel</button>
-    </div>
-
-    <div class="status-strip-3">
-      <div class="status-box">
+    <!-- Welcome Banner -->
+    <section class="welcome-card">
+      <div class="welcome-user">
+        <img
+          id="bannerAvatar"
+          class="welcome-avatar"
+          data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
+          src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
+          alt="Profile"
+        />
         <div>
-          <strong>75%</strong>
+          <h2 id="welcomeHeading">Welcome back, abhaysk27012008@gmail.com 👋</h2>
+          <p id="welcomeSub">Signed in as abhaysk27012008@gmail.com • e-Parakh 2.0 • ITM University, Gwalior</p>
+        </div>
+      </div>
+      <div class="campus-badge">
+        <strong>ITM UNIVERSITY</strong>
+        <span>Gwalior • e-Parakh 2.0</span>
+      </div>
+    </section>
+
+    <!-- Status Strip -->
+    <section class="status-grid">
+      <div class="status-card">
+        <div>
+          <strong id="profileCompletionText">75%</strong>
           <span>Profile Completion • Action needed</span>
         </div>
-        <button type="button" class="mini-btn light" onclick="selectFeature('Edit Profile')">Complete</button>
+        <button type="button" class="act-btn outline" onclick="openFeatureModal('Edit Profile')">Complete</button>
       </div>
 
-      <div class="status-box">
+      <div class="status-card">
         <div>
-          <strong>₹ 0.00</strong>
+          <strong id="duesText">₹ 0.00</strong>
           <span>Academic Dues • Cleared</span>
         </div>
-        <button type="button" class="mini-btn light" onclick="selectFeature('FEES')">Fees</button>
+        <button type="button" class="act-btn outline" onclick="openFeatureModal('FEES')">Fees</button>
       </div>
 
-      <div class="status-box">
+      <div class="status-card">
         <div>
           <strong>ADMIT CARD</strong>
           <span>Check and download</span>
         </div>
-        <button type="button" class="mini-btn" onclick="selectFeature('Admit Card')">Open</button>
+        <button type="button" class="act-btn" onclick="openFeatureModal('Admit Card')">Open</button>
       </div>
-    </div>
+    </section>
 
-    <div class="quick-strip">
-      <button type="button" class="quick-pill-btn primary" onclick="selectFeature('Registration Form')">Registration Form</button>
-      <button type="button" class="quick-pill-btn" onclick="selectFeature('Admit Card')">Admit Card</button>
-      <button type="button" class="quick-pill-btn" onclick="selectFeature('Time Table')">Time Table</button>
-      <button type="button" class="quick-pill-btn" onclick="selectFeature('Scan QR')">Scan QR</button>
-      <button type="button" class="quick-pill-btn" onclick="selectFeature('Edit Profile')">Edit Profile</button>
-      <button type="button" class="quick-pill-btn" onclick="selectFeature('ANNOUNCEMENTS')">ANNOUNCEMENTS (No new notices)</button>
-    </div>
+    <!-- Quick Action Buttons -->
+    <section class="quick-bar">
+      <button type="button" class="q-btn primary" onclick="openFeatureModal('Registration Form')">Registration Form</button>
+      <button type="button" class="q-btn" onclick="openFeatureModal('Admit Card')">Admit Card</button>
+      <button type="button" class="q-btn" onclick="openFeatureModal('Time Table')">Time Table</button>
+      <button type="button" class="q-btn" onclick="openFeatureModal('Scan QR')">Scan QR</button>
+      <button type="button" class="q-btn" onclick="openFeatureModal('Edit Profile')">Edit Profile</button>
+      <button type="button" class="q-btn" onclick="openFeatureModal('ANNOUNCEMENTS')">ANNOUNCEMENTS (No new notices)</button>
+    </section>
 
-    <div class="feature-grid-2">
+    <!-- Main Workspace Grid -->
+    <section class="main-grid">
       <div>
-        <div class="ui-card">
-          <div class="ui-card-head">
+        <div class="panel">
+          <div class="panel-head">
             <h3>Academic Overview</h3>
-            <span class="badge-tag">1st Semester</span>
+            <span class="pill-blue">1st Semester</span>
           </div>
-          <div class="overview-grid-4">
-            <div class="stat-tile">
-              <div class="s-lbl">Attendance</div>
-              <div class="s-num">97.4%</div>
-              <div class="s-note">Academic record</div>
+
+          <div class="overview-4">
+            <div class="ov-box">
+              <div class="lbl">Attendance</div>
+              <div class="val" id="attendanceVal">97.4%</div>
+              <div class="sub">Academic record</div>
             </div>
-            <div class="stat-tile">
-              <div class="s-lbl">Quizzes</div>
-              <div class="s-num">0</div>
-              <div class="s-note">Completed</div>
+            <div class="ov-box">
+              <div class="lbl">Quizzes</div>
+              <div class="val">0</div>
+              <div class="sub">Completed</div>
             </div>
-            <div class="stat-tile">
-              <div class="s-lbl">LMS Progress</div>
-              <div class="s-num">2</div>
-              <div class="s-note">Classrooms</div>
+            <div class="ov-box">
+              <div class="lbl">LMS Progress</div>
+              <div class="val">2</div>
+              <div class="sub">Classrooms</div>
             </div>
-            <div class="stat-tile">
-              <div class="s-lbl">Results</div>
-              <div class="s-num">View</div>
-              <div class="s-note">Previous semesters</div>
+            <div class="ov-box">
+              <div class="lbl">Results</div>
+              <div class="val">View</div>
+              <div class="sub">Previous semesters</div>
             </div>
           </div>
 
-          <div class="resource-row">
-            <button type="button" class="res-chip" onclick="selectFeature('FEEDBACK')">FEEDBACK</button>
-            <button type="button" class="res-chip" onclick="selectFeature('AI TRENDS')">AI TRENDS</button>
-            <button type="button" class="res-chip" onclick="selectFeature('MOOC')">MOOC</button>
-            <button type="button" class="res-chip" onclick="selectFeature('QUESTION BANK')">QUESTION BANK</button>
-            <button type="button" class="res-chip" onclick="selectFeature('IDEAPAD')">IDEAPAD</button>
-            <button type="button" class="res-chip" onclick="selectFeature('SCHEME')">SCHEME</button>
-            <button type="button" class="res-chip" onclick="selectFeature('FEES')">FEES</button>
+          <div class="sub-tools">
+            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('FEEDBACK')">FEEDBACK</button>
+            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('AI TRENDS')">AI TRENDS</button>
+            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('MOOC')">MOOC</button>
+            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('QUESTION BANK')">QUESTION BANK</button>
+            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('IDEAPAD')">IDEAPAD</button>
+            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('SCHEME')">SCHEME</button>
+            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('FEES')">FEES</button>
           </div>
         </div>
 
-        <div class="ui-card">
-          <div class="ui-card-head">
+        <div class="panel">
+          <div class="panel-head">
             <h3>Today's Schedule</h3>
-            <button type="button" class="mini-btn light" onclick="selectFeature('Time Table')">View Full</button>
+            <button type="button" class="act-btn outline" onclick="openFeatureModal('Time Table')">View Full</button>
           </div>
           <p style="font-size: 0.82rem; color: #64748b;">No classes are scheduled for today.</p>
         </div>
 
-        <div class="ui-card">
-          <div class="ui-card-head">
+        <div class="panel">
+          <div class="panel-head">
             <h3>PROFILE UPDATE REQUESTS</h3>
-            <span class="badge-approved">Approved</span>
+            <span class="pill-green" id="profileReqBadge">Approved</span>
           </div>
-          <p style="font-size: 0.78rem; color: #334155; margin-bottom: 4px;">
-            <strong>Personal Details</strong> • Submitted Sep 10, 2026 10:18 PM
+          <p style="font-size: 0.8rem; color: #334155; margin-bottom: 4px;">
+            <strong id="profileSummaryName">Personal Details</strong> • Submitted Sep 10, 2026 10:18 PM
           </p>
-          <p style="font-size: 0.76rem; color: #64748b;">
-            Requested changes &amp; primary proof verified on record.
+          <p style="font-size: 0.76rem; color: #64748b;" id="profileSummaryDetail">
+            Requested Changes &amp; Primary Proof verified on record.
           </p>
         </div>
       </div>
 
       <div>
-        <div class="ui-card">
-          <div class="ui-card-head">
+        <div class="panel">
+          <div class="panel-head">
             <h3>Actions Required</h3>
-            <span class="badge-tag">3 Pending</span>
+            <span class="pill-blue" id="pendingCountBadge">3 Pending</span>
           </div>
 
-          <div class="action-row-card">
+          <div class="act-card">
             <div>
               <strong>TRAINING • C Programming and Data Structures &amp; Algorithms (DS...)</strong>
               <span>Trainer: Aditya Krishna Gupta • Last date: N/A</span>
             </div>
-            <button type="button" class="mini-btn" onclick="selectFeature('Register Now — DS & Algorithms')">Register Now</button>
+            <button type="button" class="act-btn" onclick="openFeatureModal('Register Now — DS & Algorithms')">Register Now</button>
           </div>
 
-          <div class="action-row-card">
+          <div class="act-card">
             <div>
               <strong>IKS • Vedic Algebra &amp; Cryptography</strong>
               <span>Course Code: IKS-401 • 3 Credits • Elective registration</span>
             </div>
-            <button type="button" class="mini-btn light" onclick="selectFeature('Vedic Algebra & Cryptography Details')">View Details</button>
+            <button type="button" class="act-btn outline" onclick="openFeatureModal('Vedic Algebra & Cryptography Details')">View Details</button>
           </div>
 
-          <div class="action-row-card">
+          <div class="act-card">
             <div>
               <strong>IKS • Indian Metallurgy &amp; Traditional Craft Systems</strong>
               <span>Course Code: IKS-405 • 2 Credits • Elective registration</span>
             </div>
-            <button type="button" class="mini-btn light" onclick="selectFeature('Indian Metallurgy Details')">View Details</button>
+            <button type="button" class="act-btn outline" onclick="openFeatureModal('Indian Metallurgy Details')">View Details</button>
           </div>
         </div>
 
-        <div class="ui-card">
-          <div class="ui-card-head">
+        <div class="panel">
+          <div class="panel-head">
             <h3>University Notice Board</h3>
-            <span class="badge-tag">7 Notices</span>
+            <span class="pill-blue">7 Notices</span>
           </div>
-          <div class="notice-line">
-            <span class="notice-date">Aug 11</span>
+          <div class="notice-item">
+            <span class="n-badge">Aug 11</span>
             <span>Revised Process for Event Registration and Student Participation</span>
           </div>
-          <div class="notice-line">
-            <span class="notice-date">Aug 7</span>
+          <div class="notice-item">
+            <span class="n-badge">Aug 7</span>
             <span>New Doctor's Phenyl and Vim bar</span>
           </div>
-          <div class="notice-line">
-            <span class="notice-date">Oct 1</span>
+          <div class="notice-item">
+            <span class="n-badge">Oct 1</span>
             <span>Constitution of QCFI Committee</span>
           </div>
         </div>
 
-        <div class="ui-card">
-          <div class="ui-card-head">
+        <div class="panel">
+          <div class="panel-head">
             <h3>Complete your profile</h3>
           </div>
           <p style="font-size: 0.78rem; color: #475569; margin-bottom: 10px;">
             Finish your profile to unlock attendance and ensure records are up to date.
           </p>
-          <button type="button" class="mini-btn light" onclick="selectFeature('Edit Profile')">Edit Profile</button>
+          <button type="button" class="act-btn outline" onclick="openFeatureModal('Edit Profile')">Edit Profile</button>
         </div>
       </div>
-    </div>
+    </section>
+  </main>
 
-    <div id="liveFeatureBox" class="live-feature-box">
-      <h4 id="liveFeatureTitle">Active Module: Dashboard</h4>
-      <p id="liveFeatureDesc">
-        e-Parakh 2.0 Dashboard — Attendance: 97.4%, Quizzes: 0 Completed, LMS Classrooms: 2, Academic Dues: ₹ 0.00.
-      </p>
-    </div>
-  </section>
-
-  <section id="credits" class="lower-section">
-    <div class="credits-column">
-      <div class="credit-card">
-        <div class="credit-head">
-          <span class="credit-badge">★</span>
-          <span>Conceptualised By</span>
-        </div>
-        <div class="credit-person">
-          <strong>Prof. Yogesh Upadhyay</strong>
-          <span>Vice Chancellor, ITM University, Gwalior</span>
-        </div>
-        <div class="credit-person">
-          <strong>Dr. Vani Agrawal</strong>
-          <span>Director IQAC, ITM University, Gwalior</span>
-        </div>
-      </div>
-
-      <div class="credit-card">
-        <div class="credit-head">
-          <span class="credit-badge">&lt;/&gt;</span>
-          <span>Designed &amp; Developed</span>
-        </div>
-        <div class="credit-person">
-          <strong>Mohd. Ziya Khan</strong>
-          <span>Student Intern, ITM University, Gwalior</span>
-        </div>
-      </div>
-
-      <div class="credit-card">
-        <div class="credit-head">
-          <span class="credit-badge">🎧</span>
-          <span>Technical Support</span>
-        </div>
-        <div class="credit-person">
-          <strong>Naman Jain</strong>
-        </div>
-        <div class="credit-contact">📞 +91 7970109261</div>
-        <div class="credit-contact">✉ <a href="mailto:ziyakhan.itmun@itmuniversity.ac.in">ziyakhan.itmun@itmuniversity.ac.in</a></div>
-      </div>
-    </div>
-
-    <div id="dashboard-analytics" class="analytics-shell">
-      <div class="analytics-topbar">
-        <h3>Dashboard • Institutional Overview</h3>
-        <button type="button" class="login-btn" onclick="openLogin()">Login</button>
-      </div>
-
-      <div class="kpi-row">
-        <div class="kpi-box">
-          <div class="kpi-label">Faculty</div>
-          <div class="kpi-val">348</div>
-          <div class="kpi-sub">Active accounts</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">Students</div>
-          <div class="kpi-val">9,844</div>
-          <div class="kpi-sub">Registered students</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">Feedbacks</div>
-          <div class="kpi-val">0</div>
-          <div class="kpi-sub">0% rate</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">Events</div>
-          <div class="kpi-val">1,210</div>
-          <div class="kpi-sub">2 active</div>
-        </div>
-      </div>
-
-      <div class="charts-row">
-        <div class="chart-card">
-          <div class="chart-title">Faculty Performance</div>
-          <div class="bar-chart" aria-hidden="true">
-            <div class="bar-col" style="height: 36%;"></div>
-            <div class="bar-col" style="height: 52%;"></div>
-            <div class="bar-col" style="height: 48%;"></div>
-            <div class="bar-col" style="height: 74%;"></div>
-            <div class="bar-col" style="height: 62%;"></div>
-            <div class="bar-col" style="height: 88%;"></div>
-            <div class="bar-col" style="height: 70%;"></div>
-          </div>
-        </div>
-
-        <div class="chart-card">
-          <div class="chart-title">Student Feedback Trend</div>
-          <svg class="trend-svg" viewBox="0 0 220 110" aria-hidden="true">
-            <line x1="12" y1="96" x2="208" y2="96" stroke="#cbd5e1" stroke-width="1" />
-            <polyline
-              fill="none"
-              stroke="#2563eb"
-              stroke-width="2.5"
-              points="16,86 54,78 92,66 130,52 168,34 204,20"
-            />
-            <circle cx="16" cy="86" r="3" fill="#2563eb" />
-            <circle cx="92" cy="66" r="3" fill="#2563eb" />
-            <circle cx="168" cy="34" r="3" fill="#2563eb" />
-            <circle cx="204" cy="20" r="3.5" fill="#1d4ed8" />
-          </svg>
-        </div>
-      </div>
-
-      <div id="sessionBanner" class="session-banner">
-        e-Parakh 2.0 Portal Active — All modules available above; use Login for username &amp; password sign-in.
-      </div>
-    </div>
-  </section>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>e-Parakh • © 2025 ITM University. All rights reserved.</div>
-      <div class="footer-links">
-        <a href="#about">Home</a>
-        <a href="#portal-features">Role Hierarchy</a>
-        <a href="#credits">Credits</a>
-        <button type="button" onclick="openLogin()">Login</button>
-        <a href="#about">Terms &amp; Conditions</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- e-Parakh Login Modal -->
-  <div id="loginModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
-    <div class="login-card">
-      <button type="button" class="modal-close" onclick="closeLogin()" aria-label="Close">&times;</button>
-
-      <div class="login-brand-box">
-        <div class="login-itm-crest">ITM</div>
-        <div class="login-crest-sub">UNIVERSITY • GWALIOR • MP • INDIA</div>
-        <h2 id="loginHeading">e-Parakh Login</h2>
-        <div class="login-sub">Transformative Academic Development Mechanism</div>
-      </div>
-
-      <form onsubmit="submitLogin(event)">
-        <div class="field">
-          <label for="userIdInput">Email / Username</label>
-          <input
-            id="userIdInput"
-            type="text"
-            placeholder="Enter email or username"
-            autocomplete="off"
-            required
-          />
-        </div>
-
-        <div class="field">
-          <label for="passwordInput">Password</label>
-          <div class="password-wrap">
-            <input
-              id="passwordInput"
-              type="password"
-              placeholder="Enter password"
-              autocomplete="new-password"
-              required
-            />
-            <button
-              type="button"
-              class="eye-toggle"
-              onclick="togglePasswordVisibility()"
-              aria-label="Toggle password visibility"
-            >
-              👁
-            </button>
-          </div>
-        </div>
-
-        <div class="forgot-row">
-          <button type="button" class="forgot-link" onclick="handleForgotPassword()">Forgot password?</button>
-        </div>
-
-        <button type="submit" class="signin-btn">Sign In</button>
-        <div id="loginMsg" class="modal-status"></div>
-        <div class="login-hint-foot">Enter your registered email and password to login</div>
-      </form>
+  <!-- Interactive Feature Modal -->
+  <div id="featureModal" class="drawer-bg" role="dialog" aria-modal="true">
+    <div class="drawer-card">
+      <button type="button" class="drawer-close" onclick="closeFeatureModal()" aria-label="Close">&times;</button>
+      <h3 id="modalTitle">Module</h3>
+      <div id="modalSub" class="drawer-sub">e-Parakh 2.0 Interactive Workspace</div>
+      <div id="modalBody"></div>
     </div>
   </div>
 
   <script>
-    const honorisRecipients = [
-      { name: "Honoris Recipient 01", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM" },
-      { name: "Honoris Recipient 02", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM (1)" },
-      { name: "Honoris Recipient 03", base: "photos/WhatsApp Image 2026-11-28 at 12.56.11 PM" },
-      { name: "Honoris Recipient 04", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM" },
-      { name: "Honoris Recipient 05", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM (1)" },
-      { name: "Honoris Recipient 06", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM" },
-      { name: "Honoris Recipient 07", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM (1)" },
-      { name: "Honoris Recipient 08", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM" },
-      { name: "Honoris Recipient 09", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM (1)" },
-      { name: "Honoris Recipient 10", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM" },
-      { name: "Honoris Recipient 11", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM (1)" }
-    ];
-
-    const featureNotes = {
-      "Dashboard": "e-Parakh 2.0 Dashboard — Attendance: 97.4%, Quizzes: 0 Completed, LMS Classrooms: 2, Academic Dues: ₹ 0.00.",
-      "Apply for Exam": "Examination Portal — Check semester registration eligibility, exam schedules, and application status.",
-      "Placements": "Placements & Career Cell — View campus placement drives, readiness updates, and training tracks.",
-      "Trainings": "Technical & Skill Trainings — C Programming and Data Structures & Algorithms (Trainer: Aditya Krishna Gupta).",
-      "IKS/Events": "Indian Knowledge System (IKS) & Events — Vedic Algebra & Cryptography (IKS-401) and Indian Metallurgy (IKS-405).",
-      "Grievances": "Grievance Redressal — Submit or track academic or administrative support requests.",
-      "Achievements": "Achievements — Track awards, competitions, and milestones.",
-      "Events": "University Events — View upcoming ITM University workshops, seminars, and cultural events.",
-      "Hostel": "Hostel & Campus Services — Check hostel allocation, notices, and campus facilities.",
-      "Registration Form": "Registration Form — Semester registration details and submission status.",
-      "Admit Card": "Examination Admit Card — Check and download hall ticket details.",
-      "Time Table": "Time Table — Class and academic schedule overview.",
-      "Scan QR": "Scan QR — Quick QR scan for campus and session verification.",
-      "Edit Profile": "Edit Profile — Profile Completion: 75% • Personal details request Approved.",
-      "ANNOUNCEMENTS": "Announcements — No new notices right now.",
-      "FEEDBACK": "Feedback — Submit course and academic feedback.",
-      "AI TRENDS": "AI Trends & The Neural Note — Explore emerging AI topics and university updates.",
-      "MOOC": "MOOC Courses — Track online certification and credit-linked courses.",
-      "QUESTION BANK": "Question Bank — Access previous patterns and practice resources.",
-      "IDEAPAD": "Ideapad — Submit project and innovation ideas.",
-      "SCHEME": "Academic Scheme — View syllabus and credit scheme.",
-      "FEES": "Academic Dues & Fees — Current Academic Dues: ₹ 0.00.",
-      "Register Now — DS & Algorithms": "Registration opened for C Programming and Data Structures & Algorithms training.",
-      "Vedic Algebra & Cryptography Details": "Course Code: IKS-401 (3 Credits) — Indian Knowledge System elective registration.",
-      "Indian Metallurgy Details": "Course Code: IKS-405 (2 Credits) — Indian Knowledge System elective registration."
+    const state = {
+      fullName: "Abhay Singh Kushwah",
+      username: "abhaysk27012008@gmail.com",
+      rollNo: "BETN1CS26134",
+      section: "CSE Core • Section C • 1st Sem",
+      phone: "+91 00000 00000",
+      completion: 75,
+      registeredDs: false,
+      examApplied: false,
+      grievanceSubmitted: false,
+      feedbackSubmitted: false,
+      ideaSubmitted: false
     };
 
     function setImageWithFallback(imgEl, basePath) {
       const exts = [".jpeg", ".jpg", ".png", ".JPG", ".JPEG"];
-      let index = 0;
+      let idx = 0;
       imgEl.src = basePath + exts[0];
       imgEl.onerror = function () {
-        index += 1;
-        if (index < exts.length) {
-          imgEl.src = basePath + exts[index];
+        idx += 1;
+        if (idx < exts.length) {
+          imgEl.src = basePath + exts[idx];
         } else {
           imgEl.onerror = null;
         }
       };
     }
 
-    function buildRecipientNode(person) {
-      const wrapper = document.createElement("div");
-      wrapper.className = "recipient-item";
-
-      const img = document.createElement("img");
-      img.className = "recipient-photo";
-      img.alt = person.name;
-      setImageWithFallback(img, person.base);
-
-      const label = document.createElement("div");
-      label.className = "recipient-name";
-      label.textContent = person.name;
-
-      wrapper.appendChild(img);
-      wrapper.appendChild(label);
-      return wrapper;
-    }
-
-    const honorisTrack = document.getElementById("honorisTrack");
-    [...honorisRecipients, ...honorisRecipients].forEach((person) => {
-      honorisTrack.appendChild(buildRecipientNode(person));
+    document.querySelectorAll("img[data-photo-base]").forEach((img) => {
+      setImageWithFallback(img, img.dataset.photoBase);
     });
 
-    document.querySelectorAll("img[data-photo-base]").forEach((imgEl) => {
-      setImageWithFallback(imgEl, imgEl.dataset.photoBase);
-    });
-
-    function selectFeature(name, btnEl) {
-      if (btnEl) {
-        document.querySelectorAll(".mod-btn").forEach((b) => b.classList.remove("active"));
-        btnEl.classList.add("active");
-      }
-      document.getElementById("liveFeatureTitle").textContent = `Active Module: ${name}`;
-      document.getElementById("liveFeatureDesc").textContent =
-        featureNotes[name] || `${name} module selected in e-Parakh 2.0.`;
+    function refreshProfileUI() {
+      document.getElementById("topUserLabel").textContent = state.username;
+      document.getElementById("welcomeHeading").textContent = `Welcome back, ${state.fullName} 👋`;
+      document.getElementById("welcomeSub").textContent =
+        `${state.username} • Roll: ${state.rollNo} • ${state.section} • ITM University, Gwalior`;
+      document.getElementById("profileCompletionText").textContent = `${state.completion}%`;
+      document.getElementById("profileSummaryName").textContent =
+        `${state.fullName} (${state.rollNo})`;
+      document.getElementById("profileSummaryDetail").textContent =
+        `${state.section} • Contact: ${state.phone} • Completion: ${state.completion}%`;
     }
 
-    function openLogin() {
-      document.getElementById("userIdInput").value = "";
-      document.getElementById("passwordInput").value = "";
-      document.getElementById("loginMsg").textContent = "";
-      document.getElementById("loginModal").classList.add("open");
-      setTimeout(() => {
-        document.getElementById("userIdInput").focus();
-      }, 50);
-    }
-
-    function closeLogin() {
-      document.getElementById("loginModal").classList.remove("open");
-    }
-
-    function togglePasswordVisibility() {
-      const passInput = document.getElementById("passwordInput");
-      passInput.type = passInput.type === "password" ? "text" : "password";
-    }
-
-    function handleForgotPassword() {
-      const enteredId = document.getElementById("userIdInput").value.trim();
-      const statusEl = document.getElementById("loginMsg");
-      if (!enteredId) {
-        statusEl.style.color = "#b45309";
-        statusEl.textContent = "Enter your email or username above to reset password.";
-        return;
-      }
-      statusEl.style.color = "#15803d";
-      statusEl.textContent = `Password reset instructions prepared for ${enteredId}.`;
-    }
-
-    function submitLogin(event) {
-      event.preventDefault();
-      const uid = document.getElementById("userIdInput").value.trim();
-      const pass = document.getElementById("passwordInput").value;
-      const statusEl = document.getElementById("loginMsg");
-
-      if (!uid || !pass) {
-        statusEl.style.color = "#dc2626";
-        statusEl.textContent = "Please enter both email/username and password.";
-        return;
+    function openFeatureModal(featureName, tabEl) {
+      if (tabEl) {
+        document.querySelectorAll(".mod-tab").forEach((b) => b.classList.remove("active"));
+        tabEl.classList.add("active");
       }
 
-      statusEl.style.color = "#15803d";
-      statusEl.textContent = `Signed in as ${uid}.`;
-      document.getElementById("sessionText").textContent = uid;
-      document.getElementById("sessionBanner").textContent =
-        `Signed In (${uid}) — All e-Parakh 2.0 portal modules and features active.`;
+      const titleEl = document.getElementById("modalTitle");
+      const subEl = document.getElementById("modalSub");
+      const bodyEl = document.getElementById("modalBody");
 
-      setTimeout(() => {
-        closeLogin();
-        document.getElementById("portal-features").scrollIntoView({ behavior: "smooth" });
-      }, 450);
+      titleEl.textContent = featureName;
+      subEl.textContent = `e-Parakh 2.0 • ${state.fullName} (${state.rollNo})`;
+
+      if (featureName === "Edit Profile") {
+        bodyEl.innerHTML = `
+          <form onsubmit="saveProfileForm(event)">
+            <div class="form-field">
+              <label>Full Name</label>
+              <input id="pfName" type="text" value="${state.fullName}" required />
+            </div>
+            <div class="form-field">
+              <label>Email / Username</label>
+              <input id="pfUser" type="text" value="${state.username}" required />
+            </div>
+            <div class="form-field">
+              <label>Roll Number</label>
+              <input id="pfRoll" type="text" value="${state.rollNo}" required />
+            </div>
+            <div class="form-field">
+              <label>Program &amp; Section</label>
+              <input id="pfSec" type="text" value="${state.section}" required />
+            </div>
+            <div class="form-field">
+              <label>Mobile Number</label>
+              <input id="pfPhone" type="text" value="${state.phone}" required />
+            </div>
+            <div class="form-field">
+              <label>Profile Completion (%)</label>
+              <select id="pfComp">
+                <option value="75" ${state.completion === 75 ? "selected" : ""}>75%</option>
+                <option value="85" ${state.completion === 85 ? "selected" : ""}>85%</option>
+                <option value="95" ${state.completion === 95 ? "selected" : ""}>95%</option>
+                <option value="100" ${state.completion === 100 ? "selected" : ""}>100%</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-blue">Save Profile</button>
+            <div id="modalFeedback" class="feedback-ok"></div>
+          </form>
+        `;
+      } else if (featureName === "Login") {
+        bodyEl.innerHTML = `
+          <form onsubmit="saveLoginSwitch(event)">
+            <div class="form-field">
+              <label>Email / Username</label>
+              <input id="lgUser" type="text" value="${state.username}" required />
+            </div>
+            <div class="form-field">
+              <label>Password</label>
+              <input id="lgPass" type="password" placeholder="Enter password" required />
+            </div>
+            <div style="text-align:right; margin-bottom:10px;">
+              <button type="button" class="sub-tool-btn" onclick="document.getElementById('modalFeedback').textContent='Password reset link prepared for your account.'">Forgot password?</button>
+            </div>
+            <button type="submit" class="btn-blue">Sign In</button>
+            <div id="modalFeedback" class="feedback-ok"></div>
+          </form>
+        `;
+      } else if (featureName === "Scan QR") {
+        bodyEl.innerHTML = `
+          <div class="qr-box">
+            <div class="qr-matrix" aria-hidden="true"></div>
+            <p style="font-size:0.8rem; font-weight:700;">Pass Code: ${state.rollNo} • ITM-GWL</p>
+            <p style="font-size:0.74rem; color:#64748b;">Scan QR for Attendance, Lab Entry &amp; Campus Check-in</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-blue" onclick="document.getElementById('modalFeedback').textContent='QR Attendance & Gate Pass Verified for ${state.rollNo}!'">Verify Campus QR</button>
+            <button type="button" class="act-btn outline" onclick="document.getElementById('modalFeedback').textContent='QR Pass downloaded for ${state.fullName}.'">Download QR Pass</button>
+          </div>
+          <div id="modalFeedback" class="feedback-ok"></div>
+        `;
+      } else if (featureName === "Admit Card") {
+        bodyEl.innerHTML = `
+          <table class="info-table">
+            <tr><th>Student Name</th><td>${state.fullName}</td></tr>
+            <tr><th>Roll Number</th><td>${state.rollNo}</td></tr>
+            <tr><th>Semester</th><td>1st Semester (2026–2027)</td></tr>
+            <tr><th>Exam Center</th><td>ITM University, Turari Campus, Gwalior</td></tr>
+            <tr><th>Status</th><td>Eligible &amp; Approved</td></tr>
+          </table>
+          <button type="button" class="btn-blue" onclick="window.print()">Print / Save Admit Card</button>
+          <div id="modalFeedback" class="feedback-ok"></div>
+        `;
+      } else if (featureName === "Time Table") {
+        bodyEl.innerHTML = `
+          <table class="info-table">
+            <thead>
+              <tr><th>Day / Slot</th><th>Subject / Lab</th><th>Venue</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Monday • 09:30 AM</td><td>C Programming Theory</td><td>CS Block — Room 204</td></tr>
+              <tr><td>Tuesday • 11:15 AM</td><td>Digital Logic Design</td><td>CS Block — Room 204</td></tr>
+              <tr><td>Wednesday • 02:00 PM</td><td>C Programming Lab</td><td>MG 505 Lab</td></tr>
+              <tr><td>Thursday • 10:20 AM</td><td>Digital Tools &amp; Office Suite</td><td>Computing Lab</td></tr>
+            </tbody>
+          </table>
+          <div id="modalFeedback" class="feedback-ok">Schedule synced with e-Parakh 2.0.</div>
+        `;
+      } else if (featureName === "Apply for Exam" || featureName === "Registration Form") {
+        bodyEl.innerHTML = `
+          <p style="font-size:0.82rem; margin-bottom:10px;">
+            Semester registration &amp; examination form for <strong>${state.fullName}</strong> (${state.rollNo}).
+          </p>
+          <div class="form-field">
+            <label>Selected Examination Session</label>
+            <select id="exSession">
+              <option>1st Semester End-Term Examinations (Dec 2026)</option>
+              <option>Practical &amp; Viva Assessment</option>
+            </select>
+          </div>
+          <button type="button" class="btn-blue" onclick="state.examApplied=true; document.getElementById('modalFeedback').textContent='Examination / Registration Form submitted for ${state.rollNo}!'">Submit Form</button>
+          <div id="modalFeedback" class="feedback-ok">${state.examApplied ? "Form already submitted on record." : ""}</div>
+        `;
+      } else if (featureName === "Register Now — DS & Algorithms" || featureName === "Trainings") {
+        bodyEl.innerHTML = `
+          <p style="font-size:0.82rem; margin-bottom:10px;">
+            <strong>C Programming and Data Structures &amp; Algorithms</strong><br/>
+            Trainer: Aditya Krishna Gupta • Status: ${state.registeredDs ? "Registered" : "Open for Registration"}
+          </p>
+          <button type="button" class="btn-blue" onclick="state.registeredDs=true; document.getElementById('modalFeedback').textContent='Registered successfully for C Programming & DSA Training!'">Confirm Registration</button>
+          <div id="modalFeedback" class="feedback-ok"></div>
+        `;
+      } else if (featureName === "Grievances") {
+        bodyEl.innerHTML = `
+          <div class="form-field">
+            <label>Grievance Category</label>
+            <select><option>Academic / Timetable</option><option>Portal / Profile</option><option>Infrastructure</option></select>
+          </div>
+          <div class="form-field">
+            <label>Description</label>
+            <textarea rows="3" placeholder="Write your grievance details..."></textarea>
+          </div>
+          <button type="button" class="btn-blue" onclick="state.grievanceSubmitted=true; document.getElementById('modalFeedback').textContent='Grievance ticket #GRV-2026-104 submitted!'">Submit Grievance</button>
+          <div id="modalFeedback" class="feedback-ok"></div>
+        `;
+      } else if (featureName === "FEEDBACK") {
+        bodyEl.innerHTML = `
+          <div class="form-field">
+            <label>Course / Faculty Feedback</label>
+            <select><option>C Programming</option><option>Digital Logic Design</option><option>Digital Tools</option></select>
+          </div>
+          <div class="form-field">
+            <label>Comments</label>
+            <textarea rows="3" placeholder="Share your feedback..."></textarea>
+          </div>
+          <button type="button" class="btn-blue" onclick="state.feedbackSubmitted=true; document.getElementById('modalFeedback').textContent='Thank you! Course feedback recorded.'">Submit Feedback</button>
+          <div id="modalFeedback" class="feedback-ok"></div>
+        `;
+      } else if (featureName === "IDEAPAD") {
+        bodyEl.innerHTML = `
+          <div class="form-field">
+            <label>Idea / Project Title</label>
+            <input type="text" placeholder="e.g., Smart Campus & AI Utility" />
+          </div>
+          <div class="form-field">
+            <label>Summary</label>
+            <textarea rows="3" placeholder="Describe your innovation idea..."></textarea>
+          </div>
+          <button type="button" class="btn-blue" onclick="state.ideaSubmitted=true; document.getElementById('modalFeedback').textContent='Idea submitted to ITM Ideapad cell!'">Submit Idea</button>
+          <div id="modalFeedback" class="feedback-ok"></div>
+        `;
+      } else {
+        const summaries = {
+          "Dashboard": "Attendance: 97.4% • Quizzes: 0 • LMS Classrooms: 2 • Academic Dues: ₹ 0.00.",
+          "Placements": "Career & Placement Cell — Training readiness, skill sessions, and placement updates.",
+          "IKS/Events": "IKS-401 Vedic Algebra & Cryptography (3 Credits) • IKS-405 Indian Metallurgy (2 Credits).",
+          "Achievements": "Academic & co-curricular achievements tracked for 1st Semester.",
+          "Events": "University workshops, seminars, hackathons, and cultural programs at ITM Gwalior.",
+          "Hostel": "Hostel & day-scholar campus pass and facility status.",
+          "ANNOUNCEMENTS": "No new notices at the moment.",
+          "AI TRENDS": "AI Trends & The Neural Note — Generative AI, data structures, and modern computing.",
+          "MOOC": "MOOC Courses — Credit-linked online certification modules.",
+          "QUESTION BANK": "Question Bank — Practice sets and exam preparation guides.",
+          "SCHEME": "Academic Scheme — 1st Semester CSE credit & evaluation scheme.",
+          "FEES": "Academic Dues: ₹ 0.00 (Cleared) • No pending fee balance.",
+          "Vedic Algebra & Cryptography Details": "Course Code: IKS-401 • 3 Credits • Indian Knowledge System elective.",
+          "Indian Metallurgy Details": "Course Code: IKS-405 • 2 Credits • Indian Knowledge System elective."
+        };
+        bodyEl.innerHTML = `
+          <p style="font-size:0.85rem; color:#1e293b; margin-bottom:12px;">
+            ${summaries[featureName] || `${featureName} module active in e-Parakh 2.0.`}
+          </p>
+          <button type="button" class="btn-blue" onclick="document.getElementById('modalFeedback').textContent='${featureName} action confirmed.'">Confirm</button>
+          <div id="modalFeedback" class="feedback-ok"></div>
+        `;
+      }
+
+      document.getElementById("featureModal").classList.add("open");
     }
 
-    document.getElementById("loginModal").addEventListener("click", function (e) {
+    function saveProfileForm(e) {
+      e.preventDefault();
+      state.fullName = document.getElementById("pfName").value.trim() || state.fullName;
+      state.username = document.getElementById("pfUser").value.trim() || state.username;
+      state.rollNo = document.getElementById("pfRoll").value.trim() || state.rollNo;
+      state.section = document.getElementById("pfSec").value.trim() || state.section;
+      state.phone = document.getElementById("pfPhone").value.trim() || state.phone;
+      state.completion = Number(document.getElementById("pfComp").value) || state.completion;
+      refreshProfileUI();
+      document.getElementById("modalFeedback").textContent = "Profile updated and saved successfully!";
+    }
+
+    function saveLoginSwitch(e) {
+      e.preventDefault();
+      const u = document.getElementById("lgUser").value.trim();
+      if (u) {
+        state.username = u;
+        refreshProfileUI();
+      }
+      document.getElementById("modalFeedback").textContent = `Signed in as ${state.username}`;
+      setTimeout(closeFeatureModal, 450);
+    }
+
+    function closeFeatureModal() {
+      document.getElementById("featureModal").classList.remove("open");
+    }
+
+    document.getElementById("featureModal").addEventListener("click", function (e) {
       if (e.target === this) {
-        closeLogin();
+        closeFeatureModal();
       }
     });
+
+    refreshProfileUI();
   </script>
 </body>
 </html>
