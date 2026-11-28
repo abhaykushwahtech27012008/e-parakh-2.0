@@ -542,7 +542,7 @@
       color: #334155;
     }
 
-    /* Post-Login Dashboard Workspace */
+    /* Post-Login Workspace */
     .logged-dashboard-wrap {
       max-width: 1240px;
       margin: 18px auto 44px;
@@ -583,171 +583,180 @@
       color: #ffffff;
     }
 
-    .welcome-card {
-      background: linear-gradient(120deg, #eff6ff 0%, #dbeafe 55%, #e0f2fe 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: 14px;
-      padding: 18px 20px;
+    .exam-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .exam-top-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
-    .welcome-user {
-      display: flex;
-      align-items: center;
       gap: 14px;
       flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #e2e8f0;
     }
 
-    .welcome-avatar {
-      width: 66px;
-      height: 66px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 2px solid #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
-      background: #cbd5e1;
+    .exam-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .welcome-user h2 {
-      font-size: 1.3rem;
+    .exam-crest {
+      background: #991b1b;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.06em;
+      padding: 8px 12px;
+      border-radius: 6px;
+      line-height: 1.05;
+      text-align: center;
+    }
+
+    .exam-crest span {
+      display: block;
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #fecaca;
+    }
+
+    .exam-title-block h2 {
+      font-size: 1.15rem;
       font-weight: 800;
       color: #0f172a;
     }
 
-    .welcome-user p {
+    .exam-title-block p {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+
+    .session-meta-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+    }
+
+    .session-meta-strip strong {
+      color: #0f172a;
+    }
+
+    .sec-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin: 14px 0 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .student-info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px 12px;
+      margin-bottom: 16px;
+    }
+
+    .info-cell {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      background: #fcfdff;
+    }
+
+    .info-cell .k {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    .info-cell .v {
       font-size: 0.82rem;
-      color: #334155;
+      font-weight: 600;
+      color: #0f172a;
       margin-top: 2px;
     }
 
-    .campus-badge {
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 14px;
-      text-align: right;
+    .course-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 16px;
     }
 
-    .campus-badge strong {
-      display: block;
-      font-size: 0.85rem;
+    .course-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
     }
 
-    .campus-badge span {
-      font-size: 0.72rem;
-      color: #64748b;
-    }
-
-    .status-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .status-card {
-      background: var(--surface);
+    .course-table th,
+    .course-table td {
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      padding: 8px 10px;
+      text-align: left;
     }
 
-    .status-card strong {
-      display: block;
-      font-size: 0.96rem;
+    .course-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
     }
 
-    .status-card span {
-      font-size: 0.73rem;
-      color: #64748b;
-    }
-
-    .quick-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    .submitted-banner {
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
       margin-bottom: 14px;
     }
 
-    .q-btn {
-      background: var(--surface);
+    .instructions-box {
+      background: #f8fafc;
       border: 1px solid #cbd5e1;
-      color: #0f172a;
       border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+      padding: 14px 16px;
     }
 
-    .q-btn:hover {
-      border-color: var(--blue);
-      color: var(--blue);
-    }
-
-    .q-btn.primary {
-      background: var(--blue);
-      color: #ffffff;
-      border-color: var(--blue);
-    }
-
-    .action-panel-box {
-      background: var(--surface);
-      border: 2px solid #93c5fd;
-      border-radius: 12px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
-    }
-
-    .action-panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .action-panel-head h3 {
-      font-size: 1rem;
+    .instructions-box h3 {
+      font-size: 0.9rem;
       font-weight: 800;
-      color: #1d4ed8;
-    }
-
-    .close-panel-btn {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
       color: #0f172a;
-      border-radius: 6px;
-      padding: 4px 10px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      cursor: pointer;
+      margin-bottom: 8px;
     }
 
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 16px;
+    .instructions-box ol {
+      padding-left: 18px;
+      font-size: 0.8rem;
+      color: #334155;
+    }
+
+    .instructions-box li {
+      margin-bottom: 6px;
     }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px 20px;
       margin-bottom: 14px;
     }
 
@@ -760,7 +769,7 @@
     }
 
     .panel-head h3 {
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-weight: 700;
     }
 
@@ -773,19 +782,11 @@
       border-radius: 999px;
     }
 
-    .pill-green {
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
     .overview-4 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
+      margin-bottom: 14px;
     }
 
     .ov-box {
@@ -802,7 +803,7 @@
     }
 
     .ov-box .val {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       margin: 2px 0;
     }
@@ -810,101 +811,6 @@
     .ov-box .sub {
       font-size: 0.72rem;
       color: #475569;
-    }
-
-    .sub-tools {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .sub-tool-btn {
-      background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: #1e293b;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.73rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .sub-tool-btn:hover {
-      background: #dbeafe;
-      color: var(--blue);
-    }
-
-    .act-card {
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 11px 12px;
-      margin-bottom: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .act-card:last-child {
-      margin-bottom: 0;
-    }
-
-    .act-card strong {
-      display: block;
-      font-size: 0.82rem;
-    }
-
-    .act-card span {
-      display: block;
-      font-size: 0.72rem;
-      color: #64748b;
-    }
-
-    .act-btn {
-      background: var(--blue);
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 5px 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .act-btn.outline {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-    }
-
-    .notice-item {
-      border-bottom: 1px solid #f1f5f9;
-      padding: 8px 0;
-      font-size: 0.78rem;
-      color: #334155;
-    }
-
-    .notice-item:last-child {
-      border-bottom: none;
-    }
-
-    .n-badge {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      margin-right: 6px;
-    }
-
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
     }
 
     .form-field {
@@ -931,64 +837,11 @@
       background: #f8fafc;
     }
 
-    .qr-box {
-      border: 1px dashed #94a3b8;
-      border-radius: 10px;
-      padding: 14px;
-      text-align: center;
-      background: #f8fafc;
-      margin-bottom: 10px;
-    }
-
-    .qr-matrix {
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 8px;
-      background:
-        linear-gradient(90deg, #0f172a 20%, transparent 20%, transparent 40%, #0f172a 40%, #0f172a 60%, transparent 60%, transparent 80%, #0f172a 80%),
-        linear-gradient(#0f172a 20%, #ffffff 20%, #ffffff 40%, #0f172a 40%, #0f172a 60%, #ffffff 60%, #ffffff 80%, #0f172a 80%);
-      background-size: 15px 15px;
-      border: 5px solid #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
-    }
-
-    .info-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-      margin-bottom: 10px;
-    }
-
-    .info-table th,
-    .info-table td {
-      border: 1px solid var(--border);
-      padding: 7px 9px;
-      text-align: left;
-    }
-
-    .info-table th {
-      background: #f8fafc;
-      font-weight: 700;
-    }
-
     .ws-msg {
       margin-top: 8px;
       font-size: 0.8rem;
       font-weight: 700;
       color: #15803d;
-    }
-
-    .history-list {
-      margin-top: 10px;
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      font-size: 0.78rem;
-      color: #334155;
-    }
-
-    .history-list li {
-      margin-bottom: 4px;
-      margin-left: 16px;
     }
 
     /* Footer Navigation */
@@ -1217,13 +1070,11 @@
 
     @media (max-width: 960px) {
       .lower-section,
-      .main-grid,
-      .form-grid-2 {
+      .student-info-grid,
+      .session-meta-strip {
         grid-template-columns: 1fr;
       }
-      .status-grid {
-        grid-template-columns: 1fr;
-      }
+      .overview-4,
       .kpi-row {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1423,209 +1274,107 @@
     </section>
   </div>
 
-  <!-- Post-Login Dashboard Workspace -->
+  <!-- Post-Login Workspace (Defaults to Apply for Exam) -->
   <main id="portalDashboardView" class="logged-dashboard-wrap hidden">
-    <nav class="modules-bar" aria-label="Primary Modules">
-      <button type="button" class="mod-tab active" onclick="openPanel('Dashboard', this)">Dashboard</button>
-      <button type="button" class="mod-tab" onclick="openPanel('Apply for Exam', this)">Apply for Exam</button>
-      <button type="button" class="mod-tab" onclick="openPanel('Placements', this)">Placements</button>
-      <button type="button" class="mod-tab" onclick="openPanel('Trainings', this)">Trainings</button>
-      <button type="button" class="mod-tab" onclick="openPanel('IKS/Events', this)">IKS/Events</button>
-      <button type="button" class="mod-tab" onclick="openPanel('Grievances', this)">Grievances</button>
-      <button type="button" class="mod-tab" onclick="openPanel('Achievements', this)">Achievements</button>
-      <button type="button" class="mod-tab" onclick="openPanel('Events', this)">Events</button>
-      <button type="button" class="mod-tab" onclick="openPanel('Hostel', this)">Hostel</button>
+    <nav class="modules-bar" aria-label="Portal Navigation">
+      <button type="button" class="mod-tab" onclick="switchPortalTab('Dashboard', this)">Dashboard</button>
+      <button type="button" class="mod-tab active" onclick="switchPortalTab('Apply for Exam', this)">Apply for Exam</button>
+      <button type="button" class="mod-tab" onclick="switchPortalTab('Placements', this)">Placements</button>
+      <button type="button" class="mod-tab" onclick="switchPortalTab('Trainings', this)">Trainings</button>
+      <button type="button" class="mod-tab" onclick="switchPortalTab('IKS/Events', this)">IKS/Events</button>
+      <button type="button" class="mod-tab" onclick="switchPortalTab('Grievances', this)">Grievances</button>
+      <button type="button" class="mod-tab" onclick="switchPortalTab('Achievements', this)">Achievements</button>
+      <button type="button" class="mod-tab" onclick="switchPortalTab('Events', this)">Events</button>
+      <button type="button" class="mod-tab" onclick="switchPortalTab('Hostel', this)">Hostel</button>
     </nav>
 
-    <section class="welcome-card">
-      <div class="welcome-user">
-        <img
-          id="bannerAvatar"
-          class="welcome-avatar"
-          data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
-          src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
-          alt="Profile"
-        />
-        <div>
-          <h2 id="welcomeHeading">Welcome back 👋</h2>
-          <p id="welcomeSub">e-Parakh • Unified Academic Intelligence Workspace • ITM University, Gwalior</p>
+    <!-- Apply for Exam View -->
+    <section id="examFormSection" class="exam-sheet">
+      <div class="exam-top-banner">
+        <div class="exam-logo-row">
+          <div class="exam-crest">ITM<span>UNIVERSITY</span></div>
+          <div class="exam-title-block">
+            <h2>ITM UNIVERSITY • GWALIOR</h2>
+            <p>Examination Application Form — Academic Intelligence Platform (e-Parakh)</p>
+          </div>
         </div>
+        <button type="button" class="login-btn" onclick="window.print()">Print / Download Form</button>
       </div>
-      <div class="campus-badge">
-        <strong>ITM UNIVERSITY</strong>
-        <span>Gwalior • e-Parakh</span>
+
+      <div class="session-meta-strip">
+        <div><strong>Session:</strong> July – December (2026)</div>
+        <div><strong>Semester:</strong> 1st Semester</div>
+        <div><strong>Section:</strong> Section C</div>
+      </div>
+
+      <div class="sec-label">Student Information</div>
+      <div class="student-info-grid">
+        <div class="info-cell"><div class="k">Student Name</div><div class="v" id="exName">Abhay Singh Kushwah</div></div>
+        <div class="info-cell"><div class="k">Father's Name</div><div class="v">Shri Rajesh Singh Kushwah</div></div>
+        <div class="info-cell"><div class="k">Mother's Name</div><div class="v">Smt. Sunita Kushwah</div></div>
+        <div class="info-cell"><div class="k">Roll Number</div><div class="v" id="exRoll">BETN1CS26134</div></div>
+        <div class="info-cell"><div class="k">Enrollment Number</div><div class="v">ITM/2026/CS/0134</div></div>
+        <div class="info-cell"><div class="k">Date of Birth</div><div class="v">27 Jan 2008</div></div>
+        <div class="info-cell"><div class="k">Gender</div><div class="v">Male</div></div>
+        <div class="info-cell"><div class="k">Category</div><div class="v">OBC</div></div>
+        <div class="info-cell"><div class="k">Phone Number</div><div class="v">+91 98260 00134</div></div>
+        <div class="info-cell"><div class="k">Email ID</div><div class="v" id="exEmail">BETN1CS26134@itmuniversity.ac.in</div></div>
+        <div class="info-cell"><div class="k">School</div><div class="v">School of Engineering &amp; Technology</div></div>
+        <div class="info-cell"><div class="k">Program</div><div class="v">B.Tech</div></div>
+        <div class="info-cell"><div class="k">Branch</div><div class="v">Computer Science &amp; Engineering (CS Core)</div></div>
+        <div class="info-cell"><div class="k">Batch</div><div class="v">2026 – 2030</div></div>
+        <div class="info-cell"><div class="k">Address</div><div class="v">Gwalior, Madhya Pradesh</div></div>
+      </div>
+
+      <div class="sec-label">Courses of the Current Semester</div>
+      <div class="course-table-wrap">
+        <table class="course-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>CODE</th>
+              <th>COURSE</th>
+              <th>TYPE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>CSD0101[P]</td><td>Project Studio-1</td><td>Practical</td></tr>
+            <tr><td>2</td><td>CSL0102[P]</td><td>Programming and Problem Solving in C</td><td>Practical</td></tr>
+            <tr><td>3</td><td>CSL0102[T]</td><td>Programming and Problem Solving in C</td><td>Theory</td></tr>
+            <tr><td>4</td><td>CSL0109[P]</td><td>Digital Logic Design</td><td>Practical</td></tr>
+            <tr><td>5</td><td>CSL0109[T]</td><td>Digital Logic Design</td><td>Theory</td></tr>
+            <tr><td>6</td><td>**CSP0104[P]</td><td>Digital Tools &amp; Git</td><td>Practical</td></tr>
+            <tr><td>7</td><td>CST0011[T]</td><td>Aptitude and Reasoning</td><td>Theory</td></tr>
+            <tr><td>8</td><td>HUL0101[P]</td><td>Communication Skills</td><td>Practical</td></tr>
+            <tr><td>9</td><td>HUL0101[T]</td><td>Communication Skills</td><td>Theory</td></tr>
+            <tr><td>10</td><td>MAL0104[T]</td><td>Linear Algebra &amp; Calculus</td><td>Theory</td></tr>
+            <tr><td>11</td><td>*NCC-0101[P]</td><td>NCC/NSS</td><td>Choice based</td></tr>
+            <tr><td>12</td><td>*NCC-0101[T]</td><td>NCC/NSS</td><td>Choice based</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="submitted-banner">
+        Your exam form has been submitted.
+      </div>
+
+      <div class="instructions-box">
+        <h3>Important Instructions</h3>
+        <ol>
+          <li>Submission of the examination form does not automatically grant eligibility to appear in the examination.</li>
+          <li>Students must complete all prescribed academic and administrative formalities and obtain a valid Admit Card to be permitted to appear in the examination.</li>
+          <li>If the payment has been initiated but not completed, and the amount has been deducted from your account while the Apply button is still visible, please contact the Accounts Cell.</li>
+        </ol>
       </div>
     </section>
 
-    <section class="status-grid">
-      <div class="status-card">
-        <div>
-          <strong id="profileCompletionText">75%</strong>
-          <span>Profile Completion • Action needed</span>
-        </div>
-        <button type="button" class="act-btn outline" onclick="openPanel('Edit Profile')">Complete</button>
+    <!-- Other Portal Tabs -->
+    <section id="otherTabSection" class="panel hidden">
+      <div class="panel-head">
+        <h3 id="otherTabTitle">Module</h3>
+        <span class="pill-blue">1st Semester</span>
       </div>
-
-      <div class="status-card">
-        <div>
-          <strong id="duesText">₹ 0.00</strong>
-          <span>Academic Dues • Cleared</span>
-        </div>
-        <button type="button" class="act-btn outline" onclick="openPanel('FEES')">Fees</button>
-      </div>
-
-      <div class="status-card">
-        <div>
-          <strong>ADMIT CARD</strong>
-          <span>Check and download</span>
-        </div>
-        <button type="button" class="act-btn" onclick="openPanel('Admit Card')">Open</button>
-      </div>
-    </section>
-
-    <section class="quick-bar">
-      <button type="button" class="q-btn primary" onclick="openPanel('Registration Form')">Registration Form</button>
-      <button type="button" class="q-btn" onclick="openPanel('Admit Card')">Admit Card</button>
-      <button type="button" class="q-btn" onclick="openPanel('Time Table')">Time Table</button>
-      <button type="button" class="q-btn" onclick="openPanel('Scan QR')">Scan QR</button>
-      <button type="button" class="q-btn" onclick="openPanel('Edit Profile')">Edit Profile</button>
-      <button type="button" class="q-btn" onclick="openPanel('ANNOUNCEMENTS')">ANNOUNCEMENTS (No new notices)</button>
-    </section>
-
-    <!-- Active Interactive Panel -->
-    <section id="actionPanelBox" class="action-panel-box hidden">
-      <div class="action-panel-head">
-        <h3 id="panelTitle">Module</h3>
-        <button type="button" class="close-panel-btn" onclick="closePanel()">Close Panel</button>
-      </div>
-      <div id="panelBody"></div>
-    </section>
-
-    <section class="main-grid">
-      <div>
-        <div class="panel">
-          <div class="panel-head">
-            <h3>Academic Overview</h3>
-            <span class="pill-blue">1st Semester</span>
-          </div>
-
-          <div class="overview-4">
-            <div class="ov-box">
-              <div class="lbl">Attendance</div>
-              <div class="val">97.4%</div>
-              <div class="sub">Academic record</div>
-            </div>
-            <div class="ov-box">
-              <div class="lbl">Quizzes</div>
-              <div class="val">0</div>
-              <div class="sub">Completed</div>
-            </div>
-            <div class="ov-box">
-              <div class="lbl">LMS Progress</div>
-              <div class="val">2</div>
-              <div class="sub">Classrooms</div>
-            </div>
-            <div class="ov-box">
-              <div class="lbl">Results</div>
-              <div class="val">View</div>
-              <div class="sub">Previous semesters</div>
-            </div>
-          </div>
-
-          <div class="sub-tools">
-            <button type="button" class="sub-tool-btn" onclick="openPanel('FEEDBACK')">FEEDBACK</button>
-            <button type="button" class="sub-tool-btn" onclick="openPanel('AI TRENDS')">AI TRENDS</button>
-            <button type="button" class="sub-tool-btn" onclick="openPanel('MOOC')">MOOC</button>
-            <button type="button" class="sub-tool-btn" onclick="openPanel('QUESTION BANK')">QUESTION BANK</button>
-            <button type="button" class="sub-tool-btn" onclick="openPanel('IDEAPAD')">IDEAPAD</button>
-            <button type="button" class="sub-tool-btn" onclick="openPanel('SCHEME')">SCHEME</button>
-            <button type="button" class="sub-tool-btn" onclick="openPanel('FEES')">FEES</button>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3>Today's Schedule</h3>
-            <button type="button" class="act-btn outline" onclick="openPanel('Time Table')">View Full</button>
-          </div>
-          <p style="font-size: 0.82rem; color: #64748b;">No classes are scheduled for today.</p>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3>PROFILE UPDATE REQUESTS</h3>
-            <span class="pill-green">Approved</span>
-          </div>
-          <p style="font-size: 0.8rem; color: #334155; margin-bottom: 4px;">
-            <strong id="profileSummaryName">Personal Details</strong> • Submitted Sep 10, 2026 10:18 PM
-          </p>
-          <p style="font-size: 0.76rem; color: #64748b;" id="profileSummaryDetail">
-            Requested Changes &amp; Primary Proof verified on record.
-          </p>
-        </div>
-      </div>
-
-      <div>
-        <div class="panel">
-          <div class="panel-head">
-            <h3>Actions Required</h3>
-            <span class="pill-blue">3 Pending</span>
-          </div>
-
-          <div class="act-card">
-            <div>
-              <strong>TRAINING • C Programming and Data Structures &amp; Algorithms (DS...)</strong>
-              <span>Trainer: Aditya Krishna Gupta • Last date: N/A</span>
-            </div>
-            <button type="button" class="act-btn" onclick="openPanel('Register Now — DS & Algorithms')">Register Now</button>
-          </div>
-
-          <div class="act-card">
-            <div>
-              <strong>IKS • Vedic Algebra &amp; Cryptography</strong>
-              <span>Course Code: IKS-401 • 3 Credits • Elective registration</span>
-            </div>
-            <button type="button" class="act-btn outline" onclick="openPanel('Vedic Algebra & Cryptography Details')">View Details</button>
-          </div>
-
-          <div class="act-card">
-            <div>
-              <strong>IKS • Indian Metallurgy &amp; Traditional Craft Systems</strong>
-              <span>Course Code: IKS-405 • 2 Credits • Elective registration</span>
-            </div>
-            <button type="button" class="act-btn outline" onclick="openPanel('Indian Metallurgy Details')">View Details</button>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3>University Notice Board</h3>
-            <span class="pill-blue">7 Notices</span>
-          </div>
-          <div class="notice-item">
-            <span class="n-badge">Aug 11</span>
-            <span>Revised Process for Event Registration and Student Participation</span>
-          </div>
-          <div class="notice-item">
-            <span class="n-badge">Aug 7</span>
-            <span>New Doctor's Phenyl and Vim bar</span>
-          </div>
-          <div class="notice-item">
-            <span class="n-badge">Oct 1</span>
-            <span>Constitution of QCFI Committee</span>
-          </div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <h3>Complete your profile</h3>
-          </div>
-          <p style="font-size: 0.78rem; color: #475569; margin-bottom: 10px;">
-            Finish your profile to unlock attendance and ensure records are up to date.
-          </p>
-          <button type="button" class="act-btn outline" onclick="openPanel('Edit Profile')">Edit Profile</button>
-        </div>
-      </div>
+      <div id="otherTabBody"></div>
     </section>
   </main>
 
@@ -1715,14 +1464,7 @@
 
     const state = {
       isLoggedIn: false,
-      fullName: "Abhay Singh Kushwah",
-      username: "Portal User",
-      rollNo: "BETN1CS26134",
-      section: "CSE Core • Section C • 1st Sem",
-      phone: "+91 00000 00000",
-      completion: 75,
-      qrLogs: [],
-      submissions: []
+      username: "Portal User"
     };
 
     function setImageWithFallback(imgEl, basePath) {
@@ -1771,225 +1513,55 @@
       setImageWithFallback(img, img.dataset.photoBase);
     });
 
-    function refreshProfileUI() {
-      document.getElementById("sessionText").textContent = state.isLoggedIn ? state.username : "Portal User";
-      document.getElementById("welcomeHeading").textContent = `Welcome back, ${state.fullName} 👋`;
-      document.getElementById("welcomeSub").textContent =
-        `${state.username} • Roll: ${state.rollNo} • ${state.section} • ITM University, Gwalior`;
-      document.getElementById("profileCompletionText").textContent = `${state.completion}%`;
-      document.getElementById("profileSummaryName").textContent =
-        `${state.fullName} (${state.rollNo})`;
-      document.getElementById("profileSummaryDetail").textContent =
-        `${state.section} • Contact: ${state.phone} • Completion: ${state.completion}%`;
-    }
-
-    function setPanelMsg(text) {
-      const el = document.getElementById("panelMsg");
-      if (el) {
-        el.textContent = text;
-      }
-    }
-
-    function closePanel() {
-      document.getElementById("actionPanelBox").classList.add("hidden");
-    }
-
-    function recordQrScan() {
-      const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-      const entry = `QR Verified at ${stamp} — Pass ${state.rollNo} (${state.fullName})`;
-      state.qrLogs.unshift(entry);
-      const listEl = document.getElementById("qrHistoryList");
-      if (listEl) {
-        listEl.innerHTML = state.qrLogs.map((item) => `<li>${item}</li>`).join("");
-      }
-      setPanelMsg(`Verified at ${stamp} for ${state.rollNo}.`);
-    }
-
-    function recordSubmission(label, detail) {
-      const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      state.submissions.unshift(`${label} (${stamp})${detail ? " — " + detail : ""}`);
-      const listEl = document.getElementById("subHistoryList");
-      if (listEl) {
-        listEl.innerHTML = state.submissions.map((item) => `<li>${item}</li>`).join("");
-      }
-      setPanelMsg(`${label} saved on record at ${stamp}.`);
-    }
-
-    function openPanel(name, tabEl) {
-      if (tabEl) {
+    function switchPortalTab(tabName, btnEl) {
+      if (btnEl) {
         document.querySelectorAll(".mod-tab").forEach((b) => b.classList.remove("active"));
-        tabEl.classList.add("active");
+        btnEl.classList.add("active");
       }
 
-      const box = document.getElementById("actionPanelBox");
-      const titleEl = document.getElementById("panelTitle");
-      const bodyEl = document.getElementById("panelBody");
+      const examSec = document.getElementById("examFormSection");
+      const otherSec = document.getElementById("otherTabSection");
+      const otherTitle = document.getElementById("otherTabTitle");
+      const otherBody = document.getElementById("otherTabBody");
 
-      titleEl.textContent = name;
-      box.classList.remove("hidden");
+      if (tabName === "Apply for Exam") {
+        examSec.classList.remove("hidden");
+        otherSec.classList.add("hidden");
+        return;
+      }
 
-      if (name === "Edit Profile") {
-        bodyEl.innerHTML = `
-          <form onsubmit="saveProfileNow(event)">
-            <div class="form-grid-2">
-              <div class="form-field">
-                <label>Full Name</label>
-                <input id="pName" type="text" value="${state.fullName}" required />
-              </div>
-              <div class="form-field">
-                <label>Email / Username</label>
-                <input id="pUser" type="text" value="${state.username}" required />
-              </div>
-              <div class="form-field">
-                <label>Roll Number</label>
-                <input id="pRoll" type="text" value="${state.rollNo}" required />
-              </div>
-              <div class="form-field">
-                <label>Program &amp; Section</label>
-                <input id="pSec" type="text" value="${state.section}" required />
-              </div>
-              <div class="form-field">
-                <label>Phone Number</label>
-                <input id="pPhone" type="text" value="${state.phone}" required />
-              </div>
-              <div class="form-field">
-                <label>Profile Completion (%)</label>
-                <select id="pComp">
-                  <option value="75" ${state.completion === 75 ? "selected" : ""}>75%</option>
-                  <option value="85" ${state.completion === 85 ? "selected" : ""}>85%</option>
-                  <option value="95" ${state.completion === 95 ? "selected" : ""}>95%</option>
-                  <option value="100" ${state.completion === 100 ? "selected" : ""}>100%</option>
-                </select>
-              </div>
-            </div>
-            <button type="submit" class="login-btn">Save Profile</button>
-            <div id="panelMsg" class="ws-msg"></div>
-          </form>
-        `;
-      } else if (name === "Scan QR") {
-        bodyEl.innerHTML = `
-          <div class="qr-box">
-            <div class="qr-matrix" aria-hidden="true"></div>
-            <p style="font-size:0.86rem; font-weight:700;">Pass ID: ${state.rollNo} • ${state.fullName}</p>
-            <p style="font-size:0.75rem; color:#64748b;">Campus Gate, Classroom &amp; Lab Verification QR</p>
+      examSec.classList.add("hidden");
+      otherSec.classList.remove("hidden");
+      otherTitle.textContent = tabName;
+
+      if (tabName === "Dashboard") {
+        otherBody.innerHTML = `
+          <div class="overview-4">
+            <div class="ov-box"><div class="lbl">Attendance</div><div class="val">97.4%</div><div class="sub">1st Semester</div></div>
+            <div class="ov-box"><div class="lbl">Quizzes</div><div class="val">0</div><div class="sub">Completed</div></div>
+            <div class="ov-box"><div class="lbl">LMS Classrooms</div><div class="val">2</div><div class="sub">Active</div></div>
+            <div class="ov-box"><div class="lbl">Exam Form</div><div class="val">Submitted</div><div class="sub">July – December</div></div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="login-btn" onclick="recordQrScan()">Scan &amp; Verify QR</button>
-            <button type="button" class="act-btn outline" onclick="window.print()">Print QR Pass</button>
-          </div>
-          <div id="panelMsg" class="ws-msg"></div>
-          <ul id="qrHistoryList" class="history-list">${state.qrLogs.map((i) => `<li>${i}</li>`).join("")}</ul>
-        `;
-      } else if (name === "Admit Card") {
-        bodyEl.innerHTML = `
-          <table class="info-table">
-            <tr><th>Student Name</th><td>${state.fullName}</td></tr>
-            <tr><th>Roll Number</th><td>${state.rollNo}</td></tr>
-            <tr><th>Semester</th><td>1st Semester (2026–2027)</td></tr>
-            <tr><th>Exam Center</th><td>ITM University, Turari Campus, Gwalior</td></tr>
-            <tr><th>Admit Card Status</th><td>Approved &amp; Ready</td></tr>
-          </table>
-          <button type="button" class="login-btn" onclick="window.print()">Print Admit Card</button>
-          <div id="panelMsg" class="ws-msg"></div>
-        `;
-      } else if (name === "Time Table") {
-        bodyEl.innerHTML = `
-          <table class="info-table">
-            <thead>
-              <tr><th>Day &amp; Time</th><th>Subject / Lab</th><th>Location</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Monday • 09:30 AM</td><td>C Programming Theory</td><td>CS Block — Room 204</td></tr>
-              <tr><td>Tuesday • 11:15 AM</td><td>Digital Logic Design</td><td>CS Block — Room 204</td></tr>
-              <tr><td>Wednesday • 02:00 PM</td><td>C Programming Lab</td><td>MG 505 Lab</td></tr>
-              <tr><td>Thursday • 10:20 AM</td><td>Digital Tools &amp; Office Suite</td><td>Computing Lab</td></tr>
-            </tbody>
-          </table>
-          <button type="button" class="act-btn outline" onclick="setPanelMsg('Time Table synced for ${state.section}.')">Sync Time Table</button>
-          <div id="panelMsg" class="ws-msg"></div>
-        `;
-      } else if (name === "Apply for Exam" || name === "Registration Form") {
-        bodyEl.innerHTML = `
-          <div class="form-field">
-            <label>Examination / Registration Session</label>
-            <select id="selSession">
-              <option>1st Semester End-Term Examinations</option>
-              <option>Semester Academic Registration</option>
-              <option>Practical &amp; Viva Assessment</option>
-            </select>
-          </div>
-          <button type="button" class="login-btn" onclick="recordSubmission('${name}', document.getElementById('selSession').value)">Submit ${name}</button>
-          <div id="panelMsg" class="ws-msg"></div>
-          <ul id="subHistoryList" class="history-list">${state.submissions.map((i) => `<li>${i}</li>`).join("")}</ul>
-        `;
-      } else if (name === "Grievances" || name === "FEEDBACK" || name === "IDEAPAD") {
-        bodyEl.innerHTML = `
-          <div class="form-field">
-            <label>Subject / Title</label>
-            <input id="itemSubj" type="text" placeholder="Enter ${name.toLowerCase()} subject" />
-          </div>
-          <div class="form-field">
-            <label>Details</label>
-            <textarea id="itemDesc" rows="3" placeholder="Write details here..."></textarea>
-          </div>
-          <button type="button" class="login-btn" onclick="recordSubmission('${name}', document.getElementById('itemSubj').value)">Submit ${name}</button>
-          <div id="panelMsg" class="ws-msg"></div>
-          <ul id="subHistoryList" class="history-list">${state.submissions.map((i) => `<li>${i}</li>`).join("")}</ul>
-        `;
-      } else if (name === "Register Now — DS & Algorithms" || name === "Trainings") {
-        bodyEl.innerHTML = `
-          <p style="font-size:0.84rem; margin-bottom:10px;">
-            <strong>C Programming and Data Structures &amp; Algorithms</strong> • Trainer: Aditya Krishna Gupta
-          </p>
-          <button type="button" class="login-btn" onclick="recordSubmission('DSA Training Registration', '${state.rollNo}')">Confirm Registration</button>
-          <div id="panelMsg" class="ws-msg"></div>
-          <ul id="subHistoryList" class="history-list">${state.submissions.map((i) => `<li>${i}</li>`).join("")}</ul>
+          <button type="button" class="login-btn" onclick="openExamFromDashboard()">Open Apply for Exam</button>
         `;
       } else {
-        const infoMap = {
-          "Dashboard": "Attendance: 97.4% • Quizzes: 0 • LMS Classrooms: 2 • Academic Dues: ₹ 0.00.",
-          "Placements": "Placements & Career Cell — Training readiness, skill sessions, and placement updates.",
-          "IKS/Events": "IKS-401 Vedic Algebra & Cryptography (3 Credits) • IKS-405 Indian Metallurgy (2 Credits).",
-          "Achievements": "Academic & co-curricular achievements record for 1st Semester.",
-          "Events": "ITM University workshops, seminars, hackathons, and campus events.",
-          "Hostel": "Hostel & campus pass status — No pending hostel dues.",
-          "ANNOUNCEMENTS": "No new notices right now.",
-          "AI TRENDS": "AI Trends & The Neural Note — Generative AI, data structures, and computing updates.",
-          "MOOC": "MOOC Courses — Online certification and credit-linked courses.",
-          "QUESTION BANK": "Question Bank — Practice sets and exam preparation material.",
-          "SCHEME": "Academic Scheme — 1st Semester credit & evaluation scheme.",
-          "FEES": "Academic Dues: ₹ 0.00 (Cleared).",
-          "Vedic Algebra & Cryptography Details": "Course Code: IKS-401 • 3 Credits • Indian Knowledge System elective.",
-          "Indian Metallurgy Details": "Course Code: IKS-405 • 2 Credits • Indian Knowledge System elective."
-        };
-        bodyEl.innerHTML = `
-          <p style="font-size:0.84rem; color:#1e293b; margin-bottom:10px;">
-            ${infoMap[name] || `${name} module active in e-Parakh.`}
+        otherBody.innerHTML = `
+          <p style="font-size:0.84rem; color:#334155; margin-bottom:10px;">
+            <strong>${tabName}</strong> module — ITM University, Gwalior (Roll No: BETN1CS26134).
           </p>
-          <button type="button" class="login-btn" onclick="recordSubmission('${name}', 'Acknowledged')">Confirm ${name}</button>
-          <div id="panelMsg" class="ws-msg"></div>
-          <ul id="subHistoryList" class="history-list">${state.submissions.map((i) => `<li>${i}</li>`).join("")}</ul>
+          <button type="button" class="login-btn" onclick="openExamFromDashboard()">Back to Apply for Exam</button>
         `;
       }
-
-      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function saveProfileNow(e) {
-      e.preventDefault();
-      state.fullName = document.getElementById("pName").value.trim() || state.fullName;
-      state.username = document.getElementById("pUser").value.trim() || state.username;
-      state.rollNo = document.getElementById("pRoll").value.trim() || state.rollNo;
-      state.section = document.getElementById("pSec").value.trim() || state.section;
-      state.phone = document.getElementById("pPhone").value.trim() || state.phone;
-      state.completion = Number(document.getElementById("pComp").value) || state.completion;
-      refreshProfileUI();
-      setPanelMsg("Profile updated and saved across your dashboard!");
+    function openExamFromDashboard() {
+      const examTab = Array.from(document.querySelectorAll(".mod-tab")).find((b) => b.textContent.trim() === "Apply for Exam");
+      switchPortalTab("Apply for Exam", examTab);
     }
 
     function handleTopProfileClick() {
       if (state.isLoggedIn) {
-        openPanel("Edit Profile");
+        openExamFromDashboard();
       } else {
         openLogin();
       }
@@ -2040,32 +1612,32 @@
 
       state.isLoggedIn = true;
       state.username = uid;
-      refreshProfileUI();
+      document.getElementById("sessionText").textContent = uid;
 
       statusEl.style.color = "#15803d";
       statusEl.textContent = "Signing in...";
 
       setTimeout(() => {
         closeLogin();
-        closePanel();
         document.getElementById("landingView").classList.add("hidden");
         document.getElementById("landingNav").classList.add("hidden");
         document.getElementById("headerLoginBtn").classList.add("hidden");
         document.getElementById("logoutBtn").classList.remove("hidden");
         document.getElementById("portalDashboardView").classList.remove("hidden");
+        openExamFromDashboard();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }, 250);
     }
 
     function logoutToLanding() {
       state.isLoggedIn = false;
-      closePanel();
+      state.username = "Portal User";
+      document.getElementById("sessionText").textContent = "Portal User";
       document.getElementById("portalDashboardView").classList.add("hidden");
       document.getElementById("logoutBtn").classList.add("hidden");
       document.getElementById("landingView").classList.remove("hidden");
       document.getElementById("landingNav").classList.remove("hidden");
       document.getElementById("headerLoginBtn").classList.remove("hidden");
-      refreshProfileUI();
     }
 
     document.getElementById("loginModal").addEventListener("click", function (e) {
@@ -2073,8 +1645,6 @@
         closeLogin();
       }
     });
-
-    refreshProfileUI();
   </script>
 </body>
 </html>
