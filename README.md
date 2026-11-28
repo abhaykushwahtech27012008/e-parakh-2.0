@@ -1,47 +1,36 @@
 # 👋 Hi there! I'm Abhay Singh Kushwah
 
-🎓 **B.Tech Computer Science & Engineering Student** | First Year (2026–2030 Batch) | **ITM University, Gwalior**  
-🪪 **Roll Number:** `BETN1CS26134` | **Section:** `C`
+**B.Tech Computer Science & Engineering Student** | First Year (2026–2030 Batch) | **ITM University, Gwalior**
+🎓 **Roll Number:** `BETN1CS26134` | **Section:** `C`
 
 ---
 
-## 📌 Project Overview: e-Parakh 2.0 Portal Replica
+## 🚀 Project Overview: e-Parakh 2.0 Portal Replica
 
-This repository showcases a fast, lightweight, and responsive **e-Parakh 2.0** university portal interface built for clean performance and interactive role-based demonstration. It includes a unified login flow, auto-scrolling marquee tickers, an Honoris Causa recipients carousel, analytics preview widgets, and modular dashboards for both Students and Teachers.
-
----
-
-## 🛠️ Key Features & Modules
-
-### 1. 🌐 Landing & Institutional Showcase
-* **Moving Tickers:** Continuous horizontal marquee strips for **Campus Achiever** and **Researcher** highlights.
-* **Honoris Causa Carousel:** Auto-scrolling card strip showcasing honorees with portraits, convocation details, and years.
-* **Analytics Preview:** Clean dashboard preview with key institutional metrics and performance bars.
-
-### 2. 🔐 Unified Login & Role Detection
-* **Single Login Form:** Simple ID and password entry with instant view switching and zero artificial delay.
-* **Role-Based Dashboards:** Automatically adapts between **Student Portal** (attendance, schedule, exam form courses, placements, trainings, IKS/events, grievances) and **Teacher Portal** (batches, attendance, assessments/feedback, academic reports).
-
-### 3. ⚡ Performance & Architecture
-* **Lightweight Frontend:** Built with semantic HTML5, CSS3, and Vanilla JavaScript without heavy external bloat.
-* **Responsive Layout:** Adapts smoothly across desktop and mobile viewports.
+This repository showcases a fast, lightweight, and responsive **e-Parakh 2.0** university portal interface built with HTML, CSS, and JavaScript. It includes a unified login flow, auto-scrolling marquee, Honoris Causa recipients carousel, analytics preview widgets, and modular dashboards for both Students and Teachers.
 
 ---
 
-## 📁 Project Folder Structure
+## 📸 Photos (`photos/` Folder)
 
-```text
-e-parakh-2.0/
-├── index.html
-├── README.md
-└── photos/
-    ├── abhay.jpg
-    ├── 26433.jpg
-    ├── 26434.jpg
-    ├── 26437.jpg
-    ├── 26438.jpg
-    ├── 26439.jpg
-    ├── 26440.jpg
-    ├── 26441.jpg
-    ├── 26442.jpg
-    └── 26444.jpg
+- **Profile Photo (Abhay Singh Kushwah):** `photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg`
+- **Honoris Causa & Gallery Photos (`photos/`):**
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.10 PM.jpeg`
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.10 PM (1).jpeg`
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.11 PM.jpeg`
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.12 PM.jpeg`
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.12 PM (1).jpeg`
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.13 PM.jpeg`
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.13 PM (1).jpeg`
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.14 PM.jpeg`
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.14 PM (1).jpeg`
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.15 PM.jpeg`
+  - `photos/WhatsApp Image 2026-11-28 at 12.56.15 PM (1).jpeg`
+
+---
+
+## 🌐 GitHub Pages Deployment
+
+1. Confirm all 12 images are present inside `photos/` with exact matching filenames and extensions.
+2. Save `README.md` and update `index.html` with the exact `photos/...` paths.
+3. Go to **Settings → Pages**, select branch `main` and folder `/ (root)`, and save.
