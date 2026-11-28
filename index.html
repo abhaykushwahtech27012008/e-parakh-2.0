@@ -83,7 +83,7 @@
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
@@ -132,7 +132,7 @@
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 7px 14px;
+      padding: 7px 15px;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
@@ -473,6 +473,7 @@
     .role-switch-group {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .role-pill-btn {
@@ -618,13 +619,14 @@
       color: var(--blue);
     }
 
-    /* Login Modal */
+    /* e-Parakh Login Modal (Student, Teacher, HOD) */
     .modal-bg {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -634,42 +636,77 @@
       display: flex;
     }
 
-    .modal-box {
+    .login-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 410px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
-    }
-
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-top h3 {
-      font-size: 1.05rem;
+      border-radius: 14px;
+      padding: 24px 26px 22px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.25);
+      position: relative;
     }
 
     .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
       background: none;
       border: none;
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       color: #64748b;
       cursor: pointer;
+      line-height: 1;
+    }
+
+    .login-brand-box {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .login-itm-crest {
+      display: inline-block;
+      background: #991b1b;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+    }
+
+    .login-crest-sub {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    .login-card h2 {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    .login-sub {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-bottom: 16px;
     }
 
     .field {
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .field label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: #334155;
       margin-bottom: 5px;
@@ -678,17 +715,91 @@
     .field input,
     .field select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       font-size: 0.88rem;
       color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--blue);
       background: #ffffff;
     }
 
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap input {
+      padding-right: 38px;
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px;
+    }
+
+    .forgot-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -6px;
+      margin-bottom: 14px;
+    }
+
+    .forgot-link {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .signin-btn {
+      width: 100%;
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .signin-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    .login-hint-foot {
+      text-align: center;
+      font-size: 0.74rem;
+      color: #64748b;
+      margin-top: 14px;
+    }
+
     .modal-status {
-      margin-top: 8px;
-      font-size: 0.8rem;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
       color: #15803d;
       min-height: 18px;
     }
@@ -742,9 +853,9 @@
           class="mini-avatar"
           data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
           src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
-          alt="Abhay Singh Kushwah"
+          alt="User Avatar"
         />
-        <span id="sessionText">Abhay Singh Kushwah</span>
+        <span id="sessionText">Guest Portal</span>
       </div>
 
       <button id="headerLoginBtn" type="button" class="login-btn" onclick="openLogin('Student')">Login</button>
@@ -768,7 +879,7 @@
       A unified, state-of-the-art platform for faculty performance, academic reporting, student feedback,
       event management, institutional analytics, and university operations.
     </p>
-    <div class="platform-pill">e-Parakh Academic Platform • Abhay Singh Kushwah (BETN1CS26134)</div>
+    <div class="platform-pill">e-Parakh Academic Platform • ITM University, Gwalior</div>
     <div class="support-box">
       Technical Support<br />
       <a href="mailto:samarth@itmuniversity.ac.in">samarth@itmuniversity.ac.in</a>
@@ -827,8 +938,8 @@
 
       <div class="portal-actions-bar">
         <button type="button" class="action-btn" onclick="switchDashboard('Student')">Student View</button>
-        <button type="button" class="action-btn secondary" onclick="switchDashboard('Faculty')">Teacher / Evaluator View</button>
-        <button type="button" class="login-btn" onclick="openLogin('Student')">Portal Login</button>
+        <button type="button" class="action-btn secondary" onclick="switchDashboard('Faculty')">Teacher / HOD View</button>
+        <button type="button" class="login-btn" onclick="openLogin('Student')">Login</button>
       </div>
     </div>
 
@@ -837,7 +948,7 @@
         <h3 id="dashHeading">Dashboard • Institutional Overview</h3>
         <div class="role-switch-group">
           <button id="pillStudent" type="button" class="role-pill-btn active" onclick="switchDashboard('Student')">Student</button>
-          <button id="pillFaculty" type="button" class="role-pill-btn" onclick="switchDashboard('Faculty')">Faculty</button>
+          <button id="pillFaculty" type="button" class="role-pill-btn" onclick="switchDashboard('Faculty')">Teacher / HOD</button>
         </div>
       </div>
 
@@ -897,7 +1008,7 @@
       </div>
 
       <div id="sessionBanner" class="session-banner">
-        Active Profile: Abhay Singh Kushwah | Roll No: BETN1CS26134 | Section C | 1st Year B.Tech CSE (2026–2030), ITM University, Gwalior.
+        Portal Ready — Click Login to sign in as Student, Teacher / Faculty, or Head of Department (HOD).
       </div>
     </div>
   </section>
@@ -915,31 +1026,67 @@
     </div>
   </footer>
 
-  <!-- Login Modal -->
-  <div id="loginModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h3 id="loginTitle">Portal Login</h3>
-        <button type="button" class="modal-close" onclick="closeLogin()" aria-label="Close">&times;</button>
+  <!-- e-Parakh Login Modal -->
+  <div id="loginModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+    <div class="login-card">
+      <button type="button" class="modal-close" onclick="closeLogin()" aria-label="Close">&times;</button>
+
+      <div class="login-brand-box">
+        <div class="login-itm-crest">ITM</div>
+        <div class="login-crest-sub">UNIVERSITY • GWALIOR • MP • INDIA</div>
+        <h2 id="loginHeading">e-Parakh Login</h2>
+        <div class="login-sub">Transformative Academic Development Mechanism</div>
       </div>
+
       <form onsubmit="submitLogin(event)">
         <div class="field">
-          <label for="roleSelect">Role</label>
+          <label for="roleSelect">Role (Student / Teacher / HOD)</label>
           <select id="roleSelect">
             <option value="Student">Student</option>
-            <option value="Faculty">Faculty &amp; Evaluator</option>
+            <option value="Teacher">Teacher / Faculty</option>
+            <option value="Head of Department (HOD)">Head of Department (HOD)</option>
           </select>
         </div>
+
         <div class="field">
-          <label for="userIdInput">User ID / Roll Number</label>
-          <input id="userIdInput" type="text" value="BETN1CS26134" required />
+          <label for="userIdInput">Email / Username</label>
+          <input
+            id="userIdInput"
+            type="text"
+            placeholder="Enter email or username"
+            autocomplete="off"
+            required
+          />
         </div>
+
         <div class="field">
           <label for="passwordInput">Password</label>
-          <input id="passwordInput" type="password" value="123456" required />
+          <div class="password-wrap">
+            <input
+              id="passwordInput"
+              type="password"
+              placeholder="Enter password"
+              autocomplete="new-password"
+              required
+            />
+            <button
+              type="button"
+              class="eye-toggle"
+              onclick="togglePasswordVisibility()"
+              aria-label="Toggle password visibility"
+            >
+              👁
+            </button>
+          </div>
         </div>
-        <button type="submit" class="login-btn" style="width: 100%;">Login</button>
+
+        <div class="forgot-row">
+          <button type="button" class="forgot-link" onclick="handleForgotPassword()">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="signin-btn">Sign In</button>
         <div id="loginMsg" class="modal-status"></div>
+        <div class="login-hint-foot">Enter your registered email and password to login</div>
       </form>
     </div>
   </div>
@@ -1003,41 +1150,80 @@
 
     function openLogin(role) {
       document.getElementById("roleSelect").value = role || "Student";
+      document.getElementById("userIdInput").value = "";
+      document.getElementById("passwordInput").value = "";
       document.getElementById("loginMsg").textContent = "";
       document.getElementById("loginModal").classList.add("open");
+      setTimeout(() => {
+        document.getElementById("userIdInput").focus();
+      }, 50);
     }
 
     function closeLogin() {
       document.getElementById("loginModal").classList.remove("open");
     }
 
+    function togglePasswordVisibility() {
+      const passInput = document.getElementById("passwordInput");
+      passInput.type = passInput.type === "password" ? "text" : "password";
+    }
+
+    function handleForgotPassword() {
+      const enteredId = document.getElementById("userIdInput").value.trim();
+      const statusEl = document.getElementById("loginMsg");
+      if (!enteredId) {
+        statusEl.style.color = "#b45309";
+        statusEl.textContent = "Enter your email or username above to reset password.";
+        return;
+      }
+      statusEl.style.color = "#15803d";
+      statusEl.textContent = `Password reset instructions prepared for ${enteredId}.`;
+    }
+
     function submitLogin(event) {
       event.preventDefault();
       const role = document.getElementById("roleSelect").value;
-      const uid = document.getElementById("userIdInput").value.trim() || "BETN1CS26134";
+      const uid = document.getElementById("userIdInput").value.trim();
+      const pass = document.getElementById("passwordInput").value;
+      const statusEl = document.getElementById("loginMsg");
 
-      document.getElementById("sessionText").textContent = `${role} (${uid})`;
-      document.getElementById("headerLoginBtn").textContent = "Switch User";
-      document.getElementById("loginMsg").textContent = `Logged in as ${role}.`;
-      switchDashboard(role, uid);
+      if (!uid || !pass) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "Please enter both email/username and password.";
+        return;
+      }
 
-      setTimeout(closeLogin, 500);
+      statusEl.style.color = "#15803d";
+      statusEl.textContent = `Signing in as ${role}...`;
+
+      document.getElementById("sessionText").textContent = `${role} • ${uid}`;
+      document.getElementById("headerLoginBtn").textContent = "Login";
+
+      const isFacultySide = role !== "Student";
+      switchDashboard(isFacultySide ? "Faculty" : "Student", `${role}: ${uid}`);
+
+      setTimeout(() => {
+        closeLogin();
+      }, 600);
     }
 
-    function switchDashboard(role, uid) {
-      const idText = uid || "BETN1CS26134";
-      const isFaculty = role === "Faculty";
-
+    function switchDashboard(viewType, signedInLabel) {
+      const isFaculty = viewType === "Faculty";
       document.getElementById("pillStudent").classList.toggle("active", !isFaculty);
       document.getElementById("pillFaculty").classList.toggle("active", isFaculty);
 
       document.getElementById("dashHeading").textContent = isFaculty
-        ? "Dashboard • Faculty & Evaluator Analytics"
+        ? "Dashboard • Faculty & HOD Analytics"
         : "Dashboard • Student & Institutional Overview";
 
-      document.getElementById("sessionBanner").textContent = isFaculty
-        ? `Faculty / Evaluator Mode (${idText}) — Reviewing e-Parakh 2.0 performance metrics and Honoris Causa gallery.`
-        : `Student Mode: Abhay Singh Kushwah | ID: ${idText} | Section C | 1st Year B.Tech CSE (2026–2030), ITM University, Gwalior.`;
+      if (signedInLabel) {
+        document.getElementById("sessionBanner").textContent =
+          `Signed In (${signedInLabel}) — e-Parakh 2.0 active session at ITM University, Gwalior.`;
+      } else {
+        document.getElementById("sessionBanner").textContent = isFaculty
+          ? "Faculty & HOD View — Reviewing academic reporting, faculty performance, and institutional analytics."
+          : "Student View — Reviewing e-Parakh 2.0 student dashboard, Honoris Causa gallery, and academic updates.";
+      }
     }
 
     document.getElementById("loginModal").addEventListener("click", function (e) {
