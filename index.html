@@ -539,6 +539,11 @@
       border: 1px solid var(--border);
       font-size: 0.78rem;
       color: #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     /* Post-Login Dashboard Workspace */
@@ -700,30 +705,41 @@
       border-color: var(--blue);
     }
 
-    /* Inline Live Interactive Workspace Box */
-    .live-workspace {
+    /* Dedicated Action Panels */
+    .action-panel-box {
       background: var(--surface);
-      border: 2px solid #93c5fd;
+      border: 2px solid #2563eb;
       border-radius: 12px;
       padding: 16px 18px;
       margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.1);
     }
 
-    .live-ws-head {
+    .action-panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border);
     }
 
-    .live-ws-head h3 {
+    .action-panel-head h3 {
       font-size: 1rem;
       font-weight: 800;
       color: #1d4ed8;
+    }
+
+    .close-panel-btn {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .main-grid {
@@ -1393,8 +1409,9 @@
           </div>
         </div>
 
-        <div id="sessionBanner" class="session-banner">
-          Unified Portal Access — Sign in with your username and password to open your dashboard and all buttons.
+        <div class="session-banner">
+          <span>Unified Portal Access — Sign in with your username and password to open your dashboard.</span>
+          <strong>Build v5 — Live</strong>
         </div>
       </div>
     </section>
@@ -1403,15 +1420,15 @@
   <!-- Post-Login Dashboard Workspace -->
   <main id="portalDashboardView" class="logged-dashboard-wrap hidden">
     <nav class="modules-bar" aria-label="Primary Modules">
-      <button type="button" class="mod-tab active" onclick="activateFeature('Dashboard', this)">Dashboard</button>
-      <button type="button" class="mod-tab" onclick="activateFeature('Apply for Exam', this)">Apply for Exam</button>
-      <button type="button" class="mod-tab" onclick="activateFeature('Placements', this)">Placements</button>
-      <button type="button" class="mod-tab" onclick="activateFeature('Trainings', this)">Trainings</button>
-      <button type="button" class="mod-tab" onclick="activateFeature('IKS/Events', this)">IKS/Events</button>
-      <button type="button" class="mod-tab" onclick="activateFeature('Grievances', this)">Grievances</button>
-      <button type="button" class="mod-tab" onclick="activateFeature('Achievements', this)">Achievements</button>
-      <button type="button" class="mod-tab" onclick="activateFeature('Events', this)">Events</button>
-      <button type="button" class="mod-tab" onclick="activateFeature('Hostel', this)">Hostel</button>
+      <button type="button" class="mod-tab active" onclick="openPanel('Dashboard', this)">Dashboard</button>
+      <button type="button" class="mod-tab" onclick="openPanel('Apply for Exam', this)">Apply for Exam</button>
+      <button type="button" class="mod-tab" onclick="openPanel('Placements', this)">Placements</button>
+      <button type="button" class="mod-tab" onclick="openPanel('Trainings', this)">Trainings</button>
+      <button type="button" class="mod-tab" onclick="openPanel('IKS/Events', this)">IKS/Events</button>
+      <button type="button" class="mod-tab" onclick="openPanel('Grievances', this)">Grievances</button>
+      <button type="button" class="mod-tab" onclick="openPanel('Achievements', this)">Achievements</button>
+      <button type="button" class="mod-tab" onclick="openPanel('Events', this)">Events</button>
+      <button type="button" class="mod-tab" onclick="openPanel('Hostel', this)">Hostel</button>
     </nav>
 
     <section class="welcome-card">
@@ -1430,7 +1447,7 @@
       </div>
       <div class="campus-badge">
         <strong>ITM UNIVERSITY</strong>
-        <span>Gwalior • e-Parakh 2.0</span>
+        <span>Gwalior • Build v5 — Live</span>
       </div>
     </section>
 
@@ -1440,7 +1457,7 @@
           <strong id="profileCompletionText">75%</strong>
           <span>Profile Completion • Action needed</span>
         </div>
-        <button type="button" class="act-btn outline" onclick="activateFeature('Edit Profile')">Complete</button>
+        <button type="button" class="act-btn outline" onclick="openPanel('Edit Profile')">Complete</button>
       </div>
 
       <div class="status-card">
@@ -1448,7 +1465,7 @@
           <strong id="duesText">₹ 0.00</strong>
           <span>Academic Dues • Cleared</span>
         </div>
-        <button type="button" class="act-btn outline" onclick="activateFeature('FEES')">Fees</button>
+        <button type="button" class="act-btn outline" onclick="openPanel('FEES')">Fees</button>
       </div>
 
       <div class="status-card">
@@ -1456,26 +1473,26 @@
           <strong>ADMIT CARD</strong>
           <span>Check and download</span>
         </div>
-        <button type="button" class="act-btn" onclick="activateFeature('Admit Card')">Open</button>
+        <button type="button" class="act-btn" onclick="openPanel('Admit Card')">Open</button>
       </div>
     </section>
 
     <section class="quick-bar">
-      <button type="button" class="q-btn primary" onclick="activateFeature('Registration Form')">Registration Form</button>
-      <button type="button" class="q-btn" onclick="activateFeature('Admit Card')">Admit Card</button>
-      <button type="button" class="q-btn" onclick="activateFeature('Time Table')">Time Table</button>
-      <button type="button" class="q-btn" onclick="activateFeature('Scan QR')">Scan QR</button>
-      <button type="button" class="q-btn" onclick="activateFeature('Edit Profile')">Edit Profile</button>
-      <button type="button" class="q-btn" onclick="activateFeature('ANNOUNCEMENTS')">ANNOUNCEMENTS (No new notices)</button>
+      <button type="button" class="q-btn primary" onclick="openPanel('Registration Form')">Registration Form</button>
+      <button type="button" class="q-btn" onclick="openPanel('Admit Card')">Admit Card</button>
+      <button type="button" class="q-btn" onclick="openPanel('Time Table')">Time Table</button>
+      <button type="button" class="q-btn" onclick="openPanel('Scan QR')">Scan QR</button>
+      <button type="button" class="q-btn" onclick="openPanel('Edit Profile')">Edit Profile</button>
+      <button type="button" class="q-btn" onclick="openPanel('ANNOUNCEMENTS')">ANNOUNCEMENTS (No new notices)</button>
     </section>
 
-    <!-- Live Interactive Feature Panel -->
-    <section id="liveWorkspaceBox" class="live-workspace">
-      <div class="live-ws-head">
-        <h3 id="wsTitle">Active Workspace: Dashboard</h3>
-        <span class="pill-blue" id="wsBadge">Interactive</span>
+    <!-- Active Interactive Panel -->
+    <section id="actionPanelBox" class="action-panel-box hidden">
+      <div class="action-panel-head">
+        <h3 id="panelTitle">Module</h3>
+        <button type="button" class="close-panel-btn" onclick="closePanel()">Close Panel</button>
       </div>
-      <div id="wsContent"></div>
+      <div id="panelBody"></div>
     </section>
 
     <section class="main-grid">
@@ -1510,20 +1527,20 @@
           </div>
 
           <div class="sub-tools">
-            <button type="button" class="sub-tool-btn" onclick="activateFeature('FEEDBACK')">FEEDBACK</button>
-            <button type="button" class="sub-tool-btn" onclick="activateFeature('AI TRENDS')">AI TRENDS</button>
-            <button type="button" class="sub-tool-btn" onclick="activateFeature('MOOC')">MOOC</button>
-            <button type="button" class="sub-tool-btn" onclick="activateFeature('QUESTION BANK')">QUESTION BANK</button>
-            <button type="button" class="sub-tool-btn" onclick="activateFeature('IDEAPAD')">IDEAPAD</button>
-            <button type="button" class="sub-tool-btn" onclick="activateFeature('SCHEME')">SCHEME</button>
-            <button type="button" class="sub-tool-btn" onclick="activateFeature('FEES')">FEES</button>
+            <button type="button" class="sub-tool-btn" onclick="openPanel('FEEDBACK')">FEEDBACK</button>
+            <button type="button" class="sub-tool-btn" onclick="openPanel('AI TRENDS')">AI TRENDS</button>
+            <button type="button" class="sub-tool-btn" onclick="openPanel('MOOC')">MOOC</button>
+            <button type="button" class="sub-tool-btn" onclick="openPanel('QUESTION BANK')">QUESTION BANK</button>
+            <button type="button" class="sub-tool-btn" onclick="openPanel('IDEAPAD')">IDEAPAD</button>
+            <button type="button" class="sub-tool-btn" onclick="openPanel('SCHEME')">SCHEME</button>
+            <button type="button" class="sub-tool-btn" onclick="openPanel('FEES')">FEES</button>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
             <h3>Today's Schedule</h3>
-            <button type="button" class="act-btn outline" onclick="activateFeature('Time Table')">View Full</button>
+            <button type="button" class="act-btn outline" onclick="openPanel('Time Table')">View Full</button>
           </div>
           <p style="font-size: 0.82rem; color: #64748b;">No classes are scheduled for today.</p>
         </div>
@@ -1554,7 +1571,7 @@
               <strong>TRAINING • C Programming and Data Structures &amp; Algorithms (DS...)</strong>
               <span>Trainer: Aditya Krishna Gupta • Last date: N/A</span>
             </div>
-            <button type="button" class="act-btn" onclick="activateFeature('Register Now — DS & Algorithms')">Register Now</button>
+            <button type="button" class="act-btn" onclick="openPanel('Register Now — DS & Algorithms')">Register Now</button>
           </div>
 
           <div class="act-card">
@@ -1562,7 +1579,7 @@
               <strong>IKS • Vedic Algebra &amp; Cryptography</strong>
               <span>Course Code: IKS-401 • 3 Credits • Elective registration</span>
             </div>
-            <button type="button" class="act-btn outline" onclick="activateFeature('Vedic Algebra & Cryptography Details')">View Details</button>
+            <button type="button" class="act-btn outline" onclick="openPanel('Vedic Algebra & Cryptography Details')">View Details</button>
           </div>
 
           <div class="act-card">
@@ -1570,7 +1587,7 @@
               <strong>IKS • Indian Metallurgy &amp; Traditional Craft Systems</strong>
               <span>Course Code: IKS-405 • 2 Credits • Elective registration</span>
             </div>
-            <button type="button" class="act-btn outline" onclick="activateFeature('Indian Metallurgy Details')">View Details</button>
+            <button type="button" class="act-btn outline" onclick="openPanel('Indian Metallurgy Details')">View Details</button>
           </div>
         </div>
 
@@ -1600,7 +1617,7 @@
           <p style="font-size: 0.78rem; color: #475569; margin-bottom: 10px;">
             Finish your profile to unlock attendance and ensure records are up to date.
           </p>
-          <button type="button" class="act-btn outline" onclick="activateFeature('Edit Profile')">Edit Profile</button>
+          <button type="button" class="act-btn outline" onclick="openPanel('Edit Profile')">Edit Profile</button>
         </div>
       </div>
     </section>
@@ -1608,7 +1625,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>e-Parakh • © 2025 ITM University. All rights reserved.</div>
+      <div>e-Parakh • © 2025 ITM University. All rights reserved. • Build v5 — Live</div>
       <div class="footer-links">
         <a href="#about" onclick="logoutToLanding()">Home</a>
         <a href="#dashboard-preview" onclick="logoutToLanding()">Role Hierarchy</a>
@@ -1753,28 +1770,32 @@
         `${state.section} • Contact: ${state.phone} • Completion: ${state.completion}%`;
     }
 
-    function setWsMessage(text) {
-      const el = document.getElementById("wsMsg");
+    function setPanelMsg(text) {
+      const el = document.getElementById("panelMsg");
       if (el) {
         el.textContent = text;
       }
     }
 
-    function activateFeature(name, btnEl) {
-      if (btnEl) {
+    function closePanel() {
+      document.getElementById("actionPanelBox").classList.add("hidden");
+    }
+
+    function openPanel(name, tabEl) {
+      if (tabEl) {
         document.querySelectorAll(".mod-tab").forEach((b) => b.classList.remove("active"));
-        btnEl.classList.add("active");
+        tabEl.classList.add("active");
       }
 
-      const titleEl = document.getElementById("wsTitle");
-      const badgeEl = document.getElementById("wsBadge");
-      const contentEl = document.getElementById("wsContent");
+      const box = document.getElementById("actionPanelBox");
+      const titleEl = document.getElementById("panelTitle");
+      const bodyEl = document.getElementById("panelBody");
 
-      titleEl.textContent = `Active Workspace: ${name}`;
-      badgeEl.textContent = name;
+      titleEl.textContent = name;
+      box.classList.remove("hidden");
 
       if (name === "Edit Profile") {
-        contentEl.innerHTML = `
+        bodyEl.innerHTML = `
           <form onsubmit="saveProfileNow(event)">
             <div class="form-grid-2">
               <div class="form-field">
@@ -1808,24 +1829,24 @@
               </div>
             </div>
             <button type="submit" class="login-btn">Save Profile</button>
-            <div id="wsMsg" class="ws-msg"></div>
+            <div id="panelMsg" class="ws-msg"></div>
           </form>
         `;
       } else if (name === "Scan QR") {
-        contentEl.innerHTML = `
+        bodyEl.innerHTML = `
           <div class="qr-box">
             <div class="qr-matrix" aria-hidden="true"></div>
             <p style="font-size:0.84rem; font-weight:700;">Pass ID: ${state.rollNo} • ${state.fullName}</p>
             <p style="font-size:0.76rem; color:#64748b;">Scan QR for Attendance, Lab Entry &amp; Campus Gate Verification</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="login-btn" onclick="setWsMessage('QR Attendance & Gate Pass Verified for ${state.rollNo}!')">Verify QR Scan</button>
-            <button type="button" class="act-btn outline" onclick="setWsMessage('QR Pass generated for ${state.fullName}.')">Generate QR Pass</button>
+            <button type="button" class="login-btn" onclick="setPanelMsg('QR Attendance & Gate Pass Verified for ${state.rollNo}!')">Verify QR Scan</button>
+            <button type="button" class="act-btn outline" onclick="setPanelMsg('QR Pass generated for ${state.fullName}.')">Generate QR Pass</button>
           </div>
-          <div id="wsMsg" class="ws-msg"></div>
+          <div id="panelMsg" class="ws-msg"></div>
         `;
       } else if (name === "Admit Card") {
-        contentEl.innerHTML = `
+        bodyEl.innerHTML = `
           <table class="info-table">
             <tr><th>Student Name</th><td>${state.fullName}</td></tr>
             <tr><th>Roll Number</th><td>${state.rollNo}</td></tr>
@@ -1834,10 +1855,10 @@
             <tr><th>Admit Card Status</th><td>Approved &amp; Ready</td></tr>
           </table>
           <button type="button" class="login-btn" onclick="window.print()">Print Admit Card</button>
-          <div id="wsMsg" class="ws-msg"></div>
+          <div id="panelMsg" class="ws-msg"></div>
         `;
       } else if (name === "Time Table") {
-        contentEl.innerHTML = `
+        bodyEl.innerHTML = `
           <table class="info-table">
             <thead>
               <tr><th>Day &amp; Time</th><th>Subject / Lab</th><th>Location</th></tr>
@@ -1849,11 +1870,11 @@
               <tr><td>Thursday • 10:20 AM</td><td>Digital Tools &amp; Office Suite</td><td>Computing Lab</td></tr>
             </tbody>
           </table>
-          <button type="button" class="act-btn outline" onclick="setWsMessage('Time Table refreshed for ${state.section}.')">Refresh Schedule</button>
-          <div id="wsMsg" class="ws-msg"></div>
+          <button type="button" class="act-btn outline" onclick="setPanelMsg('Time Table refreshed for ${state.section}.')">Refresh Schedule</button>
+          <div id="panelMsg" class="ws-msg"></div>
         `;
       } else if (name === "Apply for Exam" || name === "Registration Form") {
-        contentEl.innerHTML = `
+        bodyEl.innerHTML = `
           <div class="form-field">
             <label>Select Form / Exam Session</label>
             <select>
@@ -1862,11 +1883,11 @@
               <option>Practical &amp; Viva Assessment Form</option>
             </select>
           </div>
-          <button type="button" class="login-btn" onclick="setWsMessage('${name} submitted for ${state.fullName} (${state.rollNo})!')">Submit ${name}</button>
-          <div id="wsMsg" class="ws-msg"></div>
+          <button type="button" class="login-btn" onclick="setPanelMsg('${name} submitted for ${state.fullName} (${state.rollNo})!')">Submit ${name}</button>
+          <div id="panelMsg" class="ws-msg"></div>
         `;
       } else if (name === "Grievances" || name === "FEEDBACK" || name === "IDEAPAD") {
-        contentEl.innerHTML = `
+        bodyEl.innerHTML = `
           <div class="form-field">
             <label>Subject / Category</label>
             <input type="text" placeholder="Enter ${name.toLowerCase()} subject" />
@@ -1875,16 +1896,16 @@
             <label>Details</label>
             <textarea rows="3" placeholder="Write details here..."></textarea>
           </div>
-          <button type="button" class="login-btn" onclick="setWsMessage('${name} submitted successfully!')">Submit ${name}</button>
-          <div id="wsMsg" class="ws-msg"></div>
+          <button type="button" class="login-btn" onclick="setPanelMsg('${name} submitted successfully!')">Submit ${name}</button>
+          <div id="panelMsg" class="ws-msg"></div>
         `;
       } else if (name === "Register Now — DS & Algorithms" || name === "Trainings") {
-        contentEl.innerHTML = `
+        bodyEl.innerHTML = `
           <p style="font-size:0.84rem; margin-bottom:10px;">
             <strong>C Programming and Data Structures &amp; Algorithms</strong> • Trainer: Aditya Krishna Gupta
           </p>
-          <button type="button" class="login-btn" onclick="setWsMessage('Registered for C Programming & DSA Training!')">Confirm Registration</button>
-          <div id="wsMsg" class="ws-msg"></div>
+          <button type="button" class="login-btn" onclick="setPanelMsg('Registered for C Programming & DSA Training!')">Confirm Registration</button>
+          <div id="panelMsg" class="ws-msg"></div>
         `;
       } else {
         const infoMap = {
@@ -1903,16 +1924,16 @@
           "Vedic Algebra & Cryptography Details": "Course Code: IKS-401 • 3 Credits • Indian Knowledge System elective.",
           "Indian Metallurgy Details": "Course Code: IKS-405 • 2 Credits • Indian Knowledge System elective."
         };
-        contentEl.innerHTML = `
+        bodyEl.innerHTML = `
           <p style="font-size:0.84rem; color:#1e293b; margin-bottom:10px;">
             ${infoMap[name] || `${name} module active in e-Parakh 2.0.`}
           </p>
-          <button type="button" class="login-btn" onclick="setWsMessage('${name} action completed!')">Confirm ${name}</button>
-          <div id="wsMsg" class="ws-msg"></div>
+          <button type="button" class="login-btn" onclick="setPanelMsg('${name} action completed!')">Confirm ${name}</button>
+          <div id="panelMsg" class="ws-msg"></div>
         `;
       }
 
-      document.getElementById("liveWorkspaceBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function saveProfileNow(e) {
@@ -1924,12 +1945,12 @@
       state.phone = document.getElementById("pPhone").value.trim() || state.phone;
       state.completion = Number(document.getElementById("pComp").value) || state.completion;
       refreshProfileUI();
-      setWsMessage("Profile updated and saved across your dashboard!");
+      setPanelMsg("Profile updated and saved across your dashboard!");
     }
 
     function handleTopProfileClick() {
       if (state.isLoggedIn) {
-        activateFeature("Edit Profile");
+        openPanel("Edit Profile");
       } else {
         openLogin();
       }
@@ -1987,18 +2008,19 @@
 
       setTimeout(() => {
         closeLogin();
+        closePanel();
         document.getElementById("landingView").classList.add("hidden");
         document.getElementById("landingNav").classList.add("hidden");
         document.getElementById("headerLoginBtn").classList.add("hidden");
         document.getElementById("logoutBtn").classList.remove("hidden");
         document.getElementById("portalDashboardView").classList.remove("hidden");
-        activateFeature("Dashboard");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }, 300);
     }
 
     function logoutToLanding() {
       state.isLoggedIn = false;
+      closePanel();
       document.getElementById("portalDashboardView").classList.add("hidden");
       document.getElementById("logoutBtn").classList.add("hidden");
       document.getElementById("landingView").classList.remove("hidden");
