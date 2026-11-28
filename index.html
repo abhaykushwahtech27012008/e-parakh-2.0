@@ -30,6 +30,10 @@
       line-height: 1.5;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
     /* Top Header */
     .topbar {
       background: var(--surface);
@@ -83,15 +87,15 @@
     .nav-group {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
-      font-size: 0.86rem;
+      gap: 15px;
+      font-size: 0.85rem;
       color: #334155;
     }
 
@@ -132,7 +136,7 @@
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 7px 15px;
+      padding: 7px 14px;
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
@@ -140,6 +144,21 @@
 
     .login-btn:hover {
       background: var(--blue-dark);
+    }
+
+    .ghost-btn {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ghost-btn:hover {
+      background: #e2e8f0;
     }
 
     /* Achievers & Researchers Ticker Strip */
@@ -331,7 +350,7 @@
       text-overflow: ellipsis;
     }
 
-    /* Lower Section: Credits + Dashboard Preview */
+    /* Lower Section: Credits + Institutional Preview */
     .lower-section {
       max-width: 1180px;
       margin: 24px auto 40px;
@@ -444,7 +463,6 @@
       border: 1px solid #bfdbfe;
     }
 
-    /* Analytics & Dashboard Preview Panel */
     .analytics-shell {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -578,6 +596,371 @@
       color: #334155;
     }
 
+    /* Post-Login Student Dashboard Workspace */
+    .logged-dashboard-wrap {
+      max-width: 1240px;
+      margin: 18px auto 48px;
+      padding: 0 18px;
+    }
+
+    .dash-subnav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+    }
+
+    .dash-nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dash-nav-btn:hover {
+      background: #f1f5f9;
+      color: var(--blue);
+    }
+
+    .dash-nav-btn.active {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(120deg, #eff6ff 0%, #dbeafe 45%, #e0f2fe 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .welcome-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      background: #cbd5e1;
+    }
+
+    .welcome-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .welcome-title-row h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .role-badge-pill {
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .welcome-meta {
+      font-size: 0.82rem;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    .campus-chip {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: right;
+    }
+
+    .campus-chip strong {
+      display: block;
+      font-size: 0.85rem;
+      color: #0f172a;
+    }
+
+    .campus-chip span {
+      font-size: 0.74rem;
+      color: #475569;
+    }
+
+    .top-status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .status-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .status-tile strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+
+    .status-tile span {
+      font-size: 0.73rem;
+      color: #64748b;
+    }
+
+    .quick-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .quick-btn {
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .quick-btn.primary {
+      background: var(--blue);
+      color: #ffffff;
+      border-color: var(--blue);
+    }
+
+    .dash-main-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .dash-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .dash-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .dash-card-head h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .sem-pill {
+      background: #eff6ff;
+      color: var(--blue);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .overview-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .metric-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+
+    .metric-box .m-label {
+      font-size: 0.72rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .metric-box .m-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 2px 0;
+    }
+
+    .metric-box .m-sub {
+      font-size: 0.72rem;
+      color: #475569;
+    }
+
+    .mini-pill-bar {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .mini-tab {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-tab:hover {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .action-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .action-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .action-item strong {
+      display: block;
+      font-size: 0.82rem;
+      color: #0f172a;
+    }
+
+    .action-item span {
+      display: block;
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    .small-act-btn {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .small-act-btn.outline {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+    }
+
+    .notice-row {
+      border-bottom: 1px solid #f1f5f9;
+      padding: 8px 0;
+      font-size: 0.78rem;
+      color: #334155;
+    }
+
+    .notice-row:last-child {
+      border-bottom: none;
+    }
+
+    .notice-tag {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+    }
+
+    .approved-pill {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .feature-inspector {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+    }
+
+    .feature-inspector h4 {
+      font-size: 0.95rem;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+
+    .feature-inspector p {
+      font-size: 0.82rem;
+      color: #e2e8f0;
+    }
+
     /* Footer Navigation */
     .site-footer {
       background: var(--surface);
@@ -619,7 +1002,7 @@
       color: var(--blue);
     }
 
-    /* e-Parakh Login Modal (Student, Teacher, HOD) */
+    /* e-Parakh Login Modal */
     .modal-bg {
       display: none;
       position: fixed;
@@ -804,8 +1187,12 @@
       min-height: 18px;
     }
 
-    @media (max-width: 920px) {
-      .lower-section {
+    @media (max-width: 960px) {
+      .lower-section,
+      .dash-main-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-status-strip {
         grid-template-columns: 1fr;
       }
       .kpi-row {
@@ -835,15 +1222,15 @@
       <div class="itm-pill">ITM<span>UNIVERSITY</span></div>
       <div class="portal-name">
         <h1>e-Parakh 2.0</h1>
-        <p>Academic Intelligence Platform</p>
+        <p>Academic Intelligence Platform • Gwalior</p>
       </div>
     </div>
 
     <div class="nav-group">
-      <nav class="nav-links">
+      <nav id="landingNav" class="nav-links">
         <a href="#about">About</a>
         <a href="#credits">User Manual</a>
-        <a href="#dashboard">AI Updates (The Neural Note)</a>
+        <a href="#dashboard-preview">AI Updates (The Neural Note)</a>
         <a href="#innovations">Student Innovations</a>
       </nav>
 
@@ -853,175 +1240,387 @@
           class="mini-avatar"
           data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
           src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
-          alt="User Avatar"
+          alt="Abhay Singh Kushwah"
         />
-        <span id="sessionText">Guest Portal</span>
+        <span id="sessionText">Abhay Singh Kushwah</span>
       </div>
 
+      <button id="backHomeBtn" type="button" class="ghost-btn hidden" onclick="returnToLanding()">Portal Home</button>
       <button id="headerLoginBtn" type="button" class="login-btn" onclick="openLogin('Student')">Login</button>
     </div>
   </header>
 
-  <div class="ticker-bar">
-    <div class="ticker-label achievers">CAMPUS ACHIEVERS</div>
-    <div class="ticker-scroll">
-      <div class="ticker-track">
-        Abhay Singh Kushwah (BETN1CS26134, B.Tech CSE Sec C, 2026–2030) • Campus Achievers &amp; Student Innovations Showcase • ITM University, Gwalior • e-Parakh 2.0 Academic Intelligence Platform
-      </div>
-    </div>
-    <div class="ticker-label researchers">TOP RESEARCHERS</div>
-  </div>
-
-  <section id="about" class="hero-stage">
-    <h2 class="hero-title">e-Parakh 2.0</h2>
-    <div class="hero-subtitle">Transformative Academic Development Mechanism</div>
-    <p class="hero-desc">
-      A unified, state-of-the-art platform for faculty performance, academic reporting, student feedback,
-      event management, institutional analytics, and university operations.
-    </p>
-    <div class="platform-pill">e-Parakh Academic Platform • ITM University, Gwalior</div>
-    <div class="support-box">
-      Technical Support<br />
-      <a href="mailto:samarth@itmuniversity.ac.in">samarth@itmuniversity.ac.in</a>
-    </div>
-  </section>
-
-  <section id="innovations" class="honoris-band">
-    <div class="honoris-heading">
-      <span>Honoris Causa Recipients</span>
-      <span class="honoris-hint">Right-to-Left Continuous Showcase • Hover to Pause</span>
-    </div>
-    <div class="honoris-viewport">
-      <div id="honorisTrack" class="honoris-track"></div>
-    </div>
-  </section>
-
-  <section id="credits" class="lower-section">
-    <div class="credits-column">
-      <div class="credit-card">
-        <div class="credit-head">
-          <span class="credit-badge">★</span>
-          <span>Conceptualised By</span>
-        </div>
-        <div class="credit-person">
-          <strong>Prof. Yogesh Upadhyay</strong>
-          <span>Vice Chancellor, ITM University, Gwalior</span>
-        </div>
-        <div class="credit-person">
-          <strong>Dr. Vani Agrawal</strong>
-          <span>Director IQAC, ITM University, Gwalior</span>
+  <!-- Landing Page View -->
+  <div id="landingView">
+    <div class="ticker-bar">
+      <div class="ticker-label achievers">CAMPUS ACHIEVERS</div>
+      <div class="ticker-scroll">
+        <div class="ticker-track">
+          Abhay Singh Kushwah (BETN1CS26134, B.Tech CSE Sec C, 2026–2030) • Campus Achievers &amp; Student Innovations Showcase • ITM University, Gwalior • e-Parakh 2.0 Academic Intelligence Platform
         </div>
       </div>
-
-      <div class="credit-card">
-        <div class="credit-head">
-          <span class="credit-badge">&lt;/&gt;</span>
-          <span>Designed &amp; Developed</span>
-        </div>
-        <div class="credit-person">
-          <strong>Mohd. Ziya Khan</strong>
-          <span>Student Intern, ITM University, Gwalior</span>
-        </div>
-      </div>
-
-      <div class="credit-card">
-        <div class="credit-head">
-          <span class="credit-badge">🎧</span>
-          <span>Technical Support</span>
-        </div>
-        <div class="credit-person">
-          <strong>Naman Jain</strong>
-        </div>
-        <div class="credit-contact">📞 +91 7970109261</div>
-        <div class="credit-contact">✉ <a href="mailto:ziyakhan.itmun@itmuniversity.ac.in">ziyakhan.itmun@itmuniversity.ac.in</a></div>
-      </div>
-
-      <div class="portal-actions-bar">
-        <button type="button" class="action-btn" onclick="switchDashboard('Student')">Student View</button>
-        <button type="button" class="action-btn secondary" onclick="switchDashboard('Faculty')">Teacher / HOD View</button>
-        <button type="button" class="login-btn" onclick="openLogin('Student')">Login</button>
-      </div>
+      <div class="ticker-label researchers">TOP RESEARCHERS</div>
     </div>
 
-    <div id="dashboard" class="analytics-shell">
-      <div class="analytics-topbar">
-        <h3 id="dashHeading">Dashboard • Institutional Overview</h3>
-        <div class="role-switch-group">
-          <button id="pillStudent" type="button" class="role-pill-btn active" onclick="switchDashboard('Student')">Student</button>
-          <button id="pillFaculty" type="button" class="role-pill-btn" onclick="switchDashboard('Faculty')">Teacher / HOD</button>
-        </div>
+    <section id="about" class="hero-stage">
+      <h2 class="hero-title">e-Parakh 2.0</h2>
+      <div class="hero-subtitle">Transformative Academic Development Mechanism</div>
+      <p class="hero-desc">
+        A unified, state-of-the-art platform for faculty performance, academic reporting, student feedback,
+        event management, institutional analytics, and university operations.
+      </p>
+      <div class="platform-pill">e-Parakh Academic Platform • ITM University, Gwalior</div>
+      <div class="support-box">
+        Technical Support<br />
+        <a href="mailto:samarth@itmuniversity.ac.in">samarth@itmuniversity.ac.in</a>
       </div>
+    </section>
 
-      <div class="kpi-row">
-        <div class="kpi-box">
-          <div class="kpi-label">Faculty</div>
-          <div class="kpi-val">348</div>
-          <div class="kpi-sub">Active accounts</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">Students</div>
-          <div class="kpi-val">9,844</div>
-          <div class="kpi-sub">Registered students</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">Feedbacks</div>
-          <div class="kpi-val">0</div>
-          <div class="kpi-sub">0% rate</div>
-        </div>
-        <div class="kpi-box">
-          <div class="kpi-label">Events</div>
-          <div class="kpi-val">1,210</div>
-          <div class="kpi-sub">2 active</div>
-        </div>
+    <section id="innovations" class="honoris-band">
+      <div class="honoris-heading">
+        <span>Honoris Causa Recipients</span>
+        <span class="honoris-hint">Right-to-Left Continuous Showcase • Hover to Pause</span>
       </div>
+      <div class="honoris-viewport">
+        <div id="honorisTrack" class="honoris-track"></div>
+      </div>
+    </section>
 
-      <div class="charts-row">
-        <div class="chart-card">
-          <div class="chart-title">Faculty Performance</div>
-          <div class="bar-chart" aria-hidden="true">
-            <div class="bar-col" style="height: 36%;"></div>
-            <div class="bar-col" style="height: 52%;"></div>
-            <div class="bar-col" style="height: 48%;"></div>
-            <div class="bar-col" style="height: 74%;"></div>
-            <div class="bar-col" style="height: 62%;"></div>
-            <div class="bar-col" style="height: 88%;"></div>
-            <div class="bar-col" style="height: 70%;"></div>
+    <section id="credits" class="lower-section">
+      <div class="credits-column">
+        <div class="credit-card">
+          <div class="credit-head">
+            <span class="credit-badge">★</span>
+            <span>Conceptualised By</span>
+          </div>
+          <div class="credit-person">
+            <strong>Prof. Yogesh Upadhyay</strong>
+            <span>Vice Chancellor, ITM University, Gwalior</span>
+          </div>
+          <div class="credit-person">
+            <strong>Dr. Vani Agrawal</strong>
+            <span>Director IQAC, ITM University, Gwalior</span>
           </div>
         </div>
 
-        <div class="chart-card">
-          <div class="chart-title">Student Feedback Trend</div>
-          <svg class="trend-svg" viewBox="0 0 220 110" aria-hidden="true">
-            <line x1="12" y1="96" x2="208" y2="96" stroke="#cbd5e1" stroke-width="1" />
-            <polyline
-              fill="none"
-              stroke="#2563eb"
-              stroke-width="2.5"
-              points="16,86 54,78 92,66 130,52 168,34 204,20"
-            />
-            <circle cx="16" cy="86" r="3" fill="#2563eb" />
-            <circle cx="92" cy="66" r="3" fill="#2563eb" />
-            <circle cx="168" cy="34" r="3" fill="#2563eb" />
-            <circle cx="204" cy="20" r="3.5" fill="#1d4ed8" />
-          </svg>
+        <div class="credit-card">
+          <div class="credit-head">
+            <span class="credit-badge">&lt;/&gt;</span>
+            <span>Designed &amp; Developed</span>
+          </div>
+          <div class="credit-person">
+            <strong>Mohd. Ziya Khan</strong>
+            <span>Student Intern, ITM University, Gwalior</span>
+          </div>
+        </div>
+
+        <div class="credit-card">
+          <div class="credit-head">
+            <span class="credit-badge">🎧</span>
+            <span>Technical Support</span>
+          </div>
+          <div class="credit-person">
+            <strong>Naman Jain</strong>
+          </div>
+          <div class="credit-contact">📞 +91 7970109261</div>
+          <div class="credit-contact">✉ <a href="mailto:ziyakhan.itmun@itmuniversity.ac.in">ziyakhan.itmun@itmuniversity.ac.in</a></div>
+        </div>
+
+        <div class="portal-actions-bar">
+          <button type="button" class="action-btn" onclick="enterStudentDashboard('Student')">Student Dashboard</button>
+          <button type="button" class="action-btn secondary" onclick="switchDashboardPreview('Faculty')">Teacher / HOD View</button>
+          <button type="button" class="login-btn" onclick="openLogin('Student')">Login</button>
         </div>
       </div>
 
-      <div id="sessionBanner" class="session-banner">
-        Portal Ready — Click Login to sign in as Student, Teacher / Faculty, or Head of Department (HOD).
+      <div id="dashboard-preview" class="analytics-shell">
+        <div class="analytics-topbar">
+          <h3 id="dashHeading">Dashboard • Institutional Overview</h3>
+          <div class="role-switch-group">
+            <button id="pillStudent" type="button" class="role-pill-btn active" onclick="switchDashboardPreview('Student')">Student</button>
+            <button id="pillFaculty" type="button" class="role-pill-btn" onclick="switchDashboardPreview('Faculty')">Teacher / HOD</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">Faculty</div>
+            <div class="kpi-val">348</div>
+            <div class="kpi-sub">Active accounts</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Students</div>
+            <div class="kpi-val">9,844</div>
+            <div class="kpi-sub">Registered students</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Feedbacks</div>
+            <div class="kpi-val">0</div>
+            <div class="kpi-sub">0% rate</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Events</div>
+            <div class="kpi-val">1,210</div>
+            <div class="kpi-sub">2 active</div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="chart-title">Faculty Performance</div>
+            <div class="bar-chart" aria-hidden="true">
+              <div class="bar-col" style="height: 36%;"></div>
+              <div class="bar-col" style="height: 52%;"></div>
+              <div class="bar-col" style="height: 48%;"></div>
+              <div class="bar-col" style="height: 74%;"></div>
+              <div class="bar-col" style="height: 62%;"></div>
+              <div class="bar-col" style="height: 88%;"></div>
+              <div class="bar-col" style="height: 70%;"></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-title">Student Feedback Trend</div>
+            <svg class="trend-svg" viewBox="0 0 220 110" aria-hidden="true">
+              <line x1="12" y1="96" x2="208" y2="96" stroke="#cbd5e1" stroke-width="1" />
+              <polyline
+                fill="none"
+                stroke="#2563eb"
+                stroke-width="2.5"
+                points="16,86 54,78 92,66 130,52 168,34 204,20"
+              />
+              <circle cx="16" cy="86" r="3" fill="#2563eb" />
+              <circle cx="92" cy="66" r="3" fill="#2563eb" />
+              <circle cx="168" cy="34" r="3" fill="#2563eb" />
+              <circle cx="204" cy="20" r="3.5" fill="#1d4ed8" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="sessionBanner" class="session-banner">
+          Portal Ready — Click Login to sign in and open the full Student / Academic Dashboard.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Post-Login Student Dashboard View -->
+  <main id="studentDashboardView" class="logged-dashboard-wrap hidden">
+    <div class="dash-subnav" role="navigation" aria-label="Dashboard Modules">
+      <button type="button" class="dash-nav-btn active" onclick="inspectFeature('Dashboard', this)">Dashboard</button>
+      <button type="button" class="dash-nav-btn" onclick="inspectFeature('Apply for Exam', this)">Apply for Exam</button>
+      <button type="button" class="dash-nav-btn" onclick="inspectFeature('Placements', this)">Placements</button>
+      <button type="button" class="dash-nav-btn" onclick="inspectFeature('Trainings', this)">Trainings</button>
+      <button type="button" class="dash-nav-btn" onclick="inspectFeature('IKS/Events', this)">IKS/Events</button>
+      <button type="button" class="dash-nav-btn" onclick="inspectFeature('Grievances', this)">Grievances</button>
+      <button type="button" class="dash-nav-btn" onclick="inspectFeature('Achievements', this)">Achievements</button>
+      <button type="button" class="dash-nav-btn" onclick="inspectFeature('Events', this)">Events</button>
+      <button type="button" class="dash-nav-btn" onclick="inspectFeature('Hostel', this)">Hostel</button>
+    </div>
+
+    <section class="welcome-banner">
+      <div class="welcome-left">
+        <img
+          id="dashStudentAvatar"
+          class="welcome-avatar"
+          data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
+          src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
+          alt="Abhay Singh Kushwah"
+        />
+        <div>
+          <div class="welcome-title-row">
+            <h2 id="dashWelcomeName">Welcome back, Abhay Singh Kushwah 👋</h2>
+            <span id="dashRoleBadge" class="role-badge-pill">Student</span>
+          </div>
+          <div id="dashStudentMeta" class="welcome-meta">
+            B.Tech. - CSE | 1st Semester | SoCS • Roll: BETN1CS26134 | Batch: 2026-2030 | Section: C
+          </div>
+        </div>
+      </div>
+      <div class="campus-chip">
+        <strong>ITM UNIVERSITY</strong>
+        <span>Gwalior • Academic Intelligence Portal</span>
+      </div>
+    </section>
+
+    <div class="top-status-strip">
+      <div class="status-tile">
+        <div>
+          <strong>75%</strong>
+          <span>Profile Completion • Action needed</span>
+        </div>
+        <button type="button" class="small-act-btn outline" onclick="inspectFeature('Edit Profile')">Complete</button>
+      </div>
+
+      <div class="status-tile">
+        <div>
+          <strong>₹ 0.00</strong>
+          <span>Academic Dues • Cleared</span>
+        </div>
+        <button type="button" class="small-act-btn outline" onclick="inspectFeature('FEES')">Fees</button>
+      </div>
+
+      <div class="status-tile">
+        <div>
+          <strong>ADMIT CARD</strong>
+          <span>Check and download</span>
+        </div>
+        <button type="button" class="small-act-btn" onclick="inspectFeature('Admit Card')">Open</button>
       </div>
     </div>
-  </section>
+
+    <div class="quick-actions-row">
+      <button type="button" class="quick-btn primary" onclick="inspectFeature('Registration Form')">Registration Form</button>
+      <button type="button" class="quick-btn" onclick="inspectFeature('Admit Card')">Admit Card</button>
+      <button type="button" class="quick-btn" onclick="inspectFeature('Time Table')">Time Table</button>
+      <button type="button" class="quick-btn" onclick="inspectFeature('Scan QR')">Scan QR</button>
+      <button type="button" class="quick-btn" onclick="inspectFeature('Edit Profile')">Edit Profile</button>
+      <button type="button" class="quick-btn" onclick="inspectFeature('ANNOUNCEMENTS')">ANNOUNCEMENTS (No new notices)</button>
+    </div>
+
+    <div class="dash-main-grid">
+      <div>
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3>Academic Overview</h3>
+            <span class="sem-pill">1st Semester</span>
+          </div>
+          <div class="overview-4">
+            <div class="metric-box">
+              <div class="m-label">Attendance</div>
+              <div class="m-val">97.4%</div>
+              <div class="m-sub">B.Tech CSE • Section C</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">Quizzes</div>
+              <div class="m-val">0</div>
+              <div class="m-sub">Completed</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">LMS Progress</div>
+              <div class="m-val">2</div>
+              <div class="m-sub">Classrooms</div>
+            </div>
+            <div class="metric-box">
+              <div class="m-label">Results</div>
+              <div class="m-val">View</div>
+              <div class="m-sub">Previous semesters</div>
+            </div>
+          </div>
+
+          <div class="mini-pill-bar">
+            <button type="button" class="mini-tab" onclick="inspectFeature('FEEDBACK')">FEEDBACK</button>
+            <button type="button" class="mini-tab" onclick="inspectFeature('AI TRENDS')">AI TRENDS</button>
+            <button type="button" class="mini-tab" onclick="inspectFeature('MOOC')">MOOC</button>
+            <button type="button" class="mini-tab" onclick="inspectFeature('QUESTION BANK')">QUESTION BANK</button>
+            <button type="button" class="mini-tab" onclick="inspectFeature('IDEAPAD')">IDEAPAD</button>
+            <button type="button" class="mini-tab" onclick="inspectFeature('SCHEME')">SCHEME</button>
+            <button type="button" class="mini-tab" onclick="inspectFeature('FEES')">FEES</button>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3>Today's Schedule</h3>
+            <span style="font-size: 0.74rem; color: #2563eb; font-weight: 600;">View Full</span>
+          </div>
+          <p style="font-size: 0.82rem; color: #64748b;">No classes are scheduled for today.</p>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3>PROFILE UPDATE REQUESTS</h3>
+            <span class="approved-pill">Approved</span>
+          </div>
+          <p style="font-size: 0.78rem; color: #334155; margin-bottom: 6px;">
+            <strong>Personal Details</strong> • Submitted Sep 10, 2026 10:18 PM
+          </p>
+          <p style="font-size: 0.76rem; color: #64748b;">
+            Requested Changes: Local Address &amp; Name details verified • Submitted Proofs: Primary Proof
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3>Actions Required</h3>
+            <span class="sem-pill">3 Pending</span>
+          </div>
+
+          <div class="action-item">
+            <div>
+              <strong>TRAINING • C Programming and Data Structures &amp; Algorithms (DS...)</strong>
+              <span>Trainer: Aditya Krishna Gupta • Last date: N/A</span>
+            </div>
+            <button type="button" class="small-act-btn" onclick="inspectFeature('Register Now — DS & Algorithms')">Register Now</button>
+          </div>
+
+          <div class="action-item">
+            <div>
+              <strong>IKS • Vedic Algebra &amp; Cryptography</strong>
+              <span>Course Code: IKS-401 • 3 Credits • Elective registration</span>
+            </div>
+            <button type="button" class="small-act-btn outline" onclick="inspectFeature('Vedic Algebra & Cryptography Details')">View Details</button>
+          </div>
+
+          <div class="action-item">
+            <div>
+              <strong>IKS • Indian Metallurgy &amp; Traditional Craft Systems</strong>
+              <span>Course Code: IKS-405 • 2 Credits • Elective registration</span>
+            </div>
+            <button type="button" class="small-act-btn outline" onclick="inspectFeature('Indian Metallurgy Details')">View Details</button>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3>University Notice Board</h3>
+            <span class="sem-pill">7 Notices</span>
+          </div>
+          <div class="notice-row">
+            <span class="notice-tag">Aug 11</span>
+            <span>Revised Process for Event Registration and Student Participation</span>
+          </div>
+          <div class="notice-row">
+            <span class="notice-tag">Aug 7</span>
+            <span>New Doctor's Phenyl and Vim bar</span>
+          </div>
+          <div class="notice-row">
+            <span class="notice-tag">Oct 1</span>
+            <span>Constitution of QCFI Committee</span>
+          </div>
+        </div>
+
+        <div class="dash-card">
+          <div class="dash-card-head">
+            <h3>Complete your profile</h3>
+          </div>
+          <p style="font-size: 0.78rem; color: #475569; margin-bottom: 10px;">
+            Finish your profile to unlock attendance and ensure records are up to date.
+          </p>
+          <button type="button" class="small-act-btn outline" onclick="inspectFeature('Edit Profile')">Edit Profile</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="featureInspector" class="feature-inspector">
+      <h4 id="inspectorTitle">Active Module: Dashboard</h4>
+      <p id="inspectorDesc">
+        Viewing Student Dashboard for Abhay Singh Kushwah (BETN1CS26134, Section C, B.Tech CSE 2026–2030). Click any module button above to inspect its details.
+      </p>
+    </div>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div>e-Parakh • © 2025 ITM University. All rights reserved.</div>
       <div class="footer-links">
-        <a href="#about">Home</a>
-        <a href="#dashboard">Role Hierarchy</a>
-        <a href="#credits">Credits</a>
+        <a href="#about" onclick="returnToLanding()">Home</a>
+        <a href="#dashboard-preview" onclick="returnToLanding()">Role Hierarchy</a>
+        <a href="#credits" onclick="returnToLanding()">Credits</a>
         <button type="button" onclick="openLogin('Student')">Login</button>
-        <a href="#about">Terms &amp; Conditions</a>
+        <a href="#about" onclick="returnToLanding()">Terms &amp; Conditions</a>
       </div>
     </div>
   </footer>
@@ -1106,6 +1705,34 @@
       { name: "Honoris Recipient 11", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM (1)" }
     ];
 
+    const moduleDetails = {
+      "Dashboard": "Student Academic Dashboard — Attendance: 97.4%, Quizzes: 0 Completed, LMS Classrooms: 2, Academic Dues: ₹ 0.00.",
+      "Apply for Exam": "Examination Portal — Check semester registration eligibility, exam schedules, and application status.",
+      "Placements": "Placements & Career Cell — View campus placement drives, readiness updates, and training tracks.",
+      "Trainings": "Technical & Skill Trainings — C Programming and Data Structures & Algorithms (Trainer: Aditya Krishna Gupta).",
+      "IKS/Events": "Indian Knowledge System (IKS) & Events — Vedic Algebra & Cryptography (IKS-401) and Indian Metallurgy (IKS-405).",
+      "Grievances": "Student Grievance Redressal — Submit or track academic or administrative support requests.",
+      "Achievements": "Student Achievements — Track co-curricular awards, competitions, and milestones.",
+      "Events": "University Events — View upcoming ITM University workshops, seminars, and cultural events.",
+      "Hostel": "Hostel & Campus Services — Check hostel allocation, notices, and campus facilities.",
+      "Registration Form": "Semester Registration Form — 1st Semester B.Tech CSE (Batch 2026–2030, Section C).",
+      "Admit Card": "Examination Admit Card — Download or verify hall ticket details for upcoming exams.",
+      "Time Table": "Class Time Table — B.Tech CSE 1st Semester, Section C schedule overview.",
+      "Scan QR": "Attendance / Campus QR Scanner — Quick QR scan for session and event verification.",
+      "Edit Profile": "Student Profile & Update Requests — Profile Completion: 75% • Personal details request Approved.",
+      "ANNOUNCEMENTS": "Announcements — No new notices right now.",
+      "FEEDBACK": "Student Feedback — Submit course and academic feedback.",
+      "AI TRENDS": "AI Trends & The Neural Note — Explore emerging AI topics and university updates.",
+      "MOOC": "MOOC Courses — Track online certification and credit-linked courses.",
+      "QUESTION BANK": "Question Bank — Access previous patterns and practice resources.",
+      "IDEAPAD": "Ideapad — Submit innovative student project and startup ideas.",
+      "SCHEME": "Academic Scheme — View B.Tech CSE (2026–2030) syllabus and credit scheme.",
+      "FEES": "Academic Dues & Fees — Current Academic Dues: ₹ 0.00.",
+      "Register Now — DS & Algorithms": "Registration opened for C Programming and Data Structures & Algorithms training.",
+      "Vedic Algebra & Cryptography Details": "Course Code: IKS-401 (3 Credits) — Indian Knowledge System elective registration.",
+      "Indian Metallurgy Details": "Course Code: IKS-405 (2 Credits) — Indian Knowledge System elective registration."
+    };
+
     function setImageWithFallback(imgEl, basePath) {
       const exts = [".jpeg", ".jpg", ".png", ".JPG", ".JPEG"];
       let index = 0;
@@ -1143,10 +1770,9 @@
       honorisTrack.appendChild(buildRecipientNode(person));
     });
 
-    const headerAvatar = document.getElementById("headerAvatar");
-    if (headerAvatar && headerAvatar.dataset.photoBase) {
-      setImageWithFallback(headerAvatar, headerAvatar.dataset.photoBase);
-    }
+    document.querySelectorAll("img[data-photo-base]").forEach((imgEl) => {
+      setImageWithFallback(imgEl, imgEl.dataset.photoBase);
+    });
 
     function openLogin(role) {
       document.getElementById("roleSelect").value = role || "Student";
@@ -1196,18 +1822,48 @@
       statusEl.style.color = "#15803d";
       statusEl.textContent = `Signing in as ${role}...`;
 
-      document.getElementById("sessionText").textContent = `${role} • ${uid}`;
-      document.getElementById("headerLoginBtn").textContent = "Login";
-
-      const isFacultySide = role !== "Student";
-      switchDashboard(isFacultySide ? "Faculty" : "Student", `${role}: ${uid}`);
-
       setTimeout(() => {
         closeLogin();
-      }, 600);
+        enterStudentDashboard(role, uid);
+      }, 450);
     }
 
-    function switchDashboard(viewType, signedInLabel) {
+    function enterStudentDashboard(role, uid) {
+      const activeRole = role || "Student";
+      const displayName = uid ? `${uid}` : "Abhay Singh Kushwah";
+
+      document.getElementById("landingView").classList.add("hidden");
+      document.getElementById("landingNav").classList.add("hidden");
+      document.getElementById("studentDashboardView").classList.remove("hidden");
+      document.getElementById("backHomeBtn").classList.remove("hidden");
+
+      document.getElementById("sessionText").textContent = `${activeRole} • ${displayName}`;
+      document.getElementById("dashRoleBadge").textContent = activeRole;
+      document.getElementById("dashWelcomeName").textContent = `Welcome back, ${displayName} 👋`;
+
+      inspectFeature("Dashboard");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function returnToLanding() {
+      document.getElementById("studentDashboardView").classList.add("hidden");
+      document.getElementById("backHomeBtn").classList.add("hidden");
+      document.getElementById("landingView").classList.remove("hidden");
+      document.getElementById("landingNav").classList.remove("hidden");
+      document.getElementById("sessionText").textContent = "Abhay Singh Kushwah";
+    }
+
+    function inspectFeature(featureName, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll(".dash-nav-btn").forEach((b) => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      document.getElementById("inspectorTitle").textContent = `Active Module: ${featureName}`;
+      document.getElementById("inspectorDesc").textContent =
+        moduleDetails[featureName] || `${featureName} module selected in e-Parakh 2.0.`;
+    }
+
+    function switchDashboardPreview(viewType) {
       const isFaculty = viewType === "Faculty";
       document.getElementById("pillStudent").classList.toggle("active", !isFaculty);
       document.getElementById("pillFaculty").classList.toggle("active", isFaculty);
@@ -1216,14 +1872,9 @@
         ? "Dashboard • Faculty & HOD Analytics"
         : "Dashboard • Student & Institutional Overview";
 
-      if (signedInLabel) {
-        document.getElementById("sessionBanner").textContent =
-          `Signed In (${signedInLabel}) — e-Parakh 2.0 active session at ITM University, Gwalior.`;
-      } else {
-        document.getElementById("sessionBanner").textContent = isFaculty
-          ? "Faculty & HOD View — Reviewing academic reporting, faculty performance, and institutional analytics."
-          : "Student View — Reviewing e-Parakh 2.0 student dashboard, Honoris Causa gallery, and academic updates.";
-      }
+      document.getElementById("sessionBanner").textContent = isFaculty
+        ? "Faculty & HOD View — Reviewing academic reporting, faculty performance, and institutional analytics."
+        : "Student View — Reviewing e-Parakh 2.0 student dashboard, Honoris Causa gallery, and academic updates.";
     }
 
     document.getElementById("loginModal").addEventListener("click", function (e) {
