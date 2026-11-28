@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>e-Parakh 2.0 | Academic Intelligence Platform — ITM University</title>
+  <title>e-Parakh | ITM University, Gwalior</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f6fa;
       --surface: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
@@ -68,7 +68,7 @@
 
     .itm-pill span {
       display: block;
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 600;
       color: #93c5fd;
     }
@@ -95,7 +95,7 @@
       display: flex;
       align-items: center;
       gap: 15px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #334155;
     }
 
@@ -162,7 +162,7 @@
       background: #e2e8f0;
     }
 
-    /* Achievers & Researchers Ticker Strip */
+    /* Achievers Ticker Strip */
     .ticker-bar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -183,14 +183,7 @@
       letter-spacing: 0.04em;
       color: #ffffff;
       text-transform: uppercase;
-    }
-
-    .ticker-label.achievers {
       background: var(--red);
-    }
-
-    .ticker-label.researchers {
-      background: var(--blue);
     }
 
     .ticker-scroll {
@@ -202,7 +195,7 @@
     .ticker-track {
       display: inline-block;
       padding-left: 100%;
-      animation: tickerMove 28s linear infinite;
+      animation: tickerMove 32s linear infinite;
       font-size: 0.78rem;
       color: #334155;
     }
@@ -216,7 +209,7 @@
       100% { transform: translateX(-100%); }
     }
 
-    /* Main Hero Stage */
+    /* Hero Stage */
     .hero-stage {
       background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
       border-bottom: 1px solid var(--border);
@@ -305,9 +298,9 @@
     .honoris-track {
       display: flex;
       width: max-content;
-      gap: 24px;
+      gap: 20px;
       padding-left: 20px;
-      animation: honorisSwing 34s linear infinite;
+      animation: honorisSwing 38s linear infinite;
     }
 
     .honoris-viewport:hover .honoris-track {
@@ -320,7 +313,7 @@
     }
 
     .recipient-item {
-      width: 112px;
+      width: 150px;
       flex-shrink: 0;
       text-align: center;
       transition: transform 0.25s;
@@ -344,14 +337,22 @@
 
     .recipient-name {
       font-size: 0.72rem;
-      font-weight: 600;
-      color: #334155;
+      font-weight: 700;
+      color: #1e293b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Lower Section */
+    .recipient-meta {
+      font-size: 0.65rem;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Lower Landing Section */
     .lower-section {
       max-width: 1200px;
       margin: 24px auto 40px;
@@ -539,11 +540,6 @@
       border: 1px solid var(--border);
       font-size: 0.78rem;
       color: #334155;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
     }
 
     /* Post-Login Dashboard Workspace */
@@ -705,14 +701,13 @@
       border-color: var(--blue);
     }
 
-    /* Dedicated Action Panels */
     .action-panel-box {
       background: var(--surface);
-      border: 2px solid #2563eb;
+      border: 2px solid #93c5fd;
       border-radius: 12px;
       padding: 16px 18px;
       margin-bottom: 16px;
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.1);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
     }
 
     .action-panel-head {
@@ -983,6 +978,19 @@
       color: #15803d;
     }
 
+    .history-list {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-size: 0.78rem;
+      color: #334155;
+    }
+
+    .history-list li {
+      margin-bottom: 4px;
+      margin-left: 16px;
+    }
+
     /* Footer Navigation */
     .site-footer {
       background: var(--surface);
@@ -1242,7 +1250,7 @@
     <div class="brand-group">
       <div class="itm-pill">ITM<span>UNIVERSITY</span></div>
       <div class="portal-name">
-        <h1>e-Parakh 2.0</h1>
+        <h1>e-Parakh</h1>
         <p>Academic Intelligence Platform • Gwalior</p>
       </div>
     </div>
@@ -1271,20 +1279,19 @@
     </div>
   </header>
 
-  <!-- Landing Page (Shown Before Login) -->
+  <!-- Landing View (Before Login) -->
   <div id="landingView">
     <div class="ticker-bar">
-      <div class="ticker-label achievers">CAMPUS ACHIEVERS</div>
+      <div class="ticker-label">CAMPUS ACHIEVERS</div>
       <div class="ticker-scroll">
         <div class="ticker-track">
-          e-Parakh 2.0 Academic Intelligence Platform • Campus Achievers &amp; Student Innovations Showcase • ITM University, Gwalior • Transformative Academic Development Mechanism
+          Ziya Khan: Winner of Smart India Hackathon (SIH) 2025 • Aman Sharma: 1st Position in National RoboCon 2026 • Meera Nair: Outstanding Research Paper Award at IEEE GlobCom • Vikram Singh: Gold Medal in State Athletic Championship • e-Parakh Academic Intelligence Platform, ITM University, Gwalior
         </div>
       </div>
-      <div class="ticker-label researchers">TOP RESEARCHERS</div>
     </div>
 
     <section id="about" class="hero-stage">
-      <h2 class="hero-title">e-Parakh 2.0</h2>
+      <h2 class="hero-title">e-Parakh</h2>
       <div class="hero-subtitle">Transformative Academic Development Mechanism</div>
       <p class="hero-desc">
         A unified, state-of-the-art platform for faculty performance, academic reporting, student feedback,
@@ -1300,7 +1307,7 @@
     <section id="innovations" class="honoris-band">
       <div class="honoris-heading">
         <span>Honoris Causa Recipients</span>
-        <span class="honoris-hint">Right-to-Left Continuous Showcase • Hover to Pause</span>
+        <span class="honoris-hint">Convocation Honors Showcase • Hover to Pause</span>
       </div>
       <div class="honoris-viewport">
         <div id="honorisTrack" class="honoris-track"></div>
@@ -1343,8 +1350,8 @@
           <div class="credit-person">
             <strong>Naman Jain</strong>
           </div>
-          <div class="credit-contact">📞 +91 7970109261</div>
-          <div class="credit-contact">✉ <a href="mailto:ziyakhan.itmun@itmuniversity.ac.in">ziyakhan.itmun@itmuniversity.ac.in</a></div>
+          <div class="credit-contact">📞 +91 7701010931</div>
+          <div class="credit-contact">✉ <a href="mailto:ziyakhan.intern@itmuniversity.ac.in">ziyakhan.intern@itmuniversity.ac.in</a></div>
         </div>
       </div>
 
@@ -1362,7 +1369,7 @@
           </div>
           <div class="kpi-box">
             <div class="kpi-label">Students</div>
-            <div class="kpi-val">9,844</div>
+            <div class="kpi-val">9,335</div>
             <div class="kpi-sub">Registered students</div>
           </div>
           <div class="kpi-box">
@@ -1373,7 +1380,7 @@
           <div class="kpi-box">
             <div class="kpi-label">Events</div>
             <div class="kpi-val">1,210</div>
-            <div class="kpi-sub">2 active</div>
+            <div class="kpi-sub">5 active</div>
           </div>
         </div>
 
@@ -1410,8 +1417,7 @@
         </div>
 
         <div class="session-banner">
-          <span>Unified Portal Access — Sign in with your username and password to open your dashboard.</span>
-          <strong>Build v5 — Live</strong>
+          Unified Portal Access — Sign in with your username and password to open your dashboard.
         </div>
       </div>
     </section>
@@ -1442,12 +1448,12 @@
         />
         <div>
           <h2 id="welcomeHeading">Welcome back 👋</h2>
-          <p id="welcomeSub">e-Parakh 2.0 • Unified Academic Intelligence Workspace • ITM University, Gwalior</p>
+          <p id="welcomeSub">e-Parakh • Unified Academic Intelligence Workspace • ITM University, Gwalior</p>
         </div>
       </div>
       <div class="campus-badge">
         <strong>ITM UNIVERSITY</strong>
-        <span>Gwalior • Build v5 — Live</span>
+        <span>Gwalior • e-Parakh</span>
       </div>
     </section>
 
@@ -1625,7 +1631,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <div>e-Parakh • © 2025 ITM University. All rights reserved. • Build v5 — Live</div>
+      <div>e-Parakh • © 2026 ITM University. All rights reserved.</div>
       <div class="footer-links">
         <a href="#about" onclick="logoutToLanding()">Home</a>
         <a href="#dashboard-preview" onclick="logoutToLanding()">Role Hierarchy</a>
@@ -1694,17 +1700,17 @@
 
   <script>
     const honorisRecipients = [
-      { name: "Honoris Recipient 01", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM" },
-      { name: "Honoris Recipient 02", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM (1)" },
-      { name: "Honoris Recipient 03", base: "photos/WhatsApp Image 2026-11-28 at 12.56.11 PM" },
-      { name: "Honoris Recipient 04", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM" },
-      { name: "Honoris Recipient 05", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM (1)" },
-      { name: "Honoris Recipient 06", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM" },
-      { name: "Honoris Recipient 07", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM (1)" },
-      { name: "Honoris Recipient 08", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM" },
-      { name: "Honoris Recipient 09", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM (1)" },
-      { name: "Honoris Recipient 10", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM" },
-      { name: "Honoris Recipient 11", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM (1)" }
+      { name: "Padma Shri Sheen Kaaf Nizam", meta: "10th Convocation (Special) • Feb 15, 2026", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM" },
+      { name: "Shri Pankaj Tripathi", meta: "10th Convocation (Special) • Feb 15, 2026", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM (1)" },
+      { name: "Padma Shri Kiran Nadar", meta: "10th Convocation • Nov 21, 2025", base: "photos/WhatsApp Image 2026-11-28 at 12.56.11 PM" },
+      { name: "Padma Shri Arundhati Nag", meta: "10th Convocation • Nov 21, 2025", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM" },
+      { name: "Ms. Anupam Sud", meta: "10th Convocation • Nov 21, 2025", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM (1)" },
+      { name: "Shri Gopal Subramanium", meta: "10th Convocation • Nov 21, 2025", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM" },
+      { name: "Padma Shri Dhanraj Pillay", meta: "10th Convocation • Nov 21, 2025", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM (1)" },
+      { name: "Shri Rameshwar Broota", meta: "9th Convocation • Nov 22, 2024", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM" },
+      { name: "Padma Vibhushan Smt. Vyjayanthimala Raman", meta: "9th Convocation • Nov 22, 2024", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM (1)" },
+      { name: "Padma Shri Prof. Pushpesh Pant", meta: "9th Convocation • Nov 22, 2024", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM" },
+      { name: "Padma Shri Manoj Bajpayee", meta: "8th Convocation • Nov 17, 2023", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM (1)" }
     ];
 
     const state = {
@@ -1714,7 +1720,9 @@
       rollNo: "BETN1CS26134",
       section: "CSE Core • Section C • 1st Sem",
       phone: "+91 00000 00000",
-      completion: 75
+      completion: 75,
+      qrLogs: [],
+      submissions: []
     };
 
     function setImageWithFallback(imgEl, basePath) {
@@ -1744,8 +1752,13 @@
       label.className = "recipient-name";
       label.textContent = person.name;
 
+      const meta = document.createElement("div");
+      meta.className = "recipient-meta";
+      meta.textContent = person.meta;
+
       wrapper.appendChild(img);
       wrapper.appendChild(label);
+      wrapper.appendChild(meta);
       return wrapper;
     }
 
@@ -1779,6 +1792,27 @@
 
     function closePanel() {
       document.getElementById("actionPanelBox").classList.add("hidden");
+    }
+
+    function recordQrScan() {
+      const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      const entry = `QR Verified at ${stamp} — Pass ${state.rollNo} (${state.fullName})`;
+      state.qrLogs.unshift(entry);
+      const listEl = document.getElementById("qrHistoryList");
+      if (listEl) {
+        listEl.innerHTML = state.qrLogs.map((item) => `<li>${item}</li>`).join("");
+      }
+      setPanelMsg(`Verified at ${stamp} for ${state.rollNo}.`);
+    }
+
+    function recordSubmission(label, detail) {
+      const stamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      state.submissions.unshift(`${label} (${stamp})${detail ? " — " + detail : ""}`);
+      const listEl = document.getElementById("subHistoryList");
+      if (listEl) {
+        listEl.innerHTML = state.submissions.map((item) => `<li>${item}</li>`).join("");
+      }
+      setPanelMsg(`${label} saved on record at ${stamp}.`);
     }
 
     function openPanel(name, tabEl) {
@@ -1836,14 +1870,15 @@
         bodyEl.innerHTML = `
           <div class="qr-box">
             <div class="qr-matrix" aria-hidden="true"></div>
-            <p style="font-size:0.84rem; font-weight:700;">Pass ID: ${state.rollNo} • ${state.fullName}</p>
-            <p style="font-size:0.76rem; color:#64748b;">Scan QR for Attendance, Lab Entry &amp; Campus Gate Verification</p>
+            <p style="font-size:0.86rem; font-weight:700;">Pass ID: ${state.rollNo} • ${state.fullName}</p>
+            <p style="font-size:0.75rem; color:#64748b;">Campus Gate, Classroom &amp; Lab Verification QR</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="login-btn" onclick="setPanelMsg('QR Attendance & Gate Pass Verified for ${state.rollNo}!')">Verify QR Scan</button>
-            <button type="button" class="act-btn outline" onclick="setPanelMsg('QR Pass generated for ${state.fullName}.')">Generate QR Pass</button>
+            <button type="button" class="login-btn" onclick="recordQrScan()">Scan &amp; Verify QR</button>
+            <button type="button" class="act-btn outline" onclick="window.print()">Print QR Pass</button>
           </div>
           <div id="panelMsg" class="ws-msg"></div>
+          <ul id="qrHistoryList" class="history-list">${state.qrLogs.map((i) => `<li>${i}</li>`).join("")}</ul>
         `;
       } else if (name === "Admit Card") {
         bodyEl.innerHTML = `
@@ -1870,42 +1905,45 @@
               <tr><td>Thursday • 10:20 AM</td><td>Digital Tools &amp; Office Suite</td><td>Computing Lab</td></tr>
             </tbody>
           </table>
-          <button type="button" class="act-btn outline" onclick="setPanelMsg('Time Table refreshed for ${state.section}.')">Refresh Schedule</button>
+          <button type="button" class="act-btn outline" onclick="setPanelMsg('Time Table synced for ${state.section}.')">Sync Time Table</button>
           <div id="panelMsg" class="ws-msg"></div>
         `;
       } else if (name === "Apply for Exam" || name === "Registration Form") {
         bodyEl.innerHTML = `
           <div class="form-field">
-            <label>Select Form / Exam Session</label>
-            <select>
-              <option>1st Semester End-Term Examination Form</option>
-              <option>Semester Academic Registration Form</option>
-              <option>Practical &amp; Viva Assessment Form</option>
+            <label>Examination / Registration Session</label>
+            <select id="selSession">
+              <option>1st Semester End-Term Examinations</option>
+              <option>Semester Academic Registration</option>
+              <option>Practical &amp; Viva Assessment</option>
             </select>
           </div>
-          <button type="button" class="login-btn" onclick="setPanelMsg('${name} submitted for ${state.fullName} (${state.rollNo})!')">Submit ${name}</button>
+          <button type="button" class="login-btn" onclick="recordSubmission('${name}', document.getElementById('selSession').value)">Submit ${name}</button>
           <div id="panelMsg" class="ws-msg"></div>
+          <ul id="subHistoryList" class="history-list">${state.submissions.map((i) => `<li>${i}</li>`).join("")}</ul>
         `;
       } else if (name === "Grievances" || name === "FEEDBACK" || name === "IDEAPAD") {
         bodyEl.innerHTML = `
           <div class="form-field">
-            <label>Subject / Category</label>
-            <input type="text" placeholder="Enter ${name.toLowerCase()} subject" />
+            <label>Subject / Title</label>
+            <input id="itemSubj" type="text" placeholder="Enter ${name.toLowerCase()} subject" />
           </div>
           <div class="form-field">
             <label>Details</label>
-            <textarea rows="3" placeholder="Write details here..."></textarea>
+            <textarea id="itemDesc" rows="3" placeholder="Write details here..."></textarea>
           </div>
-          <button type="button" class="login-btn" onclick="setPanelMsg('${name} submitted successfully!')">Submit ${name}</button>
+          <button type="button" class="login-btn" onclick="recordSubmission('${name}', document.getElementById('itemSubj').value)">Submit ${name}</button>
           <div id="panelMsg" class="ws-msg"></div>
+          <ul id="subHistoryList" class="history-list">${state.submissions.map((i) => `<li>${i}</li>`).join("")}</ul>
         `;
       } else if (name === "Register Now — DS & Algorithms" || name === "Trainings") {
         bodyEl.innerHTML = `
           <p style="font-size:0.84rem; margin-bottom:10px;">
             <strong>C Programming and Data Structures &amp; Algorithms</strong> • Trainer: Aditya Krishna Gupta
           </p>
-          <button type="button" class="login-btn" onclick="setPanelMsg('Registered for C Programming & DSA Training!')">Confirm Registration</button>
+          <button type="button" class="login-btn" onclick="recordSubmission('DSA Training Registration', '${state.rollNo}')">Confirm Registration</button>
           <div id="panelMsg" class="ws-msg"></div>
+          <ul id="subHistoryList" class="history-list">${state.submissions.map((i) => `<li>${i}</li>`).join("")}</ul>
         `;
       } else {
         const infoMap = {
@@ -1926,10 +1964,11 @@
         };
         bodyEl.innerHTML = `
           <p style="font-size:0.84rem; color:#1e293b; margin-bottom:10px;">
-            ${infoMap[name] || `${name} module active in e-Parakh 2.0.`}
+            ${infoMap[name] || `${name} module active in e-Parakh.`}
           </p>
-          <button type="button" class="login-btn" onclick="setPanelMsg('${name} action completed!')">Confirm ${name}</button>
+          <button type="button" class="login-btn" onclick="recordSubmission('${name}', 'Acknowledged')">Confirm ${name}</button>
           <div id="panelMsg" class="ws-msg"></div>
+          <ul id="subHistoryList" class="history-list">${state.submissions.map((i) => `<li>${i}</li>`).join("")}</ul>
         `;
       }
 
@@ -2015,7 +2054,7 @@
         document.getElementById("logoutBtn").classList.remove("hidden");
         document.getElementById("portalDashboardView").classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
-      }, 300);
+      }, 250);
     }
 
     function logoutToLanding() {
