@@ -12,7 +12,6 @@
       --muted: #475569;
       --blue: #2563eb;
       --blue-dark: #1d4ed8;
-      --green: #16a34a;
       --red: #dc2626;
       --border: #e2e8f0;
     }
@@ -28,77 +27,103 @@
       background: var(--bg);
       color: var(--ink);
       min-height: 100vh;
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
-    /* Header */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Top Header */
     .topbar {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 10px 22px;
+      padding: 10px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
       position: sticky;
       top: 0;
       z-index: 40;
     }
 
-    .brand-left {
+    .brand-group {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 12px;
     }
 
-    .itm-logo {
+    .itm-pill {
       background: #0f172a;
       color: #ffffff;
       font-weight: 800;
       font-size: 0.85rem;
+      letter-spacing: 0.04em;
       padding: 6px 10px;
       border-radius: 6px;
-      text-align: center;
       line-height: 1.1;
+      text-align: center;
     }
 
-    .itm-logo span {
+    .itm-pill span {
       display: block;
-      font-size: 0.6rem;
+      font-size: 0.62rem;
+      font-weight: 600;
       color: #93c5fd;
     }
 
-    .brand-title h1 {
+    .portal-name h1 {
       font-size: 1.05rem;
-      font-weight: 800;
+      font-weight: 700;
+      color: var(--ink);
     }
 
-    .brand-title p {
-      font-size: 0.72rem;
+    .portal-name p {
+      font-size: 0.74rem;
       color: var(--muted);
     }
 
-    .header-right {
+    .nav-group {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    .user-pill {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .nav-links a {
+      color: #334155;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .mini-profile {
       display: flex;
       align-items: center;
       gap: 7px;
-      background: #f8fafc;
+      background: #f1f5f9;
       border: 1px solid var(--border);
       padding: 3px 10px 3px 4px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 600;
+      color: #1e293b;
       cursor: pointer;
     }
 
-    .user-pill img {
+    .mini-avatar {
       width: 26px;
       height: 26px;
       border-radius: 50%;
@@ -107,29 +132,422 @@
       background: #e2e8f0;
     }
 
-    .btn-blue {
+    .login-btn {
       background: var(--blue);
       color: #ffffff;
       border: none;
       border-radius: 6px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
+      padding: 7px 15px;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .btn-blue:hover {
+    .login-btn:hover {
       background: var(--blue-dark);
     }
 
-    /* Main Container */
-    .page-wrap {
+    .logout-btn {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background: #e2e8f0;
+    }
+
+    /* Achievers & Researchers Ticker Strip */
+    .ticker-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 36px;
+    }
+
+    .ticker-label {
+      flex-shrink: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    .ticker-label.achievers {
+      background: var(--red);
+    }
+
+    .ticker-label.researchers {
+      background: var(--blue);
+    }
+
+    .ticker-scroll {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerMove 28s linear infinite;
+      font-size: 0.78rem;
+      color: #334155;
+    }
+
+    .ticker-scroll:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    /* Main Hero Stage */
+    .hero-stage {
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 44px 20px 36px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 2.35rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      max-width: 660px;
+      margin: 0 auto 18px;
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .platform-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .support-box {
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+
+    .support-box a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Honoris Causa Recipients Strip */
+    .honoris-band {
+      background: #f1f5f9;
+      padding: 20px 0 26px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .honoris-heading {
+      max-width: 1200px;
+      margin: 0 auto 12px;
+      padding: 0 20px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .honoris-hint {
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .honoris-viewport {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .honoris-track {
+      display: flex;
+      width: max-content;
+      gap: 24px;
+      padding-left: 20px;
+      animation: honorisSwing 34s linear infinite;
+    }
+
+    .honoris-viewport:hover .honoris-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes honorisSwing {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .recipient-item {
+      width: 112px;
+      flex-shrink: 0;
+      text-align: center;
+      transition: transform 0.25s;
+    }
+
+    .recipient-item:hover {
+      transform: translateY(-3px) rotate(-2deg);
+    }
+
+    .recipient-photo {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+      background: #cbd5e1;
+      display: block;
+      margin: 0 auto 6px;
+    }
+
+    .recipient-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Lower Section */
+    .lower-section {
+      max-width: 1200px;
+      margin: 24px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.05fr 1.35fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .credits-column {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .credit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .credit-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #475569;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .credit-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .credit-person {
+      margin-bottom: 8px;
+    }
+
+    .credit-person:last-child {
+      margin-bottom: 0;
+    }
+
+    .credit-person strong {
+      display: block;
+      font-size: 0.88rem;
+      color: #0f172a;
+    }
+
+    .credit-person span {
+      display: block;
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+
+    .credit-contact {
+      font-size: 0.78rem;
+      color: #334155;
+      margin-top: 4px;
+    }
+
+    .credit-contact a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    .analytics-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .analytics-topbar {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .analytics-topbar h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 14px 16px 8px;
+    }
+
+    .kpi-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      background: #ffffff;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 2px 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.68rem;
+      color: #2563eb;
+    }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+      padding: 8px 16px 16px;
+    }
+
+    .chart-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #ffffff;
+    }
+
+    .chart-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .bar-chart {
+      height: 112px;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      padding-top: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .bar-col {
+      flex: 1;
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8);
+      border-radius: 4px 4px 0 0;
+      min-height: 18px;
+    }
+
+    .trend-svg {
+      width: 100%;
+      height: 112px;
+      display: block;
+    }
+
+    .session-banner {
+      margin: 0 16px 14px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: #334155;
+    }
+
+    /* Post-Login Dashboard Workspace */
+    .logged-dashboard-wrap {
       max-width: 1240px;
-      margin: 16px auto 40px;
+      margin: 18px auto 44px;
       padding: 0 18px;
     }
 
-    /* Top Module Tabs */
     .modules-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -164,7 +582,6 @@
       color: #ffffff;
     }
 
-    /* Welcome Banner */
     .welcome-card {
       background: linear-gradient(120deg, #eff6ff 0%, #dbeafe 55%, #e0f2fe 100%);
       border: 1px solid #bfdbfe;
@@ -225,7 +642,6 @@
       color: #64748b;
     }
 
-    /* Status Row */
     .status-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -254,13 +670,12 @@
       color: #64748b;
     }
 
-    /* Quick Action Strip */
     .quick-bar {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .q-btn {
@@ -285,7 +700,32 @@
       border-color: var(--blue);
     }
 
-    /* Two Column Workspace */
+    /* Inline Live Interactive Workspace Box */
+    .live-workspace {
+      background: var(--surface);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+    }
+
+    .live-ws-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .live-ws-head h3 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
     .main-grid {
       display: grid;
       grid-template-columns: 1.5fr 1fr;
@@ -370,8 +810,8 @@
 
     .sub-tool-btn {
       background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      color: #334155;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
       border-radius: 6px;
       padding: 5px 10px;
       font-size: 0.73rem;
@@ -380,8 +820,8 @@
     }
 
     .sub-tool-btn:hover {
-      background: #e0f2fe;
-      color: #0369a1;
+      background: #dbeafe;
+      color: var(--blue);
     }
 
     .act-card {
@@ -450,66 +890,19 @@
       margin-right: 6px;
     }
 
-    /* Interactive Modal / Feature Drawer */
-    .drawer-bg {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(15, 23, 42, 0.56);
-      backdrop-filter: blur(2px);
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .drawer-bg.open {
-      display: flex;
-    }
-
-    .drawer-card {
-      width: 100%;
-      max-width: 540px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px 22px;
-      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.25);
-      position: relative;
-    }
-
-    .drawer-close {
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      color: #64748b;
-      cursor: pointer;
-    }
-
-    .drawer-card h3 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-
-    .drawer-sub {
-      font-size: 0.78rem;
-      color: #64748b;
-      margin-bottom: 14px;
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
 
     .form-field {
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
 
     .form-field label {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: #334155;
       margin-bottom: 4px;
@@ -522,7 +915,7 @@
       padding: 8px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #0f172a;
       background: #f8fafc;
     }
@@ -530,21 +923,21 @@
     .qr-box {
       border: 1px dashed #94a3b8;
       border-radius: 10px;
-      padding: 16px;
+      padding: 14px;
       text-align: center;
       background: #f8fafc;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .qr-matrix {
-      width: 128px;
-      height: 128px;
-      margin: 0 auto 10px;
+      width: 120px;
+      height: 120px;
+      margin: 0 auto 8px;
       background:
         linear-gradient(90deg, #0f172a 20%, transparent 20%, transparent 40%, #0f172a 40%, #0f172a 60%, transparent 60%, transparent 80%, #0f172a 80%),
         linear-gradient(#0f172a 20%, #ffffff 20%, #ffffff 40%, #0f172a 40%, #0f172a 60%, #ffffff 60%, #ffffff 80%, #0f172a 80%);
-      background-size: 16px 16px;
-      border: 6px solid #ffffff;
+      background-size: 15px 15px;
+      border: 5px solid #ffffff;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
     }
 
@@ -552,7 +945,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 0.8rem;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .info-table th,
@@ -567,62 +960,460 @@
       font-weight: 700;
     }
 
-    .feedback-ok {
-      margin-top: 10px;
+    .ws-msg {
+      margin-top: 8px;
       font-size: 0.8rem;
-      font-weight: 600;
+      font-weight: 700;
       color: #15803d;
     }
 
-    @media (max-width: 920px) {
-      .main-grid {
+    /* Footer Navigation */
+    .site-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #475569;
+      text-decoration: none;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--blue);
+    }
+
+    /* e-Parakh Login Modal */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(3px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px 22px;
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.25);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 1.35rem;
+      color: #64748b;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .login-brand-box {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .login-itm-crest {
+      display: inline-block;
+      background: #991b1b;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+    }
+
+    .login-crest-sub {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    .login-card h2 {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 8px;
+      margin-bottom: 2px;
+    }
+
+    .login-sub {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: #0f172a;
+      background: #f8fafc;
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--blue);
+      background: #ffffff;
+    }
+
+    .password-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .password-wrap input {
+      padding-right: 38px;
+    }
+
+    .eye-toggle {
+      position: absolute;
+      right: 10px;
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 2px;
+    }
+
+    .forgot-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: -6px;
+      margin-bottom: 14px;
+    }
+
+    .forgot-link {
+      background: none;
+      border: none;
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    .signin-btn {
+      width: 100%;
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .signin-btn:hover {
+      background: var(--blue-dark);
+    }
+
+    .login-hint-foot {
+      text-align: center;
+      font-size: 0.74rem;
+      color: #64748b;
+      margin-top: 14px;
+    }
+
+    .modal-status {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #15803d;
+      min-height: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .lower-section,
+      .main-grid,
+      .form-grid-2 {
         grid-template-columns: 1fr;
       }
       .status-grid {
         grid-template-columns: 1fr;
+      }
+      .kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .charts-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .nav-links {
+        display: none;
+      }
+      .hero-title {
+        font-size: 1.85rem;
+      }
+      .hero-subtitle {
+        font-size: 1.2rem;
       }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand-left">
-      <div class="itm-logo">ITM<span>UNIVERSITY</span></div>
-      <div class="brand-title">
+    <div class="brand-group">
+      <div class="itm-pill">ITM<span>UNIVERSITY</span></div>
+      <div class="portal-name">
         <h1>e-Parakh 2.0</h1>
         <p>Academic Intelligence Platform • Gwalior</p>
       </div>
     </div>
 
-    <div class="header-right">
-      <div class="user-pill" onclick="openFeatureModal('Edit Profile')" title="Click to update profile">
+    <div class="nav-group">
+      <nav id="landingNav" class="nav-links">
+        <a href="#about">About</a>
+        <a href="#credits">User Manual</a>
+        <a href="#dashboard-preview">AI Updates (The Neural Note)</a>
+        <a href="#innovations">Student Innovations</a>
+      </nav>
+
+      <div class="mini-profile" onclick="handleTopProfileClick()">
         <img
-          id="topAvatar"
+          id="headerAvatar"
+          class="mini-avatar"
           data-photo-base="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM"
           src="photos/WhatsApp Image 2026-11-28 at 1.15.15 PM.jpeg"
-          alt="User"
+          alt="User Avatar"
         />
-        <span id="topUserLabel">abhaysk27012008@gmail.com</span>
+        <span id="sessionText">Portal User</span>
       </div>
-      <button type="button" class="btn-blue" onclick="openFeatureModal('Login')">Login</button>
+
+      <button id="logoutBtn" type="button" class="logout-btn hidden" onclick="logoutToLanding()">Logout</button>
+      <button id="headerLoginBtn" type="button" class="login-btn" onclick="openLogin()">Login</button>
     </div>
   </header>
 
-  <main class="page-wrap">
-    <!-- Top Navigation Modules -->
+  <!-- Landing Page (Shown Before Login) -->
+  <div id="landingView">
+    <div class="ticker-bar">
+      <div class="ticker-label achievers">CAMPUS ACHIEVERS</div>
+      <div class="ticker-scroll">
+        <div class="ticker-track">
+          e-Parakh 2.0 Academic Intelligence Platform • Campus Achievers &amp; Student Innovations Showcase • ITM University, Gwalior • Transformative Academic Development Mechanism
+        </div>
+      </div>
+      <div class="ticker-label researchers">TOP RESEARCHERS</div>
+    </div>
+
+    <section id="about" class="hero-stage">
+      <h2 class="hero-title">e-Parakh 2.0</h2>
+      <div class="hero-subtitle">Transformative Academic Development Mechanism</div>
+      <p class="hero-desc">
+        A unified, state-of-the-art platform for faculty performance, academic reporting, student feedback,
+        event management, institutional analytics, and university operations.
+      </p>
+      <div class="platform-pill">e-Parakh Academic Platform • ITM University, Gwalior</div>
+      <div class="support-box">
+        Technical Support<br />
+        <a href="mailto:samarth@itmuniversity.ac.in">samarth@itmuniversity.ac.in</a>
+      </div>
+    </section>
+
+    <section id="innovations" class="honoris-band">
+      <div class="honoris-heading">
+        <span>Honoris Causa Recipients</span>
+        <span class="honoris-hint">Right-to-Left Continuous Showcase • Hover to Pause</span>
+      </div>
+      <div class="honoris-viewport">
+        <div id="honorisTrack" class="honoris-track"></div>
+      </div>
+    </section>
+
+    <section id="credits" class="lower-section">
+      <div class="credits-column">
+        <div class="credit-card">
+          <div class="credit-head">
+            <span class="credit-badge">★</span>
+            <span>Conceptualised By</span>
+          </div>
+          <div class="credit-person">
+            <strong>Prof. Yogesh Upadhyay</strong>
+            <span>Vice Chancellor, ITM University, Gwalior</span>
+          </div>
+          <div class="credit-person">
+            <strong>Dr. Vani Agrawal</strong>
+            <span>Director IQAC, ITM University, Gwalior</span>
+          </div>
+        </div>
+
+        <div class="credit-card">
+          <div class="credit-head">
+            <span class="credit-badge">&lt;/&gt;</span>
+            <span>Designed &amp; Developed</span>
+          </div>
+          <div class="credit-person">
+            <strong>Mohd. Ziya Khan</strong>
+            <span>Student Intern, ITM University, Gwalior</span>
+          </div>
+        </div>
+
+        <div class="credit-card">
+          <div class="credit-head">
+            <span class="credit-badge">🎧</span>
+            <span>Technical Support</span>
+          </div>
+          <div class="credit-person">
+            <strong>Naman Jain</strong>
+          </div>
+          <div class="credit-contact">📞 +91 7970109261</div>
+          <div class="credit-contact">✉ <a href="mailto:ziyakhan.itmun@itmuniversity.ac.in">ziyakhan.itmun@itmuniversity.ac.in</a></div>
+        </div>
+      </div>
+
+      <div id="dashboard-preview" class="analytics-shell">
+        <div class="analytics-topbar">
+          <h3>Dashboard • Institutional Overview</h3>
+          <button type="button" class="login-btn" onclick="openLogin()">Sign In to Portal</button>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi-box">
+            <div class="kpi-label">Faculty</div>
+            <div class="kpi-val">348</div>
+            <div class="kpi-sub">Active accounts</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Students</div>
+            <div class="kpi-val">9,844</div>
+            <div class="kpi-sub">Registered students</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Feedbacks</div>
+            <div class="kpi-val">0</div>
+            <div class="kpi-sub">0% rate</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Events</div>
+            <div class="kpi-val">1,210</div>
+            <div class="kpi-sub">2 active</div>
+          </div>
+        </div>
+
+        <div class="charts-row">
+          <div class="chart-card">
+            <div class="chart-title">Faculty Performance</div>
+            <div class="bar-chart" aria-hidden="true">
+              <div class="bar-col" style="height: 36%;"></div>
+              <div class="bar-col" style="height: 52%;"></div>
+              <div class="bar-col" style="height: 48%;"></div>
+              <div class="bar-col" style="height: 74%;"></div>
+              <div class="bar-col" style="height: 62%;"></div>
+              <div class="bar-col" style="height: 88%;"></div>
+              <div class="bar-col" style="height: 70%;"></div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-title">Student Feedback Trend</div>
+            <svg class="trend-svg" viewBox="0 0 220 110" aria-hidden="true">
+              <line x1="12" y1="96" x2="208" y2="96" stroke="#cbd5e1" stroke-width="1" />
+              <polyline
+                fill="none"
+                stroke="#2563eb"
+                stroke-width="2.5"
+                points="16,86 54,78 92,66 130,52 168,34 204,20"
+              />
+              <circle cx="16" cy="86" r="3" fill="#2563eb" />
+              <circle cx="92" cy="66" r="3" fill="#2563eb" />
+              <circle cx="168" cy="34" r="3" fill="#2563eb" />
+              <circle cx="204" cy="20" r="3.5" fill="#1d4ed8" />
+            </svg>
+          </div>
+        </div>
+
+        <div id="sessionBanner" class="session-banner">
+          Unified Portal Access — Sign in with your username and password to open your dashboard and all buttons.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Post-Login Dashboard Workspace -->
+  <main id="portalDashboardView" class="logged-dashboard-wrap hidden">
     <nav class="modules-bar" aria-label="Primary Modules">
-      <button type="button" class="mod-tab active" onclick="openFeatureModal('Dashboard', this)">Dashboard</button>
-      <button type="button" class="mod-tab" onclick="openFeatureModal('Apply for Exam', this)">Apply for Exam</button>
-      <button type="button" class="mod-tab" onclick="openFeatureModal('Placements', this)">Placements</button>
-      <button type="button" class="mod-tab" onclick="openFeatureModal('Trainings', this)">Trainings</button>
-      <button type="button" class="mod-tab" onclick="openFeatureModal('IKS/Events', this)">IKS/Events</button>
-      <button type="button" class="mod-tab" onclick="openFeatureModal('Grievances', this)">Grievances</button>
-      <button type="button" class="mod-tab" onclick="openFeatureModal('Achievements', this)">Achievements</button>
-      <button type="button" class="mod-tab" onclick="openFeatureModal('Events', this)">Events</button>
-      <button type="button" class="mod-tab" onclick="openFeatureModal('Hostel', this)">Hostel</button>
+      <button type="button" class="mod-tab active" onclick="activateFeature('Dashboard', this)">Dashboard</button>
+      <button type="button" class="mod-tab" onclick="activateFeature('Apply for Exam', this)">Apply for Exam</button>
+      <button type="button" class="mod-tab" onclick="activateFeature('Placements', this)">Placements</button>
+      <button type="button" class="mod-tab" onclick="activateFeature('Trainings', this)">Trainings</button>
+      <button type="button" class="mod-tab" onclick="activateFeature('IKS/Events', this)">IKS/Events</button>
+      <button type="button" class="mod-tab" onclick="activateFeature('Grievances', this)">Grievances</button>
+      <button type="button" class="mod-tab" onclick="activateFeature('Achievements', this)">Achievements</button>
+      <button type="button" class="mod-tab" onclick="activateFeature('Events', this)">Events</button>
+      <button type="button" class="mod-tab" onclick="activateFeature('Hostel', this)">Hostel</button>
     </nav>
 
-    <!-- Welcome Banner -->
     <section class="welcome-card">
       <div class="welcome-user">
         <img
@@ -633,8 +1424,8 @@
           alt="Profile"
         />
         <div>
-          <h2 id="welcomeHeading">Welcome back, abhaysk27012008@gmail.com 👋</h2>
-          <p id="welcomeSub">Signed in as abhaysk27012008@gmail.com • e-Parakh 2.0 • ITM University, Gwalior</p>
+          <h2 id="welcomeHeading">Welcome back 👋</h2>
+          <p id="welcomeSub">e-Parakh 2.0 • Unified Academic Intelligence Workspace • ITM University, Gwalior</p>
         </div>
       </div>
       <div class="campus-badge">
@@ -643,14 +1434,13 @@
       </div>
     </section>
 
-    <!-- Status Strip -->
     <section class="status-grid">
       <div class="status-card">
         <div>
           <strong id="profileCompletionText">75%</strong>
           <span>Profile Completion • Action needed</span>
         </div>
-        <button type="button" class="act-btn outline" onclick="openFeatureModal('Edit Profile')">Complete</button>
+        <button type="button" class="act-btn outline" onclick="activateFeature('Edit Profile')">Complete</button>
       </div>
 
       <div class="status-card">
@@ -658,7 +1448,7 @@
           <strong id="duesText">₹ 0.00</strong>
           <span>Academic Dues • Cleared</span>
         </div>
-        <button type="button" class="act-btn outline" onclick="openFeatureModal('FEES')">Fees</button>
+        <button type="button" class="act-btn outline" onclick="activateFeature('FEES')">Fees</button>
       </div>
 
       <div class="status-card">
@@ -666,21 +1456,28 @@
           <strong>ADMIT CARD</strong>
           <span>Check and download</span>
         </div>
-        <button type="button" class="act-btn" onclick="openFeatureModal('Admit Card')">Open</button>
+        <button type="button" class="act-btn" onclick="activateFeature('Admit Card')">Open</button>
       </div>
     </section>
 
-    <!-- Quick Action Buttons -->
     <section class="quick-bar">
-      <button type="button" class="q-btn primary" onclick="openFeatureModal('Registration Form')">Registration Form</button>
-      <button type="button" class="q-btn" onclick="openFeatureModal('Admit Card')">Admit Card</button>
-      <button type="button" class="q-btn" onclick="openFeatureModal('Time Table')">Time Table</button>
-      <button type="button" class="q-btn" onclick="openFeatureModal('Scan QR')">Scan QR</button>
-      <button type="button" class="q-btn" onclick="openFeatureModal('Edit Profile')">Edit Profile</button>
-      <button type="button" class="q-btn" onclick="openFeatureModal('ANNOUNCEMENTS')">ANNOUNCEMENTS (No new notices)</button>
+      <button type="button" class="q-btn primary" onclick="activateFeature('Registration Form')">Registration Form</button>
+      <button type="button" class="q-btn" onclick="activateFeature('Admit Card')">Admit Card</button>
+      <button type="button" class="q-btn" onclick="activateFeature('Time Table')">Time Table</button>
+      <button type="button" class="q-btn" onclick="activateFeature('Scan QR')">Scan QR</button>
+      <button type="button" class="q-btn" onclick="activateFeature('Edit Profile')">Edit Profile</button>
+      <button type="button" class="q-btn" onclick="activateFeature('ANNOUNCEMENTS')">ANNOUNCEMENTS (No new notices)</button>
     </section>
 
-    <!-- Main Workspace Grid -->
+    <!-- Live Interactive Feature Panel -->
+    <section id="liveWorkspaceBox" class="live-workspace">
+      <div class="live-ws-head">
+        <h3 id="wsTitle">Active Workspace: Dashboard</h3>
+        <span class="pill-blue" id="wsBadge">Interactive</span>
+      </div>
+      <div id="wsContent"></div>
+    </section>
+
     <section class="main-grid">
       <div>
         <div class="panel">
@@ -692,7 +1489,7 @@
           <div class="overview-4">
             <div class="ov-box">
               <div class="lbl">Attendance</div>
-              <div class="val" id="attendanceVal">97.4%</div>
+              <div class="val">97.4%</div>
               <div class="sub">Academic record</div>
             </div>
             <div class="ov-box">
@@ -713,20 +1510,20 @@
           </div>
 
           <div class="sub-tools">
-            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('FEEDBACK')">FEEDBACK</button>
-            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('AI TRENDS')">AI TRENDS</button>
-            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('MOOC')">MOOC</button>
-            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('QUESTION BANK')">QUESTION BANK</button>
-            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('IDEAPAD')">IDEAPAD</button>
-            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('SCHEME')">SCHEME</button>
-            <button type="button" class="sub-tool-btn" onclick="openFeatureModal('FEES')">FEES</button>
+            <button type="button" class="sub-tool-btn" onclick="activateFeature('FEEDBACK')">FEEDBACK</button>
+            <button type="button" class="sub-tool-btn" onclick="activateFeature('AI TRENDS')">AI TRENDS</button>
+            <button type="button" class="sub-tool-btn" onclick="activateFeature('MOOC')">MOOC</button>
+            <button type="button" class="sub-tool-btn" onclick="activateFeature('QUESTION BANK')">QUESTION BANK</button>
+            <button type="button" class="sub-tool-btn" onclick="activateFeature('IDEAPAD')">IDEAPAD</button>
+            <button type="button" class="sub-tool-btn" onclick="activateFeature('SCHEME')">SCHEME</button>
+            <button type="button" class="sub-tool-btn" onclick="activateFeature('FEES')">FEES</button>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-head">
             <h3>Today's Schedule</h3>
-            <button type="button" class="act-btn outline" onclick="openFeatureModal('Time Table')">View Full</button>
+            <button type="button" class="act-btn outline" onclick="activateFeature('Time Table')">View Full</button>
           </div>
           <p style="font-size: 0.82rem; color: #64748b;">No classes are scheduled for today.</p>
         </div>
@@ -734,7 +1531,7 @@
         <div class="panel">
           <div class="panel-head">
             <h3>PROFILE UPDATE REQUESTS</h3>
-            <span class="pill-green" id="profileReqBadge">Approved</span>
+            <span class="pill-green">Approved</span>
           </div>
           <p style="font-size: 0.8rem; color: #334155; margin-bottom: 4px;">
             <strong id="profileSummaryName">Personal Details</strong> • Submitted Sep 10, 2026 10:18 PM
@@ -749,7 +1546,7 @@
         <div class="panel">
           <div class="panel-head">
             <h3>Actions Required</h3>
-            <span class="pill-blue" id="pendingCountBadge">3 Pending</span>
+            <span class="pill-blue">3 Pending</span>
           </div>
 
           <div class="act-card">
@@ -757,7 +1554,7 @@
               <strong>TRAINING • C Programming and Data Structures &amp; Algorithms (DS...)</strong>
               <span>Trainer: Aditya Krishna Gupta • Last date: N/A</span>
             </div>
-            <button type="button" class="act-btn" onclick="openFeatureModal('Register Now — DS & Algorithms')">Register Now</button>
+            <button type="button" class="act-btn" onclick="activateFeature('Register Now — DS & Algorithms')">Register Now</button>
           </div>
 
           <div class="act-card">
@@ -765,7 +1562,7 @@
               <strong>IKS • Vedic Algebra &amp; Cryptography</strong>
               <span>Course Code: IKS-401 • 3 Credits • Elective registration</span>
             </div>
-            <button type="button" class="act-btn outline" onclick="openFeatureModal('Vedic Algebra & Cryptography Details')">View Details</button>
+            <button type="button" class="act-btn outline" onclick="activateFeature('Vedic Algebra & Cryptography Details')">View Details</button>
           </div>
 
           <div class="act-card">
@@ -773,7 +1570,7 @@
               <strong>IKS • Indian Metallurgy &amp; Traditional Craft Systems</strong>
               <span>Course Code: IKS-405 • 2 Credits • Elective registration</span>
             </div>
-            <button type="button" class="act-btn outline" onclick="openFeatureModal('Indian Metallurgy Details')">View Details</button>
+            <button type="button" class="act-btn outline" onclick="activateFeature('Indian Metallurgy Details')">View Details</button>
           </div>
         </div>
 
@@ -803,35 +1600,104 @@
           <p style="font-size: 0.78rem; color: #475569; margin-bottom: 10px;">
             Finish your profile to unlock attendance and ensure records are up to date.
           </p>
-          <button type="button" class="act-btn outline" onclick="openFeatureModal('Edit Profile')">Edit Profile</button>
+          <button type="button" class="act-btn outline" onclick="activateFeature('Edit Profile')">Edit Profile</button>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Interactive Feature Modal -->
-  <div id="featureModal" class="drawer-bg" role="dialog" aria-modal="true">
-    <div class="drawer-card">
-      <button type="button" class="drawer-close" onclick="closeFeatureModal()" aria-label="Close">&times;</button>
-      <h3 id="modalTitle">Module</h3>
-      <div id="modalSub" class="drawer-sub">e-Parakh 2.0 Interactive Workspace</div>
-      <div id="modalBody"></div>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>e-Parakh • © 2025 ITM University. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#about" onclick="logoutToLanding()">Home</a>
+        <a href="#dashboard-preview" onclick="logoutToLanding()">Role Hierarchy</a>
+        <a href="#credits" onclick="logoutToLanding()">Credits</a>
+        <button type="button" onclick="openLogin()">Login</button>
+        <a href="#about" onclick="logoutToLanding()">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- e-Parakh Login Modal -->
+  <div id="loginModal" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
+    <div class="login-card">
+      <button type="button" class="modal-close" onclick="closeLogin()" aria-label="Close">&times;</button>
+
+      <div class="login-brand-box">
+        <div class="login-itm-crest">ITM</div>
+        <div class="login-crest-sub">UNIVERSITY • GWALIOR • MP • INDIA</div>
+        <h2 id="loginHeading">e-Parakh Login</h2>
+        <div class="login-sub">Transformative Academic Development Mechanism</div>
+      </div>
+
+      <form onsubmit="submitLogin(event)">
+        <div class="field">
+          <label for="userIdInput">Email / Username</label>
+          <input
+            id="userIdInput"
+            type="text"
+            placeholder="Enter email or username"
+            autocomplete="off"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="passwordInput">Password</label>
+          <div class="password-wrap">
+            <input
+              id="passwordInput"
+              type="password"
+              placeholder="Enter password"
+              autocomplete="new-password"
+              required
+            />
+            <button
+              type="button"
+              class="eye-toggle"
+              onclick="togglePasswordVisibility()"
+              aria-label="Toggle password visibility"
+            >
+              👁
+            </button>
+          </div>
+        </div>
+
+        <div class="forgot-row">
+          <button type="button" class="forgot-link" onclick="handleForgotPassword()">Forgot password?</button>
+        </div>
+
+        <button type="submit" class="signin-btn">Sign In</button>
+        <div id="loginMsg" class="modal-status"></div>
+        <div class="login-hint-foot">Enter your registered email and password to login</div>
+      </form>
     </div>
   </div>
 
   <script>
+    const honorisRecipients = [
+      { name: "Honoris Recipient 01", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM" },
+      { name: "Honoris Recipient 02", base: "photos/WhatsApp Image 2026-11-28 at 12.56.10 PM (1)" },
+      { name: "Honoris Recipient 03", base: "photos/WhatsApp Image 2026-11-28 at 12.56.11 PM" },
+      { name: "Honoris Recipient 04", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM" },
+      { name: "Honoris Recipient 05", base: "photos/WhatsApp Image 2026-11-28 at 12.56.12 PM (1)" },
+      { name: "Honoris Recipient 06", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM" },
+      { name: "Honoris Recipient 07", base: "photos/WhatsApp Image 2026-11-28 at 12.56.13 PM (1)" },
+      { name: "Honoris Recipient 08", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM" },
+      { name: "Honoris Recipient 09", base: "photos/WhatsApp Image 2026-11-28 at 12.56.14 PM (1)" },
+      { name: "Honoris Recipient 10", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM" },
+      { name: "Honoris Recipient 11", base: "photos/WhatsApp Image 2026-11-28 at 12.56.15 PM (1)" }
+    ];
+
     const state = {
+      isLoggedIn: false,
       fullName: "Abhay Singh Kushwah",
-      username: "abhaysk27012008@gmail.com",
+      username: "Portal User",
       rollNo: "BETN1CS26134",
       section: "CSE Core • Section C • 1st Sem",
       phone: "+91 00000 00000",
-      completion: 75,
-      registeredDs: false,
-      examApplied: false,
-      grievanceSubmitted: false,
-      feedbackSubmitted: false,
-      ideaSubmitted: false
+      completion: 75
     };
 
     function setImageWithFallback(imgEl, basePath) {
@@ -848,12 +1714,35 @@
       };
     }
 
+    function buildRecipientNode(person) {
+      const wrapper = document.createElement("div");
+      wrapper.className = "recipient-item";
+
+      const img = document.createElement("img");
+      img.className = "recipient-photo";
+      img.alt = person.name;
+      setImageWithFallback(img, person.base);
+
+      const label = document.createElement("div");
+      label.className = "recipient-name";
+      label.textContent = person.name;
+
+      wrapper.appendChild(img);
+      wrapper.appendChild(label);
+      return wrapper;
+    }
+
+    const honorisTrack = document.getElementById("honorisTrack");
+    [...honorisRecipients, ...honorisRecipients].forEach((person) => {
+      honorisTrack.appendChild(buildRecipientNode(person));
+    });
+
     document.querySelectorAll("img[data-photo-base]").forEach((img) => {
       setImageWithFallback(img, img.dataset.photoBase);
     });
 
     function refreshProfileUI() {
-      document.getElementById("topUserLabel").textContent = state.username;
+      document.getElementById("sessionText").textContent = state.isLoggedIn ? state.username : "Portal User";
       document.getElementById("welcomeHeading").textContent = `Welcome back, ${state.fullName} 👋`;
       document.getElementById("welcomeSub").textContent =
         `${state.username} • Roll: ${state.rollNo} • ${state.section} • ITM University, Gwalior`;
@@ -864,103 +1753,94 @@
         `${state.section} • Contact: ${state.phone} • Completion: ${state.completion}%`;
     }
 
-    function openFeatureModal(featureName, tabEl) {
-      if (tabEl) {
+    function setWsMessage(text) {
+      const el = document.getElementById("wsMsg");
+      if (el) {
+        el.textContent = text;
+      }
+    }
+
+    function activateFeature(name, btnEl) {
+      if (btnEl) {
         document.querySelectorAll(".mod-tab").forEach((b) => b.classList.remove("active"));
-        tabEl.classList.add("active");
+        btnEl.classList.add("active");
       }
 
-      const titleEl = document.getElementById("modalTitle");
-      const subEl = document.getElementById("modalSub");
-      const bodyEl = document.getElementById("modalBody");
+      const titleEl = document.getElementById("wsTitle");
+      const badgeEl = document.getElementById("wsBadge");
+      const contentEl = document.getElementById("wsContent");
 
-      titleEl.textContent = featureName;
-      subEl.textContent = `e-Parakh 2.0 • ${state.fullName} (${state.rollNo})`;
+      titleEl.textContent = `Active Workspace: ${name}`;
+      badgeEl.textContent = name;
 
-      if (featureName === "Edit Profile") {
-        bodyEl.innerHTML = `
-          <form onsubmit="saveProfileForm(event)">
-            <div class="form-field">
-              <label>Full Name</label>
-              <input id="pfName" type="text" value="${state.fullName}" required />
+      if (name === "Edit Profile") {
+        contentEl.innerHTML = `
+          <form onsubmit="saveProfileNow(event)">
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label>Full Name</label>
+                <input id="pName" type="text" value="${state.fullName}" required />
+              </div>
+              <div class="form-field">
+                <label>Email / Username</label>
+                <input id="pUser" type="text" value="${state.username}" required />
+              </div>
+              <div class="form-field">
+                <label>Roll Number</label>
+                <input id="pRoll" type="text" value="${state.rollNo}" required />
+              </div>
+              <div class="form-field">
+                <label>Program &amp; Section</label>
+                <input id="pSec" type="text" value="${state.section}" required />
+              </div>
+              <div class="form-field">
+                <label>Phone Number</label>
+                <input id="pPhone" type="text" value="${state.phone}" required />
+              </div>
+              <div class="form-field">
+                <label>Profile Completion (%)</label>
+                <select id="pComp">
+                  <option value="75" ${state.completion === 75 ? "selected" : ""}>75%</option>
+                  <option value="85" ${state.completion === 85 ? "selected" : ""}>85%</option>
+                  <option value="95" ${state.completion === 95 ? "selected" : ""}>95%</option>
+                  <option value="100" ${state.completion === 100 ? "selected" : ""}>100%</option>
+                </select>
+              </div>
             </div>
-            <div class="form-field">
-              <label>Email / Username</label>
-              <input id="pfUser" type="text" value="${state.username}" required />
-            </div>
-            <div class="form-field">
-              <label>Roll Number</label>
-              <input id="pfRoll" type="text" value="${state.rollNo}" required />
-            </div>
-            <div class="form-field">
-              <label>Program &amp; Section</label>
-              <input id="pfSec" type="text" value="${state.section}" required />
-            </div>
-            <div class="form-field">
-              <label>Mobile Number</label>
-              <input id="pfPhone" type="text" value="${state.phone}" required />
-            </div>
-            <div class="form-field">
-              <label>Profile Completion (%)</label>
-              <select id="pfComp">
-                <option value="75" ${state.completion === 75 ? "selected" : ""}>75%</option>
-                <option value="85" ${state.completion === 85 ? "selected" : ""}>85%</option>
-                <option value="95" ${state.completion === 95 ? "selected" : ""}>95%</option>
-                <option value="100" ${state.completion === 100 ? "selected" : ""}>100%</option>
-              </select>
-            </div>
-            <button type="submit" class="btn-blue">Save Profile</button>
-            <div id="modalFeedback" class="feedback-ok"></div>
+            <button type="submit" class="login-btn">Save Profile</button>
+            <div id="wsMsg" class="ws-msg"></div>
           </form>
         `;
-      } else if (featureName === "Login") {
-        bodyEl.innerHTML = `
-          <form onsubmit="saveLoginSwitch(event)">
-            <div class="form-field">
-              <label>Email / Username</label>
-              <input id="lgUser" type="text" value="${state.username}" required />
-            </div>
-            <div class="form-field">
-              <label>Password</label>
-              <input id="lgPass" type="password" placeholder="Enter password" required />
-            </div>
-            <div style="text-align:right; margin-bottom:10px;">
-              <button type="button" class="sub-tool-btn" onclick="document.getElementById('modalFeedback').textContent='Password reset link prepared for your account.'">Forgot password?</button>
-            </div>
-            <button type="submit" class="btn-blue">Sign In</button>
-            <div id="modalFeedback" class="feedback-ok"></div>
-          </form>
-        `;
-      } else if (featureName === "Scan QR") {
-        bodyEl.innerHTML = `
+      } else if (name === "Scan QR") {
+        contentEl.innerHTML = `
           <div class="qr-box">
             <div class="qr-matrix" aria-hidden="true"></div>
-            <p style="font-size:0.8rem; font-weight:700;">Pass Code: ${state.rollNo} • ITM-GWL</p>
-            <p style="font-size:0.74rem; color:#64748b;">Scan QR for Attendance, Lab Entry &amp; Campus Check-in</p>
+            <p style="font-size:0.84rem; font-weight:700;">Pass ID: ${state.rollNo} • ${state.fullName}</p>
+            <p style="font-size:0.76rem; color:#64748b;">Scan QR for Attendance, Lab Entry &amp; Campus Gate Verification</p>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-blue" onclick="document.getElementById('modalFeedback').textContent='QR Attendance & Gate Pass Verified for ${state.rollNo}!'">Verify Campus QR</button>
-            <button type="button" class="act-btn outline" onclick="document.getElementById('modalFeedback').textContent='QR Pass downloaded for ${state.fullName}.'">Download QR Pass</button>
+            <button type="button" class="login-btn" onclick="setWsMessage('QR Attendance & Gate Pass Verified for ${state.rollNo}!')">Verify QR Scan</button>
+            <button type="button" class="act-btn outline" onclick="setWsMessage('QR Pass generated for ${state.fullName}.')">Generate QR Pass</button>
           </div>
-          <div id="modalFeedback" class="feedback-ok"></div>
+          <div id="wsMsg" class="ws-msg"></div>
         `;
-      } else if (featureName === "Admit Card") {
-        bodyEl.innerHTML = `
+      } else if (name === "Admit Card") {
+        contentEl.innerHTML = `
           <table class="info-table">
             <tr><th>Student Name</th><td>${state.fullName}</td></tr>
             <tr><th>Roll Number</th><td>${state.rollNo}</td></tr>
             <tr><th>Semester</th><td>1st Semester (2026–2027)</td></tr>
             <tr><th>Exam Center</th><td>ITM University, Turari Campus, Gwalior</td></tr>
-            <tr><th>Status</th><td>Eligible &amp; Approved</td></tr>
+            <tr><th>Admit Card Status</th><td>Approved &amp; Ready</td></tr>
           </table>
-          <button type="button" class="btn-blue" onclick="window.print()">Print / Save Admit Card</button>
-          <div id="modalFeedback" class="feedback-ok"></div>
+          <button type="button" class="login-btn" onclick="window.print()">Print Admit Card</button>
+          <div id="wsMsg" class="ws-msg"></div>
         `;
-      } else if (featureName === "Time Table") {
-        bodyEl.innerHTML = `
+      } else if (name === "Time Table") {
+        contentEl.innerHTML = `
           <table class="info-table">
             <thead>
-              <tr><th>Day / Slot</th><th>Subject / Lab</th><th>Venue</th></tr>
+              <tr><th>Day &amp; Time</th><th>Subject / Lab</th><th>Location</th></tr>
             </thead>
             <tbody>
               <tr><td>Monday • 09:30 AM</td><td>C Programming Theory</td><td>CS Block — Room 204</td></tr>
@@ -969,130 +1849,167 @@
               <tr><td>Thursday • 10:20 AM</td><td>Digital Tools &amp; Office Suite</td><td>Computing Lab</td></tr>
             </tbody>
           </table>
-          <div id="modalFeedback" class="feedback-ok">Schedule synced with e-Parakh 2.0.</div>
+          <button type="button" class="act-btn outline" onclick="setWsMessage('Time Table refreshed for ${state.section}.')">Refresh Schedule</button>
+          <div id="wsMsg" class="ws-msg"></div>
         `;
-      } else if (featureName === "Apply for Exam" || featureName === "Registration Form") {
-        bodyEl.innerHTML = `
-          <p style="font-size:0.82rem; margin-bottom:10px;">
-            Semester registration &amp; examination form for <strong>${state.fullName}</strong> (${state.rollNo}).
-          </p>
+      } else if (name === "Apply for Exam" || name === "Registration Form") {
+        contentEl.innerHTML = `
           <div class="form-field">
-            <label>Selected Examination Session</label>
-            <select id="exSession">
-              <option>1st Semester End-Term Examinations (Dec 2026)</option>
-              <option>Practical &amp; Viva Assessment</option>
+            <label>Select Form / Exam Session</label>
+            <select>
+              <option>1st Semester End-Term Examination Form</option>
+              <option>Semester Academic Registration Form</option>
+              <option>Practical &amp; Viva Assessment Form</option>
             </select>
           </div>
-          <button type="button" class="btn-blue" onclick="state.examApplied=true; document.getElementById('modalFeedback').textContent='Examination / Registration Form submitted for ${state.rollNo}!'">Submit Form</button>
-          <div id="modalFeedback" class="feedback-ok">${state.examApplied ? "Form already submitted on record." : ""}</div>
+          <button type="button" class="login-btn" onclick="setWsMessage('${name} submitted for ${state.fullName} (${state.rollNo})!')">Submit ${name}</button>
+          <div id="wsMsg" class="ws-msg"></div>
         `;
-      } else if (featureName === "Register Now — DS & Algorithms" || featureName === "Trainings") {
-        bodyEl.innerHTML = `
-          <p style="font-size:0.82rem; margin-bottom:10px;">
-            <strong>C Programming and Data Structures &amp; Algorithms</strong><br/>
-            Trainer: Aditya Krishna Gupta • Status: ${state.registeredDs ? "Registered" : "Open for Registration"}
+      } else if (name === "Grievances" || name === "FEEDBACK" || name === "IDEAPAD") {
+        contentEl.innerHTML = `
+          <div class="form-field">
+            <label>Subject / Category</label>
+            <input type="text" placeholder="Enter ${name.toLowerCase()} subject" />
+          </div>
+          <div class="form-field">
+            <label>Details</label>
+            <textarea rows="3" placeholder="Write details here..."></textarea>
+          </div>
+          <button type="button" class="login-btn" onclick="setWsMessage('${name} submitted successfully!')">Submit ${name}</button>
+          <div id="wsMsg" class="ws-msg"></div>
+        `;
+      } else if (name === "Register Now — DS & Algorithms" || name === "Trainings") {
+        contentEl.innerHTML = `
+          <p style="font-size:0.84rem; margin-bottom:10px;">
+            <strong>C Programming and Data Structures &amp; Algorithms</strong> • Trainer: Aditya Krishna Gupta
           </p>
-          <button type="button" class="btn-blue" onclick="state.registeredDs=true; document.getElementById('modalFeedback').textContent='Registered successfully for C Programming & DSA Training!'">Confirm Registration</button>
-          <div id="modalFeedback" class="feedback-ok"></div>
-        `;
-      } else if (featureName === "Grievances") {
-        bodyEl.innerHTML = `
-          <div class="form-field">
-            <label>Grievance Category</label>
-            <select><option>Academic / Timetable</option><option>Portal / Profile</option><option>Infrastructure</option></select>
-          </div>
-          <div class="form-field">
-            <label>Description</label>
-            <textarea rows="3" placeholder="Write your grievance details..."></textarea>
-          </div>
-          <button type="button" class="btn-blue" onclick="state.grievanceSubmitted=true; document.getElementById('modalFeedback').textContent='Grievance ticket #GRV-2026-104 submitted!'">Submit Grievance</button>
-          <div id="modalFeedback" class="feedback-ok"></div>
-        `;
-      } else if (featureName === "FEEDBACK") {
-        bodyEl.innerHTML = `
-          <div class="form-field">
-            <label>Course / Faculty Feedback</label>
-            <select><option>C Programming</option><option>Digital Logic Design</option><option>Digital Tools</option></select>
-          </div>
-          <div class="form-field">
-            <label>Comments</label>
-            <textarea rows="3" placeholder="Share your feedback..."></textarea>
-          </div>
-          <button type="button" class="btn-blue" onclick="state.feedbackSubmitted=true; document.getElementById('modalFeedback').textContent='Thank you! Course feedback recorded.'">Submit Feedback</button>
-          <div id="modalFeedback" class="feedback-ok"></div>
-        `;
-      } else if (featureName === "IDEAPAD") {
-        bodyEl.innerHTML = `
-          <div class="form-field">
-            <label>Idea / Project Title</label>
-            <input type="text" placeholder="e.g., Smart Campus & AI Utility" />
-          </div>
-          <div class="form-field">
-            <label>Summary</label>
-            <textarea rows="3" placeholder="Describe your innovation idea..."></textarea>
-          </div>
-          <button type="button" class="btn-blue" onclick="state.ideaSubmitted=true; document.getElementById('modalFeedback').textContent='Idea submitted to ITM Ideapad cell!'">Submit Idea</button>
-          <div id="modalFeedback" class="feedback-ok"></div>
+          <button type="button" class="login-btn" onclick="setWsMessage('Registered for C Programming & DSA Training!')">Confirm Registration</button>
+          <div id="wsMsg" class="ws-msg"></div>
         `;
       } else {
-        const summaries = {
+        const infoMap = {
           "Dashboard": "Attendance: 97.4% • Quizzes: 0 • LMS Classrooms: 2 • Academic Dues: ₹ 0.00.",
-          "Placements": "Career & Placement Cell — Training readiness, skill sessions, and placement updates.",
+          "Placements": "Placements & Career Cell — Training readiness, skill sessions, and placement updates.",
           "IKS/Events": "IKS-401 Vedic Algebra & Cryptography (3 Credits) • IKS-405 Indian Metallurgy (2 Credits).",
-          "Achievements": "Academic & co-curricular achievements tracked for 1st Semester.",
-          "Events": "University workshops, seminars, hackathons, and cultural programs at ITM Gwalior.",
-          "Hostel": "Hostel & day-scholar campus pass and facility status.",
-          "ANNOUNCEMENTS": "No new notices at the moment.",
-          "AI TRENDS": "AI Trends & The Neural Note — Generative AI, data structures, and modern computing.",
-          "MOOC": "MOOC Courses — Credit-linked online certification modules.",
-          "QUESTION BANK": "Question Bank — Practice sets and exam preparation guides.",
-          "SCHEME": "Academic Scheme — 1st Semester CSE credit & evaluation scheme.",
-          "FEES": "Academic Dues: ₹ 0.00 (Cleared) • No pending fee balance.",
+          "Achievements": "Academic & co-curricular achievements record for 1st Semester.",
+          "Events": "ITM University workshops, seminars, hackathons, and campus events.",
+          "Hostel": "Hostel & campus pass status — No pending hostel dues.",
+          "ANNOUNCEMENTS": "No new notices right now.",
+          "AI TRENDS": "AI Trends & The Neural Note — Generative AI, data structures, and computing updates.",
+          "MOOC": "MOOC Courses — Online certification and credit-linked courses.",
+          "QUESTION BANK": "Question Bank — Practice sets and exam preparation material.",
+          "SCHEME": "Academic Scheme — 1st Semester credit & evaluation scheme.",
+          "FEES": "Academic Dues: ₹ 0.00 (Cleared).",
           "Vedic Algebra & Cryptography Details": "Course Code: IKS-401 • 3 Credits • Indian Knowledge System elective.",
           "Indian Metallurgy Details": "Course Code: IKS-405 • 2 Credits • Indian Knowledge System elective."
         };
-        bodyEl.innerHTML = `
-          <p style="font-size:0.85rem; color:#1e293b; margin-bottom:12px;">
-            ${summaries[featureName] || `${featureName} module active in e-Parakh 2.0.`}
+        contentEl.innerHTML = `
+          <p style="font-size:0.84rem; color:#1e293b; margin-bottom:10px;">
+            ${infoMap[name] || `${name} module active in e-Parakh 2.0.`}
           </p>
-          <button type="button" class="btn-blue" onclick="document.getElementById('modalFeedback').textContent='${featureName} action confirmed.'">Confirm</button>
-          <div id="modalFeedback" class="feedback-ok"></div>
+          <button type="button" class="login-btn" onclick="setWsMessage('${name} action completed!')">Confirm ${name}</button>
+          <div id="wsMsg" class="ws-msg"></div>
         `;
       }
 
-      document.getElementById("featureModal").classList.add("open");
+      document.getElementById("liveWorkspaceBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function saveProfileForm(e) {
+    function saveProfileNow(e) {
       e.preventDefault();
-      state.fullName = document.getElementById("pfName").value.trim() || state.fullName;
-      state.username = document.getElementById("pfUser").value.trim() || state.username;
-      state.rollNo = document.getElementById("pfRoll").value.trim() || state.rollNo;
-      state.section = document.getElementById("pfSec").value.trim() || state.section;
-      state.phone = document.getElementById("pfPhone").value.trim() || state.phone;
-      state.completion = Number(document.getElementById("pfComp").value) || state.completion;
+      state.fullName = document.getElementById("pName").value.trim() || state.fullName;
+      state.username = document.getElementById("pUser").value.trim() || state.username;
+      state.rollNo = document.getElementById("pRoll").value.trim() || state.rollNo;
+      state.section = document.getElementById("pSec").value.trim() || state.section;
+      state.phone = document.getElementById("pPhone").value.trim() || state.phone;
+      state.completion = Number(document.getElementById("pComp").value) || state.completion;
       refreshProfileUI();
-      document.getElementById("modalFeedback").textContent = "Profile updated and saved successfully!";
+      setWsMessage("Profile updated and saved across your dashboard!");
     }
 
-    function saveLoginSwitch(e) {
-      e.preventDefault();
-      const u = document.getElementById("lgUser").value.trim();
-      if (u) {
-        state.username = u;
-        refreshProfileUI();
+    function handleTopProfileClick() {
+      if (state.isLoggedIn) {
+        activateFeature("Edit Profile");
+      } else {
+        openLogin();
       }
-      document.getElementById("modalFeedback").textContent = `Signed in as ${state.username}`;
-      setTimeout(closeFeatureModal, 450);
     }
 
-    function closeFeatureModal() {
-      document.getElementById("featureModal").classList.remove("open");
+    function openLogin() {
+      document.getElementById("userIdInput").value = "";
+      document.getElementById("passwordInput").value = "";
+      document.getElementById("loginMsg").textContent = "";
+      document.getElementById("loginModal").classList.add("open");
+      setTimeout(() => {
+        document.getElementById("userIdInput").focus();
+      }, 50);
     }
 
-    document.getElementById("featureModal").addEventListener("click", function (e) {
+    function closeLogin() {
+      document.getElementById("loginModal").classList.remove("open");
+    }
+
+    function togglePasswordVisibility() {
+      const passInput = document.getElementById("passwordInput");
+      passInput.type = passInput.type === "password" ? "text" : "password";
+    }
+
+    function handleForgotPassword() {
+      const enteredId = document.getElementById("userIdInput").value.trim();
+      const statusEl = document.getElementById("loginMsg");
+      if (!enteredId) {
+        statusEl.style.color = "#b45309";
+        statusEl.textContent = "Enter your email or username above to reset password.";
+        return;
+      }
+      statusEl.style.color = "#15803d";
+      statusEl.textContent = `Password reset instructions prepared for ${enteredId}.`;
+    }
+
+    function submitLogin(event) {
+      event.preventDefault();
+      const uid = document.getElementById("userIdInput").value.trim();
+      const pass = document.getElementById("passwordInput").value;
+      const statusEl = document.getElementById("loginMsg");
+
+      if (!uid || !pass) {
+        statusEl.style.color = "#dc2626";
+        statusEl.textContent = "Please enter both email/username and password.";
+        return;
+      }
+
+      state.isLoggedIn = true;
+      state.username = uid;
+      refreshProfileUI();
+
+      statusEl.style.color = "#15803d";
+      statusEl.textContent = "Signing in...";
+
+      setTimeout(() => {
+        closeLogin();
+        document.getElementById("landingView").classList.add("hidden");
+        document.getElementById("landingNav").classList.add("hidden");
+        document.getElementById("headerLoginBtn").classList.add("hidden");
+        document.getElementById("logoutBtn").classList.remove("hidden");
+        document.getElementById("portalDashboardView").classList.remove("hidden");
+        activateFeature("Dashboard");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 300);
+    }
+
+    function logoutToLanding() {
+      state.isLoggedIn = false;
+      document.getElementById("portalDashboardView").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("landingView").classList.remove("hidden");
+      document.getElementById("landingNav").classList.remove("hidden");
+      document.getElementById("headerLoginBtn").classList.remove("hidden");
+      refreshProfileUI();
+    }
+
+    document.getElementById("loginModal").addEventListener("click", function (e) {
       if (e.target === this) {
-        closeFeatureModal();
+        closeLogin();
       }
     });
 
